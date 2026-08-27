@@ -1,0 +1,613 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_AJNztB": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n\n/* ==========================================\n   MAIN SLIDER\n========================================== */\n\n.sultan-luxury-slider {\n  width: 100%;\n  overflow: hidden;\n  position: relative;\n  line-height: 0;\n  margin: 0;\n  padding: 0;\n}\n\n.sultan-luxury-track {\n  display: flex;\n  width: 300%;\n  margin: 0;\n  padding: 0;\n\n  animation: sultanLuxurySlide 10s ease-in-out infinite;\n  will-change: transform;\n}\n\n.sultan-luxury-slide {\n  width: 33.333333%;\n  flex: 0 0 33.333333%;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n}\n\n.sultan-luxury-slide img {\n  display: block;\n  width: 100%;\n  margin: 0;\n  padding: 0;\n}\n\n\n/* ==========================================\n   DESKTOP\n========================================== */\n\n.sultan-luxury-desktop {\n  display: block;\n}\n\n.sultan-luxury-mobile {\n  display: none;\n}\n\n.sultan-luxury-desktop .sultan-luxury-slide img {\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n\n/* ==========================================\n   MOBILE\n========================================== */\n\n@media screen and (max-width: 749px) {\n\n  .sultan-luxury-desktop {\n    display: none !important;\n  }\n\n  .sultan-luxury-mobile {\n    display: block !important;\n    width: 100%;\n    margin: 0 !important;\n    padding: 0 !important;\n  }\n\n  .sultan-luxury-mobile .sultan-luxury-track {\n    margin: 0 !important;\n    padding: 0 !important;\n  }\n\n  .sultan-luxury-mobile .sultan-luxury-slide {\n    height: 500px;\n    margin: 0;\n    padding: 0;\n    overflow: hidden;\n  }\n\n  .sultan-luxury-mobile .sultan-luxury-slide img {\n    display: block;\n    width: 100%;\n    height: 500px;\n    object-fit: cover;\n    object-position: center center;\n    margin: 0;\n    padding: 0;\n  }\n\n}\n\n\n/* ==========================================\n   VERY SMALL MOBILE\n========================================== */\n\n@media screen and (max-width: 390px) {\n\n  .sultan-luxury-mobile .sultan-luxury-slide,\n  .sultan-luxury-mobile .sultan-luxury-slide img {\n    height: 470px;\n  }\n\n}\n\n\n/* ==========================================\n   SLIDE ANIMATION\n========================================== */\n\n@keyframes sultanLuxurySlide {\n\n  /* SLIDE 1 */\n  0%,\n  40% {\n    transform: translateX(0);\n  }\n\n  /* SLIDE 2 */\n  50%,\n  90% {\n    transform: translateX(-33.333333%);\n  }\n\n  /* SLIDE 1 DUPLICATE */\n  100% {\n    transform: translateX(-66.666666%);\n  }\n\n}\n\n</style>\n\n\n<!-- ========================================\n     DESKTOP SLIDER\n========================================= -->\n\n<div class=\"sultan-luxury-slider sultan-luxury-desktop\">\n\n  <div class=\"sultan-luxury-track\">\n\n\n    <!-- DESKTOP SLIDE 1 -->\n\n    <div class=\"sultan-luxury-slide\">\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/Slide_Show_Desktop.png?v=1787649871\"\n        alt=\"Al Sultan Cosmetics Exceptional Fragrances\"\n        loading=\"eager\"\n        fetchpriority=\"high\"\n      >\n\n    </div>\n\n\n    <!-- DESKTOP SLIDE 2 -->\n\n    <div class=\"sultan-luxury-slide\">\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/ChatGPT_Image_Aug_25_2026_12_29_56_PM.png?v=1787650303\"\n        alt=\"Al Sultan Cosmetics Signature Scent\"\n        loading=\"eager\"\n      >\n\n    </div>\n\n\n    <!-- DESKTOP SLIDE 1 DUPLICATE -->\n\n    <div\n      class=\"sultan-luxury-slide\"\n      aria-hidden=\"true\"\n    >\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/Slide_Show_Desktop.png?v=1787649871\"\n        alt=\"\"\n        loading=\"eager\"\n      >\n\n    </div>\n\n  </div>\n\n</div>\n\n\n\n<!-- ========================================\n     MOBILE SLIDER\n========================================= -->\n\n<div class=\"sultan-luxury-slider sultan-luxury-mobile\">\n\n  <div class=\"sultan-luxury-track\">\n\n\n    <!-- MOBILE SLIDE 1 -->\n\n    <div class=\"sultan-luxury-slide\">\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/Slide_Show_Mobile.png?v=1787649854\"\n        alt=\"Al Sultan Cosmetics Exceptional Fragrances\"\n        loading=\"eager\"\n        fetchpriority=\"high\"\n      >\n\n    </div>\n\n\n    <!-- MOBILE SLIDE 2 -->\n\n    <div class=\"sultan-luxury-slide\">\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/ChatGPT_Image_Aug_25_2026_12_31_10_PM.png?v=1787650304\"\n        alt=\"Al Sultan Cosmetics Signature Scent\"\n        loading=\"eager\"\n      >\n\n    </div>\n\n\n    <!-- MOBILE SLIDE 1 DUPLICATE -->\n\n    <div\n      class=\"sultan-luxury-slide\"\n      aria-hidden=\"true\"\n    >\n\n      <img\n        src=\"https://cdn.shopify.com/s/files/1/0608/6570/8130/files/Slide_Show_Mobile.png?v=1787649854\"\n        alt=\"\"\n        loading=\"eager\"\n      >\n\n    </div>\n\n  </div>\n\n</div>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "slideshow_MngNee": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_iqrGig": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_Aug_11_2026_06_00_19_PM.png",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": ""
+          }
+        },
+        "slide_mrhnXb": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-4"
+          }
+        }
+      },
+      "block_order": [
+        "slide_iqrGig",
+        "slide_mrhnXb"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.presets.name",
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "medium",
+        "slider_visual": "counter",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "banner2_CakPAN": {
+      "type": "banner2",
+      "disabled": true,
+      "name": "BANNER V3",
+      "settings": {
+        "img_banner1": "shopify://shop_images/offer_2.webp",
+        "bg_overlay_1": "#040404",
+        "bg_overlay_1_2": "rgba(0,0,0,0)",
+        "opacity_overlay_1": 63,
+        "title_1": "Buy 2, Get 1 Free. Don't Miss It!",
+        "color_title1": "#ffffff",
+        "button_1": "Shop now",
+        "color_button1": "#ffffff",
+        "color_button_hover1": "#4d1723",
+        "url_banner1": "shopify://collections/all",
+        "img_banner2": "shopify://shop_images/offer_1.webp",
+        "bg_overlay_2": "#000000",
+        "bg_overlay_2_2": "rgba(0,0,0,0)",
+        "opacity_overlay_2": 60,
+        "title_2": "Spend $100 & Enjoy Free Delivery",
+        "color_title2": "#ffffff",
+        "button_2": "Shop now",
+        "color_button2": "#ffffff",
+        "url_banner2": "shopify://collections/all",
+        "margin_top": "",
+        "margin_bottom": ""
+      }
+    },
+    "collection_list_Eqd6A4": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_8EfXAn": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "women"
+          }
+        },
+        "featured_collection_LLgpam": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "men"
+          }
+        },
+        "featured_collection_xP7Mea": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "gift-set"
+          }
+        },
+        "featured_collection_jK4ia9": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_HWf8zU": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "refill-bottles"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_8EfXAn",
+        "featured_collection_LLgpam",
+        "featured_collection_xP7Mea",
+        "featured_collection_jK4ia9",
+        "featured_collection_HWf8zU"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".card-wrapper:hover .media > img {transform: scale(1.15) !important;}",
+        ".media > img {transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;}",
+        ".card-wrapper {transition: transform 0.45s ease !important;}",
+        ".card-wrapper:hover {transform: translateY(-8px);}",
+        ".card__heading a {font-family: var(--font-heading-family) !important; font-size: 22px !important; font-weight: 400 !important;}",
+        ".card-wrapper:hover .icon-arrow {transform: translateX(8px) !important;}",
+        ".icon-arrow {transition: transform 0.4s ease !important;}"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Collections",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "scheme-4",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "section_collection_tabs_HFkHmQ": {
+      "type": "section_collection_tabs",
+      "blocks": {
+        "collection_tab_NUXnhq": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "original-package",
+            "title": "Original Package",
+            "show_icon": true,
+            "icon_svg": "<svg fill=\"#000000\" height=\"200px\" width=\"200px\" version=\"1.1\" id=\"Capa_1\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 455.132 455.132\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <path d=\"M396.533,322.458L292.23,173.319c8.187-3.375,13.519-7.883,13.519-13.828c0-10.715-17.317-16.767-37.466-19.916 l45.936-33.671c4.218-3.092,5.6-9.132,3.146-13.75l-30.374-57.175c-1.723-3.242-5.42-7.068-8.599-8.898L236.058,1.696 C234.159,0.603,231.734,0,229.23,0c-2.503,0-4.928,0.603-6.829,1.696l-42.332,24.385c-3.181,1.831-6.878,5.657-8.6,8.898 l-30.374,57.175c-2.453,4.618-1.071,10.658,3.146,13.75l45.375,33.26c-21.304,3.02-40.233,9.124-40.233,20.327 c0,5.944,5.332,10.453,13.519,13.828L58.599,322.458c-6.001,8.579-5.694,21.797,0.698,30.091l68.418,88.756 c5.976,7.753,18.326,13.827,28.117,13.827h143.467c9.791,0,22.142-6.074,28.117-13.827l68.418-88.756 C402.227,344.255,402.534,331.037,396.533,322.458z M231.805,118.246h-5.151c-2.75,0-6.815-1.33-9.033-2.956l-31.426-23.036 c-2.218-1.625-2.977-4.943-1.687-7.372l14.485-27.266c1.29-2.429,4.296-5.539,6.678-6.911l19.225-11.074 c2.383-1.373,6.282-1.373,8.665,0l19.225,11.074c2.383,1.372,5.388,4.482,6.678,6.911l14.485,27.266 c1.29,2.429,0.531,5.746-1.687,7.372l-31.426,23.036C238.62,116.916,234.555,118.246,231.805,118.246z\"></path> </g></svg>"
+          }
+        },
+        "collection_tab_bD9pyj": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "refill-bottles",
+            "title": "Refill Bottles",
+            "show_icon": true,
+            "icon_svg": "<svg fill=\"#000000\" width=\"241px\" height=\"241px\" viewbox=\"0 0 512 512\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <g id=\"perfume-bottle-heart-love-valentine\"> <path d=\"M433.68,105.666l-19.952,20.46c-3.14,3.22-8.315,3.22-11.455,0l-19.952-20.46c-7.017-7.196-8.387-18.749-2.104-26.593 c7.145-8.922,20.021-9.403,27.784-1.442c7.763-7.96,20.64-7.479,27.784,1.442C442.067,86.917,440.697,98.47,433.68,105.666z M365.793,220.137c13.734,17.879,18.281,40.629,12.473,62.418l-36.199,135.754C337.398,435.789,321.508,448,303.414,448h-94.828 c-18.094,0-33.984-12.211-38.652-29.691l-36.199-135.754c-5.809-21.789-1.262-44.539,12.473-62.418 c13.06-17,32.535-26.992,53.793-27.949V168c0-10.416,6.708-19.213,16-22.526V88c0-13.234,10.766-24,24-24h32 c13.234,0,24,10.766,24,24v57.474c9.292,3.313,16,12.11,16,22.526v24.188C333.258,193.145,352.733,203.137,365.793,220.137z M232,88v56h48v-18.219c-4.762-2.771-8-7.874-8-13.781s3.238-11.009,8-13.78V88c0-4.41-3.59-8-8-8h-32C235.59,80,232,83.59,232,88z M264,360c0-4.418-3.582-8-8-8c-4.418,0-8,3.582-8,8c0,4.418,3.582,8,8,8C260.418,368,264,364.418,264,360z M264,400 c0,8.836,7.164,16,16,16c8.837,0,16-7.164,16-16c0-8.837-7.163-16-16-16C271.164,384,264,391.163,264,400z M248,312 c0-4.418-3.582-8-8-8c-4.418,0-8,3.582-8,8c0,4.418,3.582,8,8,8C244.418,320,248,316.418,248,312z M312,360c4.418,0,8-3.582,8-8 c0-4.418-3.582-8-8-8c-4.418,0-8,3.582-8,8C304,356.418,307.582,360,312,360z M224,352c0-8.837-7.163-16-16-16 c-8.836,0-16,7.163-16,16c0,8.836,7.164,16,16,16C216.837,368,224,360.836,224,352z M192,296c0-4.418-3.582-8-8-8 c-4.418,0-8,3.582-8,8c0,4.418,3.582,8,8,8C188.418,304,192,300.418,192,296z M353.105,229.883 C342.418,215.977,326.234,208,308.695,208H304h-96h-4.695c-17.539,0-33.723,7.977-44.41,21.883 c-10.684,13.906-14.219,31.602-9.699,48.547l1.754,6.58C178.349,248.323,233.337,250.402,256,264 c36.68,22.215,59.46,56.165,98.594,45.22l8.21-30.79C367.324,261.484,363.789,243.789,353.105,229.883z M320,104h16 c13.234,0,24-10.766,24-24v-8c0-4.418-3.582-8-8-8s-8,3.582-8,8v8c0,4.41-3.59,8-8,8h-16c-4.418,0-8,3.582-8,8S315.582,104,320,104 z M360,120h-40c-4.418,0-8,3.582-8,8s3.582,8,8,8h40c4.41,0,8,3.59,8,8v8c0,4.418,3.582,8,8,8s8-3.582,8-8v-8 C384,130.766,373.234,120,360,120z\"></path> </g> <g id=\"Layer_1\"></g> </g></svg>"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tab_NUXnhq",
+        "collection_tab_bD9pyj"
+      ],
+      "name": "Collection Tabs Carousel",
+      "settings": {
+        "heading": "Our Collections",
+        "products_to_show": 14,
+        "columns_desktop": 4,
+        "enable_autoplay": true,
+        "show_pagination": false,
+        "autoplay_speed": 6,
+        "section_bg_color": "#ffffff",
+        "container_bg_color": "#451a20",
+        "card_bg_color": "#ffffff",
+        "text_color": "#ffffff",
+        "accent_color": "#451a20"
+      }
+    },
+    "section_video_text_fmgM3j": {
+      "type": "section-video-text",
+      "custom_css": [
+        "video {height: 600px !important;}"
+      ],
+      "name": "Video Scent Section",
+      "settings": {
+        "image": "shopify://shop_images/offer_1_1__11zon.webp",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/d500152db6e542dd9aa4f140298d55b7.mp4",
+        "heading": "YOUR SIGNATURE SCENT, SUSTAINABLY",
+        "description": "<p>Why let your favorite fragrance fade when you can refill and relive it? Our refillable perfume options let you keep the essence you love while reducing waste and saving on every bottle.</p>",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/all",
+        "layout": "left",
+        "bg_color": "#f7f7f7",
+        "margin_top": 40,
+        "margin_bottom": 40
+      }
+    },
+    "section_adaptive_banner_w7aTwA": {
+      "type": "section-adaptive-banner",
+      "disabled": true,
+      "name": "Banner (Mobile/Desktop)",
+      "settings": {
+        "desktop_image": "shopify://shop_images/Untitled_1366_x_768_px.jpg",
+        "desktop_height": 720,
+        "mobile_image": "shopify://shop_images/Spring_Banner_-_mobile_1.jpg",
+        "force_desktop_height": false,
+        "banner_link": "",
+        "margin_top": "-5",
+        "margin_bottom": "5"
+      }
+    },
+    "product_carousel_j9hTWA": {
+      "type": "product-carousel",
+      "name": "Marquee Product Carousel",
+      "settings": {
+        "bg_color": "#4a1017",
+        "text_color": "#ffffff",
+        "section_header_heading": "<strong>BEST SELLER :</strong>",
+        "section_header_heading_secondary": "Best Seller Product This Week!",
+        "section_header_heading_secondary_new_line": false,
+        "section_header_heading_tag": "h2",
+        "product_list": [],
+        "collection": "best-items-sellers",
+        "product_limit": 16,
+        "speed": 50,
+        "gap": 40,
+        "pause_on_hover": true,
+        "image_aspect_ratio": "square",
+        "image_radius": 25,
+        "item_width_desktop": 220,
+        "item_width_mobile": 200,
+        "show_product_title": true,
+        "show_product_price": true,
+        "width": "full-width-padded",
+        "top_padding": 36,
+        "bottom_padding": 0
+      }
+    },
+    "multicolumn_CP4UkC": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_rp4BY9": {
+          "type": "column",
+          "settings": {
+            "title": "🛡️100% Authentic Products",
+            "text": "<p><br/>Every fragrance is sourced from trusted suppliers to ensure you receive genuine products with the quality you expect.<br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_p8UGTW": {
+          "type": "column",
+          "settings": {
+            "title": "📦Carefully Inspected & Securely Packed",
+            "text": "<p><br/>Before shipping, every order is inspected, verified, and securely packaged to ensure it arrives in perfect condition.<br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_CEQPj6": {
+          "type": "column",
+          "settings": {
+            "title": "🚚 Fast Delivery & Dedicated Support",
+            "text": "<p><br/>Enjoy reliable delivery across Lebanon and professional customer support before and after every purchase.<br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_rp4BY9",
+        "column_p8UGTW",
+        "column_CEQPj6"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Why Thousands Choose Sultan Cosmetics",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Shop Authentic Fragrances",
+        "button_link": "shopify://collections",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_liquid_Wzz7pC": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section class=\"sultan-statistics\">\n  <div class=\"sultan-statistics__container\">\n\n    <div class=\"sultan-statistics__header\">\n      <h2>Sultan Cosmetics in Numbers</h2>\n      <p>\n        Trusted by fragrance lovers across Lebanon with one of the largest selections of authentic perfumes.\n      </p>\n    </div>\n\n    <div class=\"sultan-statistics__grid\">\n\n      <div class=\"sultan-statistics__card\">\n        <div class=\"sultan-statistics__number\">50,000+</div>\n        <h3>Orders Delivered</h3>\n        <p>Across Lebanon</p>\n      </div>\n\n      <div class=\"sultan-statistics__card\">\n        <div class=\"sultan-statistics__number\">250+</div>\n        <h3>International Brands</h3>\n        <p>Designer • Arabic • Niche</p>\n      </div>\n\n      <div class=\"sultan-statistics__card\">\n        <div class=\"sultan-statistics__number\">2,800+</div>\n        <h3>Available Products</h3>\n        <p>Authentic Fragrances</p>\n      </div>\n\n      <div class=\"sultan-statistics__card\">\n        <div class=\"sultan-statistics__number\">82%</div>\n        <h3>Repeat Customers</h3>\n        <p>Customers Shop Again</p>\n      </div>\n\n    </div>\n\n  </div>\n</section>\n\n<style>\n\n.sultan-statistics{\n    padding:90px 40px;\n    background:#fff;\n}\n\n.sultan-statistics__container{\n    max-width:1400px;\n    margin:auto;\n}\n\n.sultan-statistics__header{\n    text-align:center;\n    max-width:760px;\n    margin:0 auto 60px;\n}\n\n.sultan-statistics__header h2{\n    margin:0;\n    font-size:clamp(38px,5vw,58px);\n    font-weight:500;\n    color:#222329;\n    line-height:1.1;\n    letter-spacing:-.03em;\n}\n\n.sultan-statistics__header p{\n    margin-top:18px;\n    color:#6b7280;\n    font-size:17px;\n    line-height:1.7;\n}\n\n.sultan-statistics__grid{\n\n    display:grid;\n\n    grid-template-columns:repeat(4,1fr);\n\n    gap:28px;\n\n}\n\n.sultan-statistics__card{\n\n    background:#fff;\n\n    border:1px solid #ececec;\n\n    border-radius:20px;\n\n    height:330px;\n\n    padding:35px;\n\n    display:flex;\n\n    flex-direction:column;\n\n    align-items:center;\n\n    justify-content:center;\n\n    text-align:center;\n\n    transition:.3s;\n\n}\n\n.sultan-statistics__card:hover{\n\n    transform:translateY(-8px);\n\n    box-shadow:0 18px 40px rgba(0,0,0,.06);\n\n}\n\n.sultan-statistics__number{\n\n    font-size:60px;\n\n    font-weight:700;\n\n    line-height:1;\n\n    color:#111;\n\n    letter-spacing:-3px;\n\n    margin-bottom:30px;\n\n}\n\n.sultan-statistics__card h3{\n\n    margin:0;\n\n    min-height:60px;\n\n    display:flex;\n\n    align-items:center;\n\n    justify-content:center;\n\n    font-size:24px;\n\n    font-weight:600;\n\n    color:#222329;\n\n}\n\n.sultan-statistics__card p{\n\n    margin-top:auto;\n\n    color:#7b7b7b;\n\n    font-size:15px;\n\n    line-height:1.6;\n\n}\n\n@media(max-width:1100px){\n\n.sultan-statistics__grid{\n\ngrid-template-columns:repeat(2,1fr);\n\n}\n\n}\n\n@media(max-width:700px){\n\n.sultan-statistics{\n\npadding:60px 20px;\n\n}\n\n.sultan-statistics__grid{\n\ngrid-template-columns:1fr;\n\ngap:18px;\n\n}\n\n.sultan-statistics__card{\n\nheight:260px;\n\n}\n\n.sultan-statistics__number{\n\nfont-size:52px;\n\n}\n\n.sultan-statistics__card h3{\n\nfont-size:22px;\n\n}\n\n}\n\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "section_testimonials_slider_NHCfjN": {
+      "type": "section_testimonials_slider",
+      "blocks": {
+        "testimonial_bmhEQx": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Lk shou hal bada3a el helwe hayde. Dayan w fawahan ma bsade2 eno msh original 😍😍😍😍😍😍😍😍",
+            "author_image": "shopify://shop_images/laurie.jpg",
+            "author_name": "Hadi Rahme",
+            "author_title": "",
+            "rating": 5
+          }
+        },
+        "testimonial_Q4bB9W": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Shokran kteeer w ya3tikon alf 3afyi❤️❤️❤️ 2 keno eli w 4 gift for my friend's husband w kter helween❤️❤️❤️ W shokran al gift kilkon zou2❤️",
+            "author_image": "shopify://shop_images/download_79.jpg",
+            "author_name": "Mariam Jaber",
+            "author_title": "",
+            "rating": 5
+          }
+        },
+        "testimonial_9BNp4z": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "So nice and long lasting exactly as the original. W kamein thanks 3l gift 😍",
+            "author_image": "shopify://shop_images/e266fe9da0b5c684ce044904710c2dcc.jpg",
+            "author_name": "ASHLEY LANDAZO",
+            "author_title": "",
+            "rating": 5
+          }
+        },
+        "testimonial_LGAqt9": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "El te3bay endak btjanin! Jibet signature w goddess w b3a2do! Ya3tik el 3afyi!",
+            "author_image": "shopify://shop_images/download_80.jpg",
+            "author_name": "Jad El Khoury",
+            "author_title": "",
+            "rating": 5
+          }
+        },
+        "testimonial_YEebcC": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Wmerci ktirr 3al valentino bt3a2d sar7a wbedayen",
+            "author_image": "shopify://shop_images/download_81.jpg",
+            "author_name": "Maya Fawaz",
+            "author_title": "",
+            "rating": 5
+          }
+        },
+        "testimonial_dbiLF4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Hi dear. Thank you for the hair mist ktir helwi rihto wel Perfum chi bi satil kil wehdi ahla min el teni wala mara jibit Perfum 2ila ma kinit waw 😍. Al Sultan cosmetics ur the best 🌹",
+            "author_image": "shopify://shop_images/download_82.jpg",
+            "author_name": "Maria Saliba",
+            "author_title": "",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_bmhEQx",
+        "testimonial_Q4bB9W",
+        "testimonial_9BNp4z",
+        "testimonial_LGAqt9",
+        "testimonial_YEebcC",
+        "testimonial_dbiLF4"
+      ],
+      "name": "Testimonials Slider",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#333333",
+        "accent_color": "#e8b87d",
+        "navigation_color": "#333333",
+        "card_bg_color": "#ffffff",
+        "feature_image": "shopify://shop_images/reviews_picture.jpg"
+      }
+    },
+    "section_brands_grid_wQVUnn": {
+      "type": "section_brands_grid",
+      "blocks": {
+        "logo_YEj3Xn": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Lattafa-Logo.webp",
+            "collection": "lattafa",
+            "title": ""
+          }
+        },
+        "logo_6tFTeQ": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/reef.webp",
+            "collection": "reef",
+            "title": ""
+          }
+        },
+        "logo_fpXqLM": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/rayhaan.webp",
+            "collection": "rayhan",
+            "title": ""
+          }
+        },
+        "logo_gMBY7t": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/french-avenue.jpg",
+            "collection": "french-avenue",
+            "title": ""
+          }
+        },
+        "logo_xHWKML": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/swiss-arabian.png",
+            "collection": "swiss-arabian",
+            "title": ""
+          }
+        },
+        "logo_6EULLa": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/LAVERN.jpg",
+            "collection": "lavern",
+            "title": ""
+          }
+        },
+        "logo_bMzHY4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/RASASI.jpg",
+            "collection": "rasasi",
+            "title": ""
+          }
+        },
+        "logo_ie9AnY": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/afnan_logo.webp",
+            "collection": "afnan",
+            "title": ""
+          }
+        },
+        "logo_qBC98F": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Assaf-PNG.png",
+            "collection": "assaf",
+            "title": ""
+          }
+        },
+        "logo_NngtYe": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/rasasi.webp",
+            "collection": "rasasi",
+            "title": ""
+          }
+        },
+        "logo_3hNKri": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/armaf.webp",
+            "collection": "armaf",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_YEj3Xn",
+        "logo_6tFTeQ",
+        "logo_fpXqLM",
+        "logo_gMBY7t",
+        "logo_xHWKML",
+        "logo_6EULLa",
+        "logo_bMzHY4",
+        "logo_ie9AnY",
+        "logo_qBC98F",
+        "logo_NngtYe",
+        "logo_3hNKri"
+      ],
+      "custom_css": [
+        ".brands-heading {font-size: 2.8rem;}"
+      ],
+      "name": "Brands Grid",
+      "settings": {
+        "heading": "Our Brands",
+        "columns_desktop": 6,
+        "columns_mobile": 2,
+        "bg_color": "#ffffff",
+        "text_color": "#333333",
+        "accent_color": "#e5b66d",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "17726463027c5f9b6f": {
+      "type": "apps",
+      "blocks": {
+        "gsc_instagram_feed_instafeed_3kzXAV": {
+          "type": "shopify://apps/gsc-instagram-feed/blocks/instafeed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+          "settings": {
+            "widget_id": "GSC-YGjuCUvtAvSGKGp"
+          }
+        }
+      },
+      "block_order": [
+        "gsc_instagram_feed_instafeed_3kzXAV"
+      ],
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "newsletter_nEqzUi": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_8yk7dz": {
+          "type": "heading",
+          "settings": {
+            "heading": "GET UPDATE",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph_r9y6rK": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Subscribe our newsletter and get discount 10% off</p>"
+          }
+        },
+        "email_form_GTcX4r": {
+          "type": "email_form",
+          "settings": {
+            "placeholder": "Your email address..."
+          }
+        }
+      },
+      "block_order": [
+        "heading_8yk7dz",
+        "paragraph_r9y6rK",
+        "email_form_GTcX4r"
+      ],
+      "custom_css": [],
+      "name": "t:sections.newsletter.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "background_image": "shopify://shop_images/Refill_jpg.jpg",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_AJNztB",
+    "slideshow_MngNee",
+    "banner2_CakPAN",
+    "collection_list_Eqd6A4",
+    "section_collection_tabs_HFkHmQ",
+    "section_video_text_fmgM3j",
+    "section_adaptive_banner_w7aTwA",
+    "product_carousel_j9hTWA",
+    "multicolumn_CP4UkC",
+    "custom_liquid_Wzz7pC",
+    "section_testimonials_slider_NHCfjN",
+    "section_brands_grid_wQVUnn",
+    "17726463027c5f9b6f",
+    "newsletter_nEqzUi"
+  ]
+}

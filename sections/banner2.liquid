@@ -1,0 +1,340 @@
+{%- liquid
+  assign margin_top = section.settings.margin_top | default: 0
+  assign margin_bottom = section.settings.margin_bottom | default: 0
+-%}
+
+<div class="custom-banner-section mt-all" style="margin-top: {{ margin_top }}px; margin-bottom: {{ margin_bottom }}px;">
+  <style>
+    .custom-banner-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    .custom-banner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    @media (min-width: 768px) {
+      .custom-banner-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .custom-banner-item {
+      position: relative;
+      background: #f4f4f4;
+      border-radius: 4px; /* Optional subtle curve */
+      overflow: hidden;
+      aspect-ratio: 16 / 10; /* Ensures consistent modern sizing */
+      display: flex;
+      text-decoration: none;
+    }
+    @media (max-width: 767px) {
+      .custom-banner-item {
+         aspect-ratio: 1 / 1;
+      }
+    }
+
+    .custom-banner-item:hover .cb-image {
+      transform: scale(1.05);
+    }
+
+    .cb-image-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .cb-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* THE OVERLAY - using a pseudo-element on the wrapper so padding doesn't interfere */
+    .cb-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      /* Default dark gradient to ensure text readability if no colors are set */
+      background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+    }
+
+    /* Override pseudo-element backgrounds with dynamic liquid inline styles */
+    .custom-banner-item.banner-1 .cb-image-wrapper::after {
+      background: linear-gradient(to right, {{ section.settings.bg_overlay_1 | default: 'transparent' }}, {{ section.settings.bg_overlay_1_2 | default: 'transparent' }});
+      opacity: {{ section.settings.opacity_overlay_1 | divided_by: 100.0 }};
+    }
+
+    .custom-banner-item.banner-2 .cb-image-wrapper::after {
+      background: linear-gradient(to right, {{ section.settings.bg_overlay_2 | default: 'transparent' }}, {{ section.settings.bg_overlay_2_2 | default: 'transparent' }});
+      opacity: {{ section.settings.opacity_overlay_2 | divided_by: 100.0 }};
+    }
+
+    .cb-content {
+      position: relative;
+      z-index: 3;
+      padding: 8%; /* Responsive padding */
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* Vertically center */
+      align-items: flex-start; /* Left align */
+      width: 100%;
+    }
+
+    .cb-title {
+      color: #fff;
+      font-size: clamp(24px, 4vw, 36px); /* Auto-scaling font size */
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 20px 0;
+      max-width: 80%;
+      letter-spacing: -0.5px;
+    }
+
+    .cb-button {
+      display: inline-block;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding-bottom: 5px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .cb-button::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #fff;
+      transition: background 0.3s ease;
+    }
+
+    .custom-banner-item:hover .cb-button {
+      color: {{ section.settings.color_button_hover1 | default: '#f8c461' }};
+    }
+    .custom-banner-item:hover .cb-button::after {
+      background: {{ section.settings.color_button_hover1 | default: '#f8c461' }};
+    }
+
+    /* Dynamic color overrides for buttons/titles directly from schema */
+    .custom-banner-item.banner-1 .cb-title { color: {{ section.settings.color_title1 }}; }
+    .custom-banner-item.banner-1 .cb-button { color: {{ section.settings.color_button1 }}; }
+    .custom-banner-item.banner-1 .cb-button::after { background: {{ section.settings.color_button1 }}; }
+
+    .custom-banner-item.banner-2 .cb-title { color: {{ section.settings.color_title2 }}; }
+    .custom-banner-item.banner-2 .cb-button { color: {{ section.settings.color_button2 }}; }
+    .custom-banner-item.banner-2 .cb-button::after { background: {{ section.settings.color_button2 }}; }
+  </style>
+
+  <div class="custom-banner-container">
+    <div class="custom-banner-grid">
+      <!-- BANNER 1 -->
+      <a href="{{ section.settings.url_banner1 }}" class="custom-banner-item banner-1">
+        <div class="cb-image-wrapper">
+          {% if section.settings.img_banner1 != blank %}
+            {{ section.settings.img_banner1 | image_url: width: 1000 | image_tag: class: 'cb-image', loading: 'lazy' }}
+          {% else %}
+            <img src="//via.placeholder.com/800x500" class="cb-image" alt="Placeholder">
+          {% endif %}
+        </div>
+        <div class="cb-content">
+          {% if section.settings.title_1 != blank %}
+            <h3 class="cb-title">{{ section.settings.title_1 | escape }}</h3>
+          {% endif %}
+          {% if section.settings.button_1 != blank %}
+            <span class="cb-button">{{ section.settings.button_1 | escape }}</span>
+          {% endif %}
+        </div>
+      </a>
+
+      <!-- BANNER 2 -->
+      <a href="{{ section.settings.url_banner2 }}" class="custom-banner-item banner-2">
+        <div class="cb-image-wrapper">
+          {% if section.settings.img_banner2 != blank %}
+            {{ section.settings.img_banner2 | image_url: width: 1000 | image_tag: class: 'cb-image', loading: 'lazy' }}
+          {% else %}
+            <img src="//via.placeholder.com/800x500" class="cb-image" alt="Placeholder">
+          {% endif %}
+        </div>
+        <div class="cb-content">
+          {% if section.settings.title_2 != blank %}
+            <h3 class="cb-title">{{ section.settings.title_2 | escape }}</h3>
+          {% endif %}
+          {% if section.settings.button_2 != blank %}
+            <span class="cb-button">{{ section.settings.button_2 | escape }}</span>
+          {% endif %}
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BANNER V3",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Setting Banner 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_banner1",
+      "label": "Image 1"
+    },
+    {
+      "type": "color",
+      "id": "bg_overlay_1",
+      "label": "Gradient Color 1",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bg_overlay_1_2",
+      "label": "Gradient Color 2",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "opacity_overlay_1",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title 1",
+      "default": "Buy 2, Get 1 Free. Don't Miss It!"
+    },
+    {
+      "type": "color",
+      "id": "color_title1",
+      "label": "Color Title 1",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_1",
+      "label": "Button 1 text",
+      "default": "Shop now"
+    },
+    {
+      "type": "color",
+      "id": "color_button1",
+      "label": "Button 1 Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover1",
+      "label": "Button 1 Hover Color",
+      "default": "#d69830"
+    },
+    {
+      "type": "url",
+      "id": "url_banner1",
+      "label": "Banner 1 Link"
+    },
+    {
+      "type": "header",
+      "content": "Setting Banner 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_banner2",
+      "label": "Image 2"
+    },
+    {
+      "type": "color",
+      "id": "bg_overlay_2",
+      "label": "Gradient Color 1",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bg_overlay_2_2",
+      "label": "Gradient Color 2",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "opacity_overlay_2",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title 2",
+      "default": "Spend $100 & Enjoy Free Delivery"
+    },
+    {
+      "type": "color",
+      "id": "color_title2",
+      "label": "Color Title 2",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "button_2",
+      "label": "Button 2 text",
+      "default": "Shop now"
+    },
+    {
+      "type": "color",
+      "id": "color_button2",
+      "label": "Button 2 Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "url",
+      "id": "url_banner2",
+      "label": "Banner 2 Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Space"
+    },
+    {
+      "type": "text",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "info": "Defined in pixels. Do not add the 'px' unit."
+    },
+    {
+      "type": "text",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "info": "Defined in pixels. Do not add the 'px' unit."
+    }
+  ],
+  "presets": [
+    {
+      "name": "BANNER V3",
+      "category": "HOME"
+    }
+  ]
+}
+{% endschema %}

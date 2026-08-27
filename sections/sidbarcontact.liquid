@@ -1,0 +1,233 @@
+
+
+<div class="contact-policy section-{{ section.id }}">
+  <div class="page-width">
+    <div class="contact-policy__grid">
+      <div class="contact-policy__info">
+        {% if section.settings.policy_text != blank %}
+          <div class="contact-policy__text rte">
+            {{ section.settings.policy_text }}
+          </div>
+        {% else %}
+          <p>
+            If you would like to know more about our policies, you can consult our 
+            <a href="{{ section.settings.terms_link }}">Terms and Conditions</a>. 
+            You will also be able to follow your order (tracking number will be provided 
+            in an e-mail after ordering). 
+            <a href="{{ section.settings.return_link }}" class="contact-policy__return-link">
+              You wish to return some items? Click here
+            </a>
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="contact-policy__details">
+        <div class="contact-card">
+          <h3>{{ section.settings.address_title | default: 'Address' }}</h3>
+          <p>{{ section.settings.address }}</p>
+
+          <h3>{{ section.settings.phone_title | default: 'Phone' }}</h3>
+          <p>{{ section.settings.phone }}</p>
+
+          <h3>{{ section.settings.email_title | default: 'Email' }}</h3>
+          <p>{{ section.settings.email }}</p>
+
+          <h3>{{ section.settings.hours_title | default: 'Open Hours' }}</h3>
+          <p>{{ section.settings.hours }}</p>
+        </div>
+
+        <div class="contact-form">
+          {% form 'contact' %}
+            <div class="contact-form__fields">
+              <input
+                type="text"
+                name="contact[name]"
+                placeholder="{{ section.settings.name_placeholder | default: 'Your name...' }}"
+                required
+              >
+              <input
+                type="email"
+                name="contact[email]"
+                placeholder="{{ section.settings.email_placeholder | default: 'Your mail...' }}"
+                required
+              >
+              <button type="submit" class="button">
+                {{ section.settings.submit_text | default: 'SEND' }}
+              </button>
+            </div>
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact & Policy",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "policy_text",
+      "label": "Custom policy text",
+      "info": "Leave empty to use default with links below"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Terms link"
+    },
+    {
+      "type": "url",
+      "id": "return_link",
+      "label": "Returns link"
+    },
+    {
+      "type": "text",
+      "id": "address_title",
+      "label": "Address title",
+      "default": "Address"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "Beirut, Old Saida Road – Main road, facing Bashir Ice Cream"
+    },
+    {
+      "type": "text",
+      "id": "phone_title",
+      "label": "Phone title",
+      "default": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+961 76 969 882"
+    },
+    {
+      "type": "text",
+      "id": "email_title",
+      "label": "Email title",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "alsultancosmetics4@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "hours_title",
+      "label": "Hours title",
+      "default": "Open Hours"
+    },
+    {
+      "type": "textarea",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Monday to Friday 09:30 - 17:30\nSaturday & Sunday 10:00 - 15:00"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "label": "Name field placeholder",
+      "default": "Your name..."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email field placeholder",
+      "default": "Your mail..."
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "Submit button text",
+      "default": "SEND"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & Policy"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.contact-policy__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: flex-start;
+}
+.contact-policy__info {
+  flex: 1 1 40%;
+  min-width: 300px;
+}
+.contact-policy__info p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.contact-policy__return-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+.contact-policy__details {
+  flex: 1 1 50%;
+  min-width: 320px;
+}
+.contact-card {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+.contact-card h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+  margin: 1rem 0 0.25rem;
+}
+.contact-card h3:first-of-type {
+  margin-top: 0;
+}
+.contact-card p {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+  line-height: 1.4;
+}
+.contact-form__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.contact-form__fields input {
+  flex: 1 1 calc(50% - 0.5rem);
+  min-width: 200px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.contact-form__fields button {
+  flex: 0 1 auto;
+  padding: 1rem 2.5rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 749px) {
+  .contact-form__fields input,
+  .contact-form__fields button {
+    flex: 1 1 100%;
+  }
+}
+</style>

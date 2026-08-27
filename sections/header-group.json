@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-4",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "custom_liquid_6PbwcG": {
+      "type": "custom-liquid",
+      "name": "sultan-moving-announcement.liquid",
+      "settings": {
+        "custom_liquid": "<style>\n.sultan-ticker{\n  width:100%;\n  height:20px;\n  overflow:hidden;\n  white-space:nowrap;\n  padding:0!important;\n  margin:0!important;\n}\n\n.sultan-ticker__track{\n  display:flex;\n  width:max-content;\n  height:10px;\n  align-items:center;\n  animation:sultanTickerInfinite 10s linear infinite;\n}\n\n.sultan-ticker__group{\n  display:flex;\n  align-items:center;\n  flex-shrink:0;\n  height:10p;\n}\n\n.sultan-ticker__item{\n  display:flex;\n  align-items:center;\n  height:20px;\n  padding:0 18px;\n  font-size:14px;\n  font-weight:600;\n  line-height:14px;\n  letter-spacing:.2px;\n  white-space:nowrap;\n}\n\n@keyframes sultanTickerInfinite{\n  from{transform:translateX(0)}\n  to{transform:translateX(-50%)}\n}\n\n@media(max-width:749px){\n  .sultan-ticker,\n  .sultan-ticker__track,\n  .sultan-ticker__group,\n  .sultan-ticker__item{\n    height:19px;\n  }\n\n  .sultan-ticker__track{\n    animation-duration:8s;\n  }\n\n  .sultan-ticker__item{\n    padding:0 14px;\n    font-size:13px;\n    line-height:13px;\n  }\n}\n</style>\n\n<div class=\"sultan-ticker\">\n  <div class=\"sultan-ticker__track\">\n\n    <div class=\"sultan-ticker__group\">\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n    </div>\n\n    <div class=\"sultan-ticker__group\" aria-hidden=\"true\">\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n      <span class=\"sultan-ticker__item\">BUY 2 GET 1 FREE</span>\n      <span class=\"sultan-ticker__item\">DELIVERY ALL ACROSS LEBANON</span>\n    </div>\n\n  </div>\n</div>",
+        "color_scheme": "scheme-4",
+        "padding_top": 20,
+        "padding_bottom": 12
+      }
+    },
+    "header": {
+      "type": "header",
+      "custom_css": [
+        "span {font-weight: 530;}",
+        ".menu-drawer__account {display: none !important;}"
+      ],
+      "settings": {
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "menu2",
+        "menu_type_desktop": "drawer",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": false,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "custom_liquid_6PbwcG",
+    "header"
+  ]
+}

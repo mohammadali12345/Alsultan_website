@@ -1,0 +1,363 @@
+<div class="whatsapp-widget-container" id="WhatsappWidget">
+  <div class="whatsapp-popup" id="WhatsappPopup">
+    <div class="popup-header">
+      <div class="header-content">
+        <div class="hello-text">
+          <h3>
+            {{ section.settings.header_title }}
+            <span class="wave-emoji">👋</span>
+          </h3>
+          <p>{{ section.settings.header_subtitle }}</p>
+        </div>
+        {% if section.settings.logo_svg != blank %}
+          <div class="header-logo">
+            {{ section.settings.logo_svg }}
+          </div>
+        {% elsif section.settings.logo_image != blank %}
+          <div class="header-logo">
+            <img src="{{ section.settings.logo_image | img_url: '40x40' }}" alt="Logo">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="response-time">
+        <i class="fa fa-clock-o"></i>
+        <span>{{ section.settings.response_text }}</span>
+      </div>
+      <a
+        href="https://wa.me/{{ section.settings.phone_number | replace: ' ', '' | replace: '+', '' }}"
+        target="_blank"
+        class="support-block"
+      >
+        <div class="agent-avatar">
+          {% if section.settings.agent_image != blank %}
+            <img
+              src="{{ section.settings.agent_image | img_url: '50x50', crop: 'center' }}"
+              alt="{{ section.settings.agent_name }}"
+            >
+          {% else %}
+            <div class="avatar-placeholder"></div>
+          {% endif %}
+          <span class="online-status"></span>
+        </div>
+        <div class="agent-info">
+          <h4>{{ section.settings.agent_name }}</h4>
+          <p>{{ section.settings.agent_role }}</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="whatsapp-button" id="WhatsappToggle">
+    <div class="badge-count">1</div>
+    <div class="icon-close">
+      <i class="fa fa-times"></i>
+    </div>
+    <div class="icon-whatsapp">
+      <i class="fa fa-whatsapp"></i>
+    </div>
+  </div>
+</div>
+
+<style>
+  .whatsapp-widget-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    font-family: inherit;
+  }
+  .whatsapp-button {
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: float_wave 2s infinite ease-in-out;
+  }
+
+  @keyframes float_wave {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+  }
+
+  .whatsapp-button:hover {
+    transform: scale(1.1);
+    animation: none;
+  }
+  .whatsapp-button .badge-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff0000;
+    color: #fff;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid #fff;
+  }
+  .whatsapp-button .icon-close {
+    display: none;
+    font-size: 24px;
+  }
+  .whatsapp-button.active .icon-whatsapp {
+    display: none;
+  }
+  .whatsapp-button.active .icon-close {
+    display: block;
+  }
+  .whatsapp-button.active .badge-count {
+    display: none;
+  }
+
+  /* Popup Styles */
+  .whatsapp-popup {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 320px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+  }
+  .whatsapp-popup.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .popup-header {
+    background: linear-gradient(135deg, #128c7e 0%, #25d366 100%);
+    padding: 25px 20px;
+    color: #fff;
+  }
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .hello-text h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hello-text p {
+    margin: 5px 0 0;
+    font-size: 15px;
+    opacity: 0.9;
+  }
+  .header-logo svg,
+  .header-logo img {
+    width: 40px;
+    height: auto;
+  }
+
+  .popup-body {
+    padding: 20px;
+    background: #fdfcf4;
+  }
+  .response-time {
+    background: #fff;
+    border: 1px solid #ffd700;
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  .response-time i {
+    font-size: 16px;
+  }
+  .response-time span b {
+    font-weight: bold;
+  }
+
+  .support-block {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background 0.2s;
+  }
+  .support-block:hover {
+    background: #f9f9f9;
+  }
+  .agent-avatar {
+    position: relative;
+    width: 50px;
+    height: 50px;
+  }
+  .agent-avatar img,
+  .avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .avatar-placeholder {
+    background: #ccc;
+  }
+  .online-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: #4caf50;
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
+  .agent-info h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .agent-info p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: #888;
+  }
+
+  @media (max-width: 480px) {
+    .whatsapp-widget-container {
+      bottom: 20px;
+      right: 20px;
+    }
+    .whatsapp-popup {
+      width: 280px;
+      right: 0;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggleBtn = document.getElementById('WhatsappToggle');
+    var popup = document.getElementById('WhatsappPopup');
+    var widgetContainer = document.getElementById('WhatsappWidget');
+
+    if (toggleBtn && popup) {
+      toggleBtn.addEventListener('click', function () {
+        this.classList.toggle('active');
+        popup.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function (event) {
+        if (widgetContainer && !widgetContainer.contains(event.target)) {
+          toggleBtn.classList.remove('active');
+          popup.classList.remove('active');
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "WhatsApp Widget",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Popup Header"
+    },
+    {
+      "type": "text",
+      "id": "header_title",
+      "label": "Title",
+      "default": "Hello there"
+    },
+    {
+      "type": "text",
+      "id": "header_subtitle",
+      "label": "Subtitle",
+      "default": "How may we help you?"
+    },
+    {
+      "type": "textarea",
+      "id": "logo_svg",
+      "label": "Logo SVG Code"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "header",
+      "content": "Popup Body"
+    },
+    {
+      "type": "text",
+      "id": "response_text",
+      "label": "Response Time Text",
+      "default": "We typically respond within a few minutes"
+    },
+    {
+      "type": "text",
+      "id": "agent_name",
+      "label": "Agent Name",
+      "default": "AlSultan Cosmetics"
+    },
+    {
+      "type": "text",
+      "id": "agent_role",
+      "label": "Agent Role",
+      "default": "Support"
+    },
+    {
+      "type": "image_picker",
+      "id": "agent_image",
+      "label": "Agent Avatar"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "WhatsApp Phone Number",
+      "info": "Include country code (e.g., +1234567890)",
+      "default": "+1234567890"
+    }
+  ],
+  "presets": [
+    {
+      "name": "WhatsApp Widget"
+    }
+  ]
+}
+{% endschema %}

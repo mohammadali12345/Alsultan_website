@@ -1,0 +1,195 @@
+{% if section.settings.desktop_image != blank %}
+<link
+  rel="preload"
+  as="image"
+  href="{{ section.settings.desktop_image | image_url: width: 1500 }}"
+  imagesrcset="
+    {{ section.settings.desktop_image | image_url: width: 750 }} 750w,
+    {{ section.settings.desktop_image | image_url: width: 1100 }} 1100w,
+    {{ section.settings.desktop_image | image_url: width: 1500 }} 1500w
+  "
+  imagesizes="100vw"
+>
+{% endif %}
+
+<div data-section-id="{{ section.id }}" data-section-type="section-adaptive-banner" class="section-adaptive-banner">
+  <div
+    class="adaptive-banner-container"
+    style="{% if section.settings.margin_top != blank %}margin-top: {{ section.settings.margin_top }}px;{% endif %} {% if section.settings.margin_bottom != blank %}margin-bottom: {{ section.settings.margin_bottom }}px;{% endif %}"
+  >
+
+    {%- if section.settings.banner_link != blank -%}
+      <a href="{{ section.settings.banner_link }}" class="d-block w-100 banner-link">
+    {%- endif -%}
+
+    <picture class="adaptive-banner-picture d-block w-100">
+
+      {%- if section.settings.mobile_image != blank -%}
+        <source
+          media="(max-width: 767px)"
+          srcset="
+            {{ section.settings.mobile_image | image_url: width: 375, quality: 75 }} 375w,
+            {{ section.settings.mobile_image | image_url: width: 550, quality: 75 }} 550w,
+            {{ section.settings.mobile_image | image_url: width: 750, quality: 75 }} 750w,
+            {{ section.settings.mobile_image | image_url: width: 1100, quality: 70 }} 1100w
+          "
+          sizes="100vw"
+          width="{{ section.settings.mobile_image.width }}"
+          height="{{ section.settings.mobile_image.height }}"
+        >
+      {%- endif -%}
+
+      {%- if section.settings.desktop_image != blank -%}
+
+        <img
+          src="{{ section.settings.desktop_image | image_url: width: 1500 }}"
+          srcset="
+            {{ section.settings.desktop_image | image_url: width: 750 }} 750w,
+            {{ section.settings.desktop_image | image_url: width: 1100 }} 1100w,
+            {{ section.settings.desktop_image | image_url: width: 1500 }} 1500w,
+            {{ section.settings.desktop_image | image_url: width: 1780 }} 1780w,
+            {{ section.settings.desktop_image | image_url: width: 2000 }} 2000w,
+            {{ section.settings.desktop_image | image_url: width: 3000 }} 3000w
+          "
+          sizes="100vw"
+          width="{{ section.settings.desktop_image.width }}"
+          height="{{ section.settings.desktop_image.height }}"
+          class="img-fluid w-100 adaptive-banner-img"
+          alt="{{ section.settings.desktop_image.alt | default: section.settings.desktop_image.src | escape }}"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+
+      {%- else -%}
+
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg w-100 adaptive-banner-img' }}
+
+      {%- endif -%}
+
+    </picture>
+
+    {%- if section.settings.banner_link != blank -%}
+      </a>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<style>
+
+.section-adaptive-banner .adaptive-banner-container {
+  min-height: {{ section.settings.desktop_height }}px;
+  overflow: hidden;
+  background-color: #f7f7f7;
+}
+
+.section-adaptive-banner .adaptive-banner-picture {
+  display:block;
+  width:100%;
+}
+
+.section-adaptive-banner .adaptive-banner-img {
+  display:block;
+  width:100%;
+  height: {{ section.settings.desktop_height }}px;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+
+  .section-adaptive-banner .adaptive-banner-container {
+
+    {% if section.settings.mobile_image != blank and section.settings.force_desktop_height == false %}
+      min-height: unset;
+      aspect-ratio: {{ section.settings.mobile_image.aspect_ratio }};
+    {% elsif section.settings.force_desktop_height %}
+      min-height: {{ section.settings.desktop_height }}px;
+    {% endif %}
+
+  }
+
+  .section-adaptive-banner .adaptive-banner-img {
+
+    {% if section.settings.force_desktop_height %}
+      height: {{ section.settings.desktop_height }}px;
+    {% else %}
+      height:auto;
+    {% endif %}
+
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Banner (Mobile/Desktop)",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image",
+      "info": "Recommended size: 1920x800"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 200,
+      "max": 1000,
+      "step": 10,
+      "label": "Desktop Banner Height",
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image",
+      "info": "Recommended size: 750x1000"
+    },
+    {
+      "type": "checkbox",
+      "id": "force_desktop_height",
+      "label": "Force Desktop Height on Mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "General Settings"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner Link"
+    },
+    {
+      "type": "text",
+      "id": "margin_top",
+      "label": "Margin Top (px)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (px)",
+      "default": "0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner (Mobile/Desktop)",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,269 @@
+{% schema %}
+{
+  "name": "Brands Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Brands"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "label": "Columns (Desktop)",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Columns (Mobile)",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Heading Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#e5b66d"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Brand Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo Image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Link to Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Brand Name",
+          "info": "Used for accessibility (alt text)."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brands Grid",
+      "blocks": [{ "type": "logo" }, { "type": "logo" }, { "type": "logo" }, { "type": "logo" }, { "type": "logo" }]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #shopify-section-{{ section.id }} .brands-grid-wrapper {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .brands-grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .brands-heading-container {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .brands-heading {
+    color: {{ section.settings.text_color }};
+    font-size: 1.8rem; /* Matches typical H2 size comfortably */
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+  }
+
+  .brands-heading::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: {{ section.settings.accent_color }};
+    margin: 10px auto 0;
+  }
+
+  .brands-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding-bottom: 20px; /* Space for scroll action ease */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE 10+ */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .brands-grid::-webkit-scrollbar {
+    background: transparent; /* Chrome/Safari/Webkit */
+    height: 0px;
+    width: 0px;
+    display: none;
+  }
+
+  .brands-grid .brand-card {
+    /* Calculate width: (100% - total_gap_width) / columns */
+    flex: 0 0 calc((100% - ({{ section.settings.columns_mobile }} - 1) * 20px) / {{ section.settings.columns_mobile }});
+    scroll-snap-align: start;
+    width: 100%; /* Fallback */
+  }
+
+  @media (min-width: 768px) {
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+      gap: 30px;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    .brands-grid .brand-card {
+      flex: unset;
+      width: auto;
+    }
+  }
+
+  .brand-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px; /* Slightly rounded per design */
+    aspect-ratio: 1 / 1; /* Force square shape */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08); /* Soft hover shadow */
+    border-color: #d0d0d0;
+  }
+
+  .brand-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: grayscale(100%); /* Optional: makes logos uniform, remove if unwanted */
+    opacity: 0.8;
+    transition: filter 0.3s, opacity 0.3s;
+  }
+
+  .brand-card:hover .brand-logo-img {
+    filter: grayscale(0%); /* Full color on hover */
+    opacity: 1;
+  }
+
+
+  .brand-logo-img {
+     filter: none;
+     opacity: 1;
+  }
+</style>
+
+<div class="brands-grid-wrapper">
+  <div class="brands-grid-container">
+    {% if section.settings.heading != blank %}
+      <div class="brands-heading-container">
+        <h2 class="brands-heading">{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="brands-grid">
+      {% for block in section.blocks %}
+        {% assign brand_collection = collections[block.settings.collection] %}
+
+        {% if brand_collection != blank %}
+          <a href="{{ brand_collection.url }}" class="brand-card">
+        {% else %}
+          <div class="brand-card">
+        {% endif %}
+
+        {% if block.settings.image != blank %}
+          {% assign alt_text = block.settings.title | default: brand_collection.title | default: 'Brand logo' %}
+          {{
+            block.settings.image
+            | image_url: width: 300
+            | image_tag: loading: 'lazy', class: 'brand-logo-img', alt: alt_text
+          }}
+        {% else %}
+          <!-- Placeholder -->
+          <svg
+            class="brand-logo-img"
+            width="100"
+            height="100"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="10" y="30" width="80" height="40" rx="4" fill="#E0E0E0"/>
+            <text x="50" y="55" font-family="Arial" font-size="12" fill="#999" text-anchor="middle">LOGO</text>
+          </svg>
+        {% endif %}
+
+        {% if brand_collection != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

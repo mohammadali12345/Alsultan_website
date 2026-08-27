@@ -1,0 +1,75 @@
+<section class="sultan-refill-section" style="background-image: url('{{ section.settings.bg_image | img_url: 'master' }}');">
+  <div class="container-sultan">
+    <div class="sultan-flex">
+      
+      <div class="sultan-text-content">
+        <h2>{{ section.settings.title }}</h2>
+        <p>{{ section.settings.description }}</p>
+      </div>
+
+      <div class="sultan-product-grid">
+        {% for block in section.blocks %}
+          <div class="sultan-card">
+            <div class="sultan-image-wrapper">
+              <img src="{{ block.settings.image | img_url: '600x' }}" alt="{{ block.settings.p_title }}">
+              {% if block.settings.show_socials %}
+                <div class="social-overlay">
+                  <a href="#"><i class="fa fa-facebook"></i></a>
+                  <a href="#"><i class="fa fa-instagram"></i></a>
+                  <a href="#"><i class="fa fa-tiktok"></i></a>
+                </div>
+              {% endif %}
+            </div>
+            <h3>{{ block.settings.p_title }}</h3>
+          </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.sultan-refill-section {
+  background-color: #1a1a1a; /* Fallback */
+  background-size: cover;
+  color: #fff;
+  padding: 80px 0;
+}
+.sultan-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+.sultan-text-content { flex: 1; min-width: 300px; }
+.sultan-text-content h2 { font-size: 48px; margin-bottom: 20px; font-weight: bold; }
+.sultan-product-grid { flex: 2; display: flex; gap: 20px; }
+.sultan-card { background: #fff; color: #333; flex: 1; text-align: center; }
+.sultan-card h3 { padding: 15px; font-size: 18px; text-transform: uppercase; margin: 0; }
+.sultan-image-wrapper { position: relative; overflow: hidden; }
+.sultan-image-wrapper img { width: 100%; display: block; }
+</style>
+
+{% schema %}
+{
+  "name": "Refill Perfumes",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Background Texture" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Refill Perfumes By Sultan" },
+    { "type": "textarea", "id": "description", "label": "Description" }
+  ],
+  "blocks": [
+    {
+      "type": "product_item",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Product Image" },
+        { "type": "text", "id": "p_title", "label": "Product Name" },
+        { "type": "checkbox", "id": "show_socials", "label": "Show Social Icons", "default": true }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Sultan Refill Section" }]
+}
+{% endschema %}

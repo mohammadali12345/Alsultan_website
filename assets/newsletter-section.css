@@ -1,0 +1,179 @@
+.newsletter__wrapper {
+  padding-right: calc(4rem / var(--font-body-scale));
+  padding-left: calc(4rem / var(--font-body-scale));
+}
+
+@media screen and (min-width: 750px) {
+  .newsletter__wrapper {
+    padding-right: 9rem;
+    padding-left: 9rem;
+  }
+}
+
+.newsletter__wrapper>* {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.newsletter__wrapper>*+* {
+  margin-top: 2rem;
+}
+
+.newsletter__wrapper>*+.newsletter-form {
+  margin-top: 3rem;
+}
+
+.newsletter__subheading {
+  max-width: 70rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.newsletter__wrapper .newsletter-form__field-wrapper {
+  max-width: 36rem;
+}
+
+.newsletter-form__field-wrapper .newsletter-form__message {
+  margin-top: 1.5rem;
+}
+
+.newsletter__button {
+  margin-top: 3rem;
+  width: fit-content;
+}
+
+@media screen and (min-width: 750px) {
+  .newsletter__button {
+    flex-shrink: 0;
+    margin: 0 0 0 1rem;
+  }
+}
+
+/* Custom Newsletter CSS Overrides for Premium Design */
+.newsletter__wrapper {
+  background: #fdfbf8;
+  /* Fallback color */
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  padding: 8rem 1.5rem;
+  /* Increased padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.newsletter__wrapper h2 {
+  color: #471b23;
+  /* Dark burgundy */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+/* Underline under the title */
+.newsletter__wrapper h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background-color: #000;
+}
+
+.newsletter__subheading {
+  color: #222;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 25px;
+  margin-bottom: 35px;
+}
+
+.newsletter-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.newsletter__wrapper .newsletter-form__field-wrapper {
+  max-width: 100%;
+  /* Override default 36rem constraint */
+}
+
+.newsletter-form__field-wrapper .field {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  background: #fdfbf8;
+  /* Match wrapper to blend slightly or #f4f0e6 for subtle contrast */
+  padding: 0;
+  border: none;
+  height: 60px;
+  width: 100%;
+}
+
+/* Remove default border radius and box shadow */
+.newsletter-form__field-wrapper .field::before,
+.newsletter-form__field-wrapper .field::after {
+  display: none !important;
+}
+
+.newsletter-form__field-wrapper .field__input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 20px;
+  font-size: 14px;
+  color: #666;
+  border-radius: 0;
+}
+
+.newsletter-form__field-wrapper .field__input:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+.newsletter-form__field-wrapper .field__label {
+  display: none;
+  /* Hide default floating label */
+}
+
+/* Custom Submit Button */
+.newsletter-form__button,
+.newsletter-form__button:hover {
+  position: relative;
+  background: #000 !important;
+  color: #fff !important;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  margin: 0;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
+}
+
+.newsletter-form__button svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}

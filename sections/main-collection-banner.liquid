@@ -1,0 +1,311 @@
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+@media (max-width: 768px) {
+  .collection-banner { 
+    min-height: 400px!important; 
+}}
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .collection-banner {
+    position: relative;
+    width: 100%;
+    min-height: 300px; 
+    display: flex;
+    align-items: center;
+    justify-content: {{ section.settings.text_alignment }};
+    text-align: {{ section.settings.text_alignment }};
+    background-color: {{ section.settings.bg_color }};
+    overflow: hidden;
+    margin: 0 !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-banner {
+      min-height: {{ section.settings.banner_height }}px;
+    }
+  }
+
+  .collection-banner__bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    display: block;
+  }
+
+  .collection-banner__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    z-index: 1;
+  }
+
+  .collection-banner__content {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 2rem;
+    color: {{ section.settings.text_color }};
+    max-width: 800px;
+  }
+
+  .collection-banner__title {
+    margin: 0;
+    font-size: 2.4rem; /* Significantly smaller for mobile */
+    line-height: 1.1;
+    color: {{ section.settings.text_color }};
+    font-weight: 500;
+    text-transform: capitalize;
+    letter-spacing: -0.02em;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-banner__title {
+      font-size: 5.5rem;
+    }
+  }
+
+  .collection-banner__description {
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .collection-banner__breadcrumbs {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    display: flex;
+    justify-content: {% if section.settings.text_alignment == 'center' %}center{% else %}flex-start{% endif %};
+    gap: 0.8rem;
+    opacity: 0.9;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .collection-banner__breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .collection-banner__breadcrumbs a:hover {
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  .collection-banner__breadcrumbs span {
+    color: inherit;
+    opacity: 0.5;
+  }
+{%- endstyle -%}
+
+<div class="collection-banner section-{{ section.id }}-padding">
+  {%- liquid
+    assign banner_image = section.settings.background_image | default: collection.image
+  -%}
+
+  {%- if banner_image != blank -%}
+    <picture class="collection-banner__picture">
+      {%- if section.settings.mobile_background_image != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="
+            {{ section.settings.mobile_background_image | image_url: width: 375 }} 375w,
+            {{ section.settings.mobile_background_image | image_url: width: 550 }} 550w,
+            {{ section.settings.mobile_background_image | image_url: width: 750 }} 750w,
+            {{ section.settings.mobile_background_image | image_url: width: 1100 }} 1100w
+          "
+          sizes="100vw"
+        >
+      {%- endif -%}
+      {{
+        banner_image
+        | image_url: width: 3840
+        | image_tag:
+          loading: 'eager',
+          widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+          class: 'collection-banner__bg-image'
+      }}
+    </picture>
+  {%- else -%}
+    <div
+      class="collection-banner__placeholder"
+      style="position: absolute; top:0; left:0; width:100%; height:100%; background: {{ section.settings.bg_color }};"
+    ></div>
+  {%- endif -%}
+
+  <div class="collection-banner__overlay"></div>
+
+  <div class="collection-banner__content page-width">
+    <h1 class="collection-banner__title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+      <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+      {{ collection.title | escape }}
+    </h1>
+
+    {%- if section.settings.show_collection_description and collection.description != blank -%}
+      <div class="collection-banner__description rte">
+        {{ collection.description }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_breadcrumbs -%}
+      <nav class="collection-banner__breadcrumbs" aria-label="breadcrumbs">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span>/</span>
+        <span>{{ collection.title }}</span>
+      </nav>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Collection Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image & Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image override",
+      "info": "Defaults to collection image if blank."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile Background Image override",
+      "info": "Optional. Use a tall image for mobile screens (up to 749px)."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fallback Background Color",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Text"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#2c332f"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "unit": "px",
+      "label": "Min Banner Height",
+      "default": 350
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show Collection Description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show Breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

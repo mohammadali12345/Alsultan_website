@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand_information_Xjiw3E": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "link_list_QLykAC": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Help & Information",
+            "menu": "help-information"
+          }
+        },
+        "link_list_rx6FhN": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "menu2"
+          }
+        },
+        "link_list_AftK6J": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Contact Us",
+            "menu": "categories"
+          }
+        }
+      },
+      "block_order": [
+        "brand_information_Xjiw3E",
+        "link_list_QLykAC",
+        "link_list_rx6FhN",
+        "link_list_AftK6J"
+      ],
+      "custom_css": [
+        "@media (max-width: 768px) {.footer__content-top {padding-bottom: 0; }}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-5",
+        "newsletter_enable": false,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": false,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": false,
+        "margin_top": 0,
+        "show_whatsapp": true,
+        "whatsapp_number": "96176969882",
+        "padding_top": 48,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

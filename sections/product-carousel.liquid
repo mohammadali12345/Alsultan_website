@@ -1,0 +1,429 @@
+{%- liquid
+  assign marquee_speed = section.settings.speed
+  assign marquee_gap = section.settings.gap
+  assign image_aspect_ratio = section.settings.image_aspect_ratio
+
+  assign products_to_show = section.settings.product_list
+  if products_to_show == blank
+    assign products_to_show = collections[section.settings.collection].products
+  endif
+-%}
+
+<style>
+  .marquee-product-carousel-{{ section.id }} {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding-top: {{ section.settings.top_padding }}px;
+    padding-bottom: {{ section.settings.bottom_padding }}px;
+    background-color: {{ section.settings.bg_color }};
+    --color-text: {{ section.settings.text_color }};
+    --color-text-secondary: {{ section.settings.text_color | color_modify: 'alpha', 0.8 }};
+    --radius-image: {{ section.settings.image_radius }}px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll {{ marquee_speed }}s linear infinite;
+    gap: {{ marquee_gap }}px;
+    padding: 20px 0;
+  }
+
+  /* Pause on hover if setting enabled */
+  {% if section.settings.pause_on_hover %}
+  .marquee-product-carousel-{{ section.id }}:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  {% endif %}
+
+  @keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - ({{ marquee_gap }}px / 2))); }
+  }
+
+  .marquee-item {
+    flex: 0 0 auto;
+    width: {{ section.settings.item_width_desktop }}px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .marquee-item__image-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-image, 20px);
+    overflow: hidden;
+    background-color: #ffffff; /* White background for the card as per image */
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .marquee-item__image-wrapper.aspect-square { aspect-ratio: 1 / 1; }
+  .marquee-item__image-wrapper.aspect-portrait { aspect-ratio: 4 / 5; }
+  .marquee-item__image-wrapper.aspect-landscape { aspect-ratio: 16 / 9; }
+
+  .marquee-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .marquee-item:hover .marquee-item__image {
+    transform: scale(1.05);
+  }
+
+  .marquee-item__content {
+    text-align: center;
+    width: 100%;
+  }
+
+  .marquee-item__title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+    color: var(--color-text);
+    text-transform: uppercase; /* Uppercase as per image */
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  .marquee-item__price {
+    font-size: 14px;
+    text-align: center;
+    color: var(--color-text-secondary);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .section-header__content-title {
+    color: var(--color-text);
+    margin: 0;
+    {%- if section.settings.bg_color == '#4a1017' or section.settings.bg_color == '#4A1017' -%}
+      color: #ffffff;
+    {%- endif -%}
+  }
+
+  @media screen and (max-width: 749px) {
+    .marquee-item {
+      width: {{ section.settings.item_width_mobile }}px;
+    }
+    .marquee-track {
+        gap: calc({{ marquee_gap }}px * 0.7);
+    }
+    .marquee-item__title {
+      font-size: 12px;
+    }
+    .marquee-item__price {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div class="marquee-product-carousel-{{ section.id }}">
+  <div
+    class="section-inner"
+    style="max-width: {% if section.settings.width == 'page-width' %}1400px{% else %}100%{% endif %}; margin: 0 auto; padding: 0 20px;"
+  >
+    {%- if section.settings.section_header_heading != blank
+      or section.settings.section_header_heading_secondary != blank
+    -%}
+      <div class="section-header">
+        <div class="section-header__content">
+          <{{ section.settings.section_header_heading_tag }} class="section-header__content-title">
+            {{ section.settings.section_header_heading }}
+            {%- if section.settings.section_header_heading_secondary != blank -%}
+              <span
+                class="section-header__heading-secondary"
+                style="
+                  {%- if section.settings.section_header_heading_secondary_new_line -%}
+                    display: block;
+                    margin-top: 0.1em;
+                  {%- else -%}
+                    display: inline;
+                    margin-left: 0.3em;
+                  {%- endif -%}
+                  font-size: 0.8em;
+                  opacity: 0.8;
+                "
+              >
+                {{- section.settings.section_header_heading_secondary -}}
+              </span>
+            {%- endif -%}
+          </{{ section.settings.section_header_heading_tag }}>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="marquee-container">
+      <div class="marquee-track">
+        {%- capture marquee_content -%}
+          {%- if products_to_show != blank and products_to_show.count > 0 -%}
+            {%- for product in products_to_show limit: section.settings.product_limit -%}
+              <a href="{{ product.url }}" class="marquee-item">
+                <div class="marquee-item__image-wrapper aspect-{{ image_aspect_ratio }}">
+                  {%- if product.featured_media -%}
+                    {%- capture sizes -%}(min-width: 750px) {{ section.settings.item_width_desktop }}px, {{ section.settings.item_width_mobile }}px{%- endcapture -%}
+                    {{ product.featured_media | image_url: width: 600 | image_tag: 
+                      loading: 'lazy', 
+                      sizes: sizes, 
+                      widths: '200, 300, 400, 600', 
+                      class: 'marquee-item__image' 
+                    }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'marquee-item__image' }}
+                  {%- endif -%}
+                </div>
+                <div class="marquee-item__content">
+                  {%- if section.settings.show_product_title -%}
+                    <h3 class="marquee-item__title">{{ product.title }}</h3>
+                  {%- endif -%}
+                  {%- if section.settings.show_product_price -%}
+                    <div class="marquee-item__price">{{ product.price | money }}</div>
+                  {%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+             {%- for i in (1..6) -%}
+              <div class="marquee-item">
+                <div class="marquee-item__image-wrapper aspect-{{ image_aspect_ratio }}">
+                   {{ 'product-' | append: i | placeholder_svg_tag: 'marquee-item__image' }}
+                </div>
+                <div class="marquee-item__content">
+                  <h3 class="marquee-item__title">Example Product {{ i }}</h3>
+                  <div class="marquee-item__price">{{ 1999 | money }}</div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endcapture -%}
+
+        {{ marquee_content }}
+        {{ marquee_content }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee Product Carousel",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#4a1017"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "id": "section_header_heading",
+      "type": "inline_richtext",
+      "label": "Heading",
+      "default": "Our Products"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "section_header_heading_secondary",
+      "label": "Secondary Heading",
+      "default": "Shop our latest additions"
+    },
+    {
+      "type": "checkbox",
+      "id": "section_header_heading_secondary_new_line",
+      "label": "Place secondary heading on new line",
+      "default": false
+    },
+    {
+      "id": "section_header_heading_tag",
+      "type": "select",
+      "label": "Heading Tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Product Selection"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Select Specific Products",
+      "info": "Selection here overrides the collection below."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "label": "Product Limit",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Carousel Animation"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Scroll Speed (s)",
+      "default": 25,
+      "info": "Lower is faster"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between items",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Item Styling"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "Image Aspect Ratio",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (16:9)" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Border Radius",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "item_width_desktop",
+      "min": 150,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Item Width (Desktop)",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "item_width_mobile",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Item Width (Mobile)",
+      "default": 200
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_title",
+      "label": "Show Product Title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_price",
+      "label": "Show Product Price",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Section Width",
+      "options": [
+        { "value": "page-width", "label": "Page Width" },
+        { "value": "full-width-padded", "label": "Full Width Padded" }
+      ],
+      "default": "full-width-padded"
+    },
+    {
+      "type": "range",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Product Carousel"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,191 @@
+{{ 'section-video-text.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="video-text-section"
+  style="margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px; background-color: {{ section.settings.bg_color }};"
+>
+  <div class="video-text-container">
+    <div class="video-text-grid {% if section.settings.layout == 'right' %}media-right{% endif %}">
+      <!-- Media Column -->
+      <div class="vt-media-column js-video-trigger" data-video-url="{{ section.settings.video_url }}">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+        {% else %}
+          <img src="https://via.placeholder.com/800x600" alt="Video Placeholder">
+        {% endif %}
+
+        <div class="vt-play-button">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Text Column -->
+      <div class="vt-text-column">
+        {% if section.settings.heading != blank %}
+          <h2 class="vt-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="vt-description rte">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+          <a href="{{ section.settings.button_link }}" class="vt-button">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div class="vt-modal js-video-modal">
+  <div class="vt-modal-content">
+    <button class="vt-modal-close js-modal-close">&times;</button>
+    <div class="js-video-container"></div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const trigger = document.querySelector('.js-video-trigger');
+    const modal = document.querySelector('.js-video-modal');
+    const closeBtn = document.querySelector('.js-modal-close');
+    const container = document.querySelector('.js-video-container');
+
+    if (!trigger || !modal) return;
+
+    trigger.addEventListener('click', function () {
+      const url = this.getAttribute('data-video-url');
+      let embedHtml = '';
+
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        let videoId = '';
+        if (url.includes('youtu.be/')) {
+          videoId = url.split('youtu.be/')[1].split('?')[0];
+        } else {
+          videoId = url.split('v=')[1].split('&')[0];
+        }
+        embedHtml = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      } else if (url.includes('vimeo.com')) {
+        const videoId = url.split('/').pop();
+        embedHtml = `<iframe src="https://player.vimeo.com/video/${videoId}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      } else if (url.endsWith('.mp4')) {
+        embedHtml = `<video src="${url}" controls autoplay style="width:100%; height:100%;"></video>`;
+      }
+
+      container.innerHTML = embedHtml;
+      modal.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeModal() {
+      modal.classList.remove('is-active');
+      container.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Video Scent Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Cover Image"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "Supports YouTube, Vimeo, or .mp4 links"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "YOUR SIGNATURE SCENT, SUSTAINABLY"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Why let your favorite fragrance fade when you can refill and relive it? Our refillable perfume options let you keep the essence you love while reducing waste and saving on every bottle.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Media Alignment",
+      "options": [
+        { "value": "left", "label": "Media Left" },
+        { "value": "right", "label": "Media Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Scent Section"
+    }
+  ]
+}
+{% endschema %}
