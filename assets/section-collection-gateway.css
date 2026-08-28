@@ -609,6 +609,14 @@ collection-gateway,
   color: var(--cg-muted);
 }
 
+.cg__product--no-price .cg__product-line {
+  margin-bottom: 0;
+}
+
+.cg__product--no-price .cg__product-view {
+  margin-top: 0.4rem;
+}
+
 .cg__product-view {
   margin-top: 0.6rem;
   font-family: var(--font-heading-family, 'Poppins', sans-serif);

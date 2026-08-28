@@ -123,10 +123,19 @@
 
   {%- for block in section.blocks -%}
     {%- assign collection = collections[block.settings.collection] -%}
+    {%- liquid
+      assign hide_product_price = false
+      if block.settings.hide_product_price
+        assign hide_product_price = true
+      endif
+      if collection.handle == 'refill-bottles'
+        assign hide_product_price = true
+      endif
+    -%}
     <template id="cg-products-{{ section.id }}-{{ forloop.index0 }}">
       {%- if collection != blank and collection.products_count > 0 -%}
         {%- for product in collection.products limit: section.settings.products_to_show -%}
-          <a href="{{ product.url }}" class="cg__product" role="listitem">
+          <a href="{{ product.url }}" class="cg__product{% if hide_product_price %} cg__product--no-price{% endif %}" role="listitem">
             <div class="cg__product-media">
               <div class="cg__product-media-inner">
               {%- if product.featured_image -%}
@@ -157,7 +166,9 @@
             </div>
             <h3 class="cg__product-title">{{ product.title | escape }}</h3>
             <span class="cg__product-line" aria-hidden="true"></span>
-            <span class="cg__product-price">{{ product.price | money }}</span>
+            {%- unless hide_product_price -%}
+              <span class="cg__product-price">{{ product.price | money }}</span>
+            {%- endunless -%}
             <span class="cg__product-view">{{ section.settings.product_view_label | default: 'VIEW PRODUCT' | escape }} →</span>
           </a>
         {%- endfor -%}
@@ -278,6 +289,12 @@
           "id": "cta_label",
           "label": "Panel CTA label",
           "default": "EXPLORE COLLECTION"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_product_price",
+          "label": "Hide product prices in rail",
+          "default": false
         }
       ]
     }
@@ -297,7 +314,8 @@
           "type": "collection_tab",
           "settings": {
             "title": "Refill Bottles",
-            "description": "Discover your favorite scents in convenient refill formats."
+            "description": "Discover your favorite scents in convenient refill formats.",
+            "hide_product_price": true
           }
         }
       ]

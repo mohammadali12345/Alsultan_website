@@ -248,7 +248,8 @@
             "title": "Refill Bottles",
             "description": "Discover your favorite scents in convenient refill formats.",
             "image_position": "center center",
-            "cta_label": "EXPLORE COLLECTION"
+            "cta_label": "EXPLORE COLLECTION",
+            "hide_product_price": true
           }
         }
       },
