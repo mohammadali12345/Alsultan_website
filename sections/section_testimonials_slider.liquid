@@ -1,49 +1,386 @@
+{%- liquid
+  assign block_count = section.blocks.size
+  assign default_active = section.settings.default_active_item | default: 1 | minus: 1
+  if default_active < 0
+    assign default_active = 0
+  endif
+  if block_count > 0 and default_active >= block_count
+    assign default_active = 0
+  endif
+
+  assign ticker_phrase = section.settings.band_text | default: 'REAL STORIES — REAL EXPERIENCES — AL SULTAN COSMETICS — CUSTOMER STORIES —'
+  assign ticker_repeat = ticker_phrase | append: ' ' | append: ticker_phrase | append: ' ' | append: ticker_phrase | append: ' ' | append: ticker_phrase
+
+  assign next_active = default_active | plus: 1
+  if block_count > 0 and next_active >= block_count
+    assign next_active = 0
+  endif
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+{{ 'section-testimonials-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-testimonials-slider.js' | asset_url }}" defer="defer"></script>
+
+<testimonials-slider
+  id="TestimonialsSlider-{{ section.id }}"
+  class="ts"
+  data-section-id="{{ section.id }}"
+  data-default-active="{{ default_active }}"
+  data-autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
+  data-autoplay-interval="{{ section.settings.autoplay_interval | default: 7000 }}"
+  data-ticker-speed-desktop="{{ section.settings.ticker_speed_desktop | default: 30 }}"
+  data-ticker-speed-mobile="{{ section.settings.ticker_speed_mobile | default: 22 }}"
+  style="--ts-bg: {{ section.settings.bg_color | default: '#FAF8F3' }};"
+>
+  <section class="ts__shell" aria-labelledby="TestimonialsHeading-{{ section.id }}">
+    {%- capture ts_editorial_panel -%}
+      <div class="ts__panel-window" data-panel-box>
+        <div class="ts__panel-stack" data-panel-stack>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign item_num = forloop.index | prepend: '0' | slice: -2, 2
+              assign preview = block.settings.quote | strip_html | truncate: 72
+              assign is_active = false
+              if forloop.index0 == default_active
+                assign is_active = true
+              endif
+              assign rating_value = block.settings.rating | default: 5
+            -%}
+            <article
+              class="ts__panel-slide{% if is_active %} is-active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              data-name="{{ block.settings.author_name | default: 'Customer' | escape }}"
+              data-num="{{ item_num }}"
+            >
+              <span class="ts__panel-num">{{ item_num }}</span>
+              <p class="ts__panel-name">{{ block.settings.author_name | default: 'Customer' | escape }}</p>
+              <div class="ts__panel-rating">
+                <span class="ts__panel-rating-text">{{ rating_value }} out of 5 stars</span>
+                <span class="ts__panel-stars" aria-hidden="true">
+                  {%- for i in (1..rating_value) -%}★{%- endfor -%}
+                  {%- assign empty_stars = 5 | minus: rating_value -%}
+                  {%- for i in (1..empty_stars) -%}☆{%- endfor -%}
+                </span>
+              </div>
+              {%- if preview != blank -%}
+                <p class="ts__panel-preview">“{{ preview | escape }}”</p>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <div class="ts__panel-progress" aria-hidden="true">
+          <span class="ts__panel-progress-current" data-panel-progress-current>{{ default_active | plus: 1 | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="ts__panel-progress-track">
+            <span class="ts__panel-progress-fill" data-panel-progress-fill style="--ts-progress: {% if block_count > 0 %}{{ default_active | plus: 1 | times: 100 | divided_by: block_count }}{% else %}0{% endif %}%;"></span>
+          </span>
+          <span class="ts__panel-progress-total" data-panel-progress-total>{{ block_count | prepend: '0' | slice: -2, 2 }}</span>
+        </div>
+
+        <button type="button" class="ts__panel-next-hint" data-panel-next-hint aria-label="Show next customer story">
+          <span class="ts__panel-next-label">NEXT STORY</span>
+          <span class="ts__panel-next-meta" data-panel-next-meta>
+            {%- if block_count > 0 -%}
+              {%- assign next_block = section.blocks[next_active] -%}
+              {%- assign next_num = next_active | plus: 1 | prepend: '0' | slice: -2, 2 -%}
+              {{ next_num }} — {{ next_block.settings.author_name | default: 'Customer' | escape }}
+            {%- endif -%}
+          </span>
+        </button>
+
+        <div class="ts__panel-nav">
+          <button type="button" class="ts__panel-prev" data-panel-prev aria-label="Show previous customer story">
+            <span class="ts__panel-prev-arrow" aria-hidden="true">←</span>
+            <span>PREVIOUS</span>
+          </button>
+          <button type="button" class="ts__panel-next" data-panel-next aria-label="Show next customer story">
+            <span class="ts__panel-next-label-desktop">NEXT</span>
+            <span class="ts__panel-next-label-mobile">NEXT STORY</span>
+            <span class="ts__panel-next-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    {%- endcapture -%}
+
+    <div class="ts__layout">
+      <div class="ts__featured-col">
+        <header class="ts__intro">
+          {%- if section.settings.eyebrow != blank -%}
+            <div class="ts__eyebrow-wrap">
+              <span class="ts__eyebrow-line" aria-hidden="true"></span>
+              <p class="ts__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            </div>
+          {%- endif -%}
+
+          <h2 class="ts__heading" id="TestimonialsHeading-{{ section.id }}">
+            {%- if section.settings.heading_line_1 != blank -%}
+              <span class="ts__heading-line">{{ section.settings.heading_line_1 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.heading_line_2 != blank -%}
+              <span class="ts__heading-line">{{ section.settings.heading_line_2 | escape }}</span>
+            {%- endif -%}
+          </h2>
+        </header>
+
+        <div class="ts__featured-area" data-featured-area>
+          <span class="ts__deco-quote" aria-hidden="true">“</span>
+
+          <div class="ts__story-stack ts__story-stack--quote">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign is_active = false
+                if forloop.index0 == default_active
+                  assign is_active = true
+                endif
+                assign rating_value = block.settings.rating | default: 5
+              -%}
+              <article
+                class="ts__story{% if is_active %} is-active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="ts__rating">
+                  <span class="ts__rating-text">{{ rating_value }} out of 5 stars</span>
+                  <span class="ts__stars" aria-hidden="true">
+                    {%- for i in (1..rating_value) -%}★{%- endfor -%}
+                    {%- assign empty_stars = 5 | minus: rating_value -%}
+                    {%- for i in (1..empty_stars) -%}☆{%- endfor -%}
+                  </span>
+                </div>
+                {%- if block.settings.quote != blank -%}
+                  <blockquote class="ts__quote" cite="#">
+                    <p>{{ block.settings.quote | escape }}</p>
+                  </blockquote>
+                {%- endif -%}
+              </article>
+            {%- endfor -%}
+          </div>
+
+          <div class="ts__band-shell" aria-hidden="true">
+            <div class="ts__band">
+              <div class="ts__band-ticker-viewport">
+                <div class="ts__band-ticker-stage" data-ticker-stage>
+                  <div class="ts__band-ticker-track" data-ticker-track>
+                    <span class="ts__band-text">{{ ticker_repeat | escape }}</span>
+                  </div>
+                  <div class="ts__band-ticker-track ts__band-ticker-track--clone" data-ticker-clone aria-hidden="true">
+                    <span class="ts__band-text">{{ ticker_repeat | escape }}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="ts__gold-line" data-gold-line aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="ts__story-stack ts__story-stack--meta">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign item_num = forloop.index | prepend: '0' | slice: -2, 2
+                assign is_active = false
+                if forloop.index0 == default_active
+                  assign is_active = true
+                endif
+                assign story_label = block.settings.author_title
+                if story_label == blank
+                  assign story_label = 'CUSTOMER STORY ' | append: item_num
+                endif
+              -%}
+              <article class="ts__story ts__story--meta{% if is_active %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+                <div class="ts__identity">
+                  {%- if block.settings.author_image != blank -%}
+                    {{
+                      block.settings.author_image
+                      | image_url: width: 160
+                      | image_tag:
+                        class: 'ts__avatar',
+                        loading: 'lazy',
+                        widths: '80, 120, 160',
+                        sizes: '72px',
+                        alt: block.settings.author_name | escape
+                    }}
+                  {%- else -%}
+                    <span class="ts__avatar ts__avatar--fallback" aria-hidden="true"></span>
+                  {%- endif -%}
+                  <div class="ts__meta">
+                    <span class="ts__meta-line" aria-hidden="true"></span>
+                    {%- if block.settings.author_name != blank -%}
+                      <p class="ts__author-name">{{ block.settings.author_name | escape }}</p>
+                    {%- endif -%}
+                    <p class="ts__story-label">{{ story_label | escape }}</p>
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+
+          {%- if block_count > 0 -%}
+            <div class="ts__index-panel ts__index-panel--mobile" aria-label="{{ section.settings.index_heading | default: 'Customer Index' | escape }}">
+              {%- if section.settings.index_heading != blank -%}
+                <h3 class="ts__index-heading ts__index-heading--mobile">{{ section.settings.index_heading | escape }}</h3>
+              {%- endif -%}
+              {{ ts_editorial_panel }}
+            </div>
+
+            <div class="ts__featured-nav">
+              <span class="ts__counter">
+                <span data-counter-current>{{ default_active | plus: 1 | prepend: '0' | slice: -2, 2 }}</span>
+                /
+                <span data-counter-total>{{ block_count | prepend: '0' | slice: -2, 2 }}</span>
+              </span>
+              <button type="button" class="ts__next-btn" aria-label="Show next customer story">
+                <span>NEXT STORY</span>
+                <span class="ts__next-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="ts__divider" aria-hidden="true"></div>
+
+      <aside class="ts__index-panel ts__index-panel--desktop" aria-label="{{ section.settings.index_heading | default: 'Customer Index' | escape }}">
+        {%- if section.settings.index_heading != blank -%}
+          <h3 class="ts__index-heading">{{ section.settings.index_heading | escape }}</h3>
+        {%- endif -%}
+        {{ ts_editorial_panel }}
+      </aside>
+    </div>
+
+    <div class="ts__footer-line" aria-hidden="true"></div>
+  </section>
+</testimonials-slider>
+
 {% schema %}
 {
   "name": "Testimonials Slider",
+  "tag": "section",
+  "class": "section section-testimonials-slider",
   "settings": [
     {
       "type": "header",
-      "content": "Layout Colors"
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CUSTOMER STORIES"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Loved by"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Our Customers"
+    },
+    {
+      "type": "text",
+      "id": "index_heading",
+      "label": "Index heading",
+      "default": "CUSTOMER INDEX"
+    },
+    {
+      "type": "text",
+      "id": "band_text",
+      "label": "Band ticker text",
+      "default": "REAL STORIES — REAL EXPERIENCES — AL SULTAN COSMETICS — CUSTOMER STORIES —"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
     },
     {
       "type": "color",
       "id": "bg_color",
       "label": "Section Background",
-      "default": "#ffffff"
+      "default": "#FAF8F3"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text Color",
-      "default": "#333333"
+      "label": "Text Color (legacy)",
+      "default": "#252525"
     },
     {
       "type": "color",
       "id": "accent_color",
-      "label": "Accent Color",
-      "default": "#E8B87D"
+      "label": "Accent Color (legacy)",
+      "default": "#D69830"
     },
     {
       "type": "color",
       "id": "navigation_color",
-      "label": "Navigation Arrow Color",
-      "default": "#333333"
+      "label": "Navigation Color (legacy)",
+      "default": "#471B23"
     },
     {
       "type": "color",
       "id": "card_bg_color",
-      "label": "Card Background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "header",
-      "content": "Left Feature Content"
+      "label": "Card Background (legacy)",
+      "default": "#FFFDF9"
     },
     {
       "type": "image_picker",
       "id": "feature_image",
-      "label": "Feature Image"
+      "label": "Feature image (legacy)",
+      "info": "No longer displayed in the redesigned layout."
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "range",
+      "id": "default_active_item",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Default active testimonial",
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate testimonials",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 5000,
+      "max": 9500,
+      "step": 500,
+      "unit": "ms",
+      "label": "Auto-rotate interval",
+      "default": 7000
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed_desktop",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Band ticker speed (desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed_mobile",
+      "min": 15,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Band ticker speed (mobile)",
+      "default": 22
     }
   ],
   "blocks": [
@@ -55,7 +392,7 @@
           "type": "textarea",
           "id": "quote",
           "label": "Quote Text",
-          "default": "We don’t just make your life better, we improve your overall experience."
+          "default": "We don't just make your life better, we improve your overall experience."
         },
         {
           "type": "image_picker",
@@ -66,13 +403,13 @@
           "type": "text",
           "id": "author_name",
           "label": "Author Name",
-          "default": "ASHLEY LANDAZO"
+          "default": "Customer Name"
         },
         {
           "type": "text",
           "id": "author_title",
           "label": "Author Title",
-          "default": "CEO & Co-Founder, EQ3"
+          "info": "Optional. Defaults to CUSTOMER STORY XX."
         },
         {
           "type": "range",
@@ -89,382 +426,12 @@
   "presets": [
     {
       "name": "Testimonials Slider",
-      "blocks": [{ "type": "testimonial" }, { "type": "testimonial" }, { "type": "testimonial" }]
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
     }
   ]
 }
 {% endschema %}
-
-<style>
-    .testimonials-section {
-      position: relative;
-      padding: 80px 0;
-      overflow: hidden;
-      background-color: {{ section.settings.bg_color }};
-      color: {{ section.settings.text_color }};
-      font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
-      font-weight: {{ settings.type_body_font.weight }};
-    }
-
-    .testimonials-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 40px;
-      display: flex;
-      align-items: center;
-      position: relative;
-    }
-
-    /* Left Feature Area */
-    .testimonial-feature {
-      width: 45%;
-      height: 600px;
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      z-index: 1;
-      flex-shrink: 0;
-    }
-
-    .feature-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Right Carousel Area */
-    .testimonials-carousel-wrapper {
-      flex: 1;
-      position: relative;
-      min-width: 0;
-      margin-left: -13rem;
-      z-index: 2;
-      padding-top: 40px;
-    }
-
-    .testimonials-nav {
-      position: absolute;
-      top: -60px;
-      right: 0;
-      display: flex;
-      gap: 15px;
-      z-index: 5;
-    }
-
-    .nav-arrow {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 1px solid #ddd;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      outline: none;
-      color: {{ section.settings.navigation_color }};
-    }
-
-    .nav-arrow:hover {
-      background: {{ section.settings.accent_color }};
-      border-color: {{ section.settings.accent_color }};
-      color: #fff;
-    }
-
-    /* Slider */
-    .testimonials-slider {
-      display: flex;
-      gap: 30px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 20px 20px 40px 20px;
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .testimonials-slider::-webkit-scrollbar {
-      display: none;
-    }
-
-   .testimonial-card-item {
-      flex: 0 0 450px;
-      scroll-snap-align: start;
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: transform 0.3s ease;
-  }
-
-    .testimonial-card-item:hover {
-      transform: translateY(-5px);
-    }
-
-    .quote-text {
-      font-size: 1.5rem;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      color: {{ section.settings.text_color }}; /* Ensure text color inherits */
-    }
-
-    .author-block {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      border-top: 1px solid rgba(0,0,0,0.1);
-      padding-top: 20px;
-    }
-
-    .author-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .author-info h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin: 0 0 4px 0;
-      letter-spacing: 0.5px;
-      font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
-      color: {{ section.settings.text_color }};
-    }
-
-    .author-info p {
-      font-size: 0.8rem;
-      color: {{ section.settings.text_color }};
-      opacity: 0.8;
-      margin: 0 0 8px 0;
-    }
-
-    .star-rating {
-      color: {{ section.settings.accent_color }};
-      font-size: 14px;
-      letter-spacing: 2px;
-    }
-
-    /* Progress Indicators (Dots) */
-    .slider-progress {
-      display: flex;
-      gap: 10px;
-      margin-top: 30px;
-      justify-content: center;
-      width: 100%;
-      position: relative;
-      z-index: 5;
-    }
-
-    .progress-dot {
-      width: 40px;
-      height: 4px;
-      background: rgba(0,0,0,0.1);
-      border-radius: 2px;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border: none;
-      padding: 0;
-    }
-
-    .progress-dot.active {
-      background: {{ section.settings.accent_color }};
-      width: 60px;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .testimonials-container {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0 20px;
-      }
-
-      .testimonial-feature {
-        width: 100%;
-        height: 400px;
-        margin-bottom: -50px; /* Negative margin to pull cards up */
-        z-index: 1;
-      }
-
-      .testimonials-carousel-wrapper {
-        margin-left: 20px;
-        margin-right: 20px;
-        z-index: 2;
-      }
-
-      .testimonial-card-item {
-        flex: 0 0 350px;
-      }
-
-      .testimonials-nav {
-        position: relative;
-        top: 0;
-        right: 0;
-        justify-content: flex-end;
-        margin-bottom: 20px;
-      }
-
-      .slider-progress {
-          padding-left: 0;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .testimonial-feature {
-          height: 300px;
-      }
-      .testimonial-card-item {
-        flex: 0 0 100%;
-      }
-
-      .testimonial-card-item {
-      border-radius: 8px;
-      padding: 13px 18px;
-      flex-direction: column;
-      justify-content: center;
-      align-content: center;
-  }
-
-  .quote-text {
-      font-size: 12px;
-      line-height: 1.6;
-  }
-  .testimonials-slider {
-      gap: 15px;
-  }
-    }
-</style>
-
-<div class="testimonials-section">
-  <div class="testimonials-container">
-    <!-- Left Feature -->
-    <div class="testimonial-feature">
-      {% if section.settings.feature_image %}
-        {{ section.settings.feature_image | image_url: width: 800 | image_tag: class: 'feature-img', loading: 'lazy' }}
-      {% else %}
-        {{ 'lifestyle-1' | placeholder_svg_tag: 'feature-img' }}
-      {% endif %}
-    </div>
-
-    <!-- Right Carousel -->
-    <div class="testimonials-carousel-wrapper">
-      <div class="testimonials-nav">
-        <button class="nav-arrow prev" aria-label="Previous">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <button class="nav-arrow next" aria-label="Next">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-
-      <div class="testimonials-slider" id="Slider-{{ section.id }}">
-        {% for block in section.blocks %}
-          <div class="testimonial-card-item" {{ block.shopify_attributes }}>
-            <div class="quote-text">"{{ block.settings.quote }}"</div>
-
-            <div class="author-block">
-              {% if block.settings.author_image %}
-                {{
-                  block.settings.author_image
-                  | image_url: width: 100
-                  | image_tag: class: 'author-avatar', loading: 'lazy'
-                }}
-              {% else %}
-                <div class="author-avatar" style="background: #ddd;"></div>
-              {% endif %}
-
-              <div class="author-info">
-                <h4>{{ block.settings.author_name }}</h4>
-                <p>{{ block.settings.author_title }}</p>
-                <div class="star-rating">
-                  {% for i in (1..block.settings.rating) -%}
-                    ★
-                  {%- endfor %}
-                  {% assign empty_stars = 5 | minus: block.settings.rating %}
-                  {% for i in (1..empty_stars) -%}
-                    ☆
-                  {%- endfor %}
-                </div>
-              </div>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-
-      <div class="slider-progress" id="Dots-{{ section.id }}">
-        {% for i in (1..3) %}
-          <button
-            class="progress-dot {% if forloop.first %}active{% endif %}"
-            data-dot-index="{{ forloop.index0 }}"
-            aria-label="Go to section {{ forloop.index }}"
-          ></button>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const sectionId = '{{ section.id }}';
-    const slider = document.getElementById(`Slider-${sectionId}`);
-    const dotsContainer = document.getElementById(`Dots-${sectionId}`);
-    const prevBtn = slider.parentElement.querySelector('.prev');
-    const nextBtn = slider.parentElement.querySelector('.next');
-    const dots = dotsContainer.querySelectorAll('.progress-dot');
-
-    if (!slider) return;
-
-    const getScrollAmount = () => {
-      const firstCard = slider.querySelector('.testimonial-card-item');
-      if (!firstCard) return 480;
-      const gap = parseInt(window.getComputedStyle(slider).gap) || 0;
-      return firstCard.offsetWidth + gap;
-    };
-
-    const updateActiveDot = () => {
-      const maxScroll = slider.scrollWidth - slider.clientWidth;
-      if (maxScroll <= 0) return;
-
-      const scrollProgress = slider.scrollLeft / maxScroll;
-      const activeDotIndex = Math.min(2, Math.round(scrollProgress * 2));
-
-      dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === activeDotIndex);
-      });
-    };
-
-    nextBtn.addEventListener('click', () => {
-      slider.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
-    });
-
-    prevBtn.addEventListener('click', () => {
-      slider.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
-    });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        const maxScroll = slider.scrollWidth - slider.clientWidth;
-        const targetScroll = (index / 2) * maxScroll;
-        slider.scrollTo({ left: targetScroll, behavior: 'smooth' });
-      });
-    });
-
-    slider.addEventListener('scroll', updateActiveDot);
-
-    // Initial call to set correct state
-    updateActiveDot();
-  });
-</script>

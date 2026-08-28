@@ -1,0 +1,255 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+{{ 'section-why-al-sultan.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-why-al-sultan.js' | asset_url }}" defer="defer"></script>
+
+<why-al-sultan
+  id="WhyAlSultan-{{ section.id }}"
+  class="why-al-sultan"
+  data-default-active="{{ section.settings.default_active_item | minus: 1 }}"
+>
+  <div class="why-al-sultan__inner">
+    <div class="why-al-sultan__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="why-al-sultan__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="why-al-sultan__heading">
+          {%- if section.settings.heading_line_1 != blank -%}
+            <span class="why-al-sultan__heading-line">{{ section.settings.heading_line_1 | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_line_2 != blank -%}
+            <span class="why-al-sultan__heading-line">{{ section.settings.heading_line_2 | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_line_3 != blank -%}
+            <span class="why-al-sultan__heading-line">{{ section.settings.heading_line_3 | escape }}</span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="why-al-sultan__copy">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: routes.collections_url }}"
+          class="why-al-sultan__cta why-al-sultan__cta--desktop"
+        >
+          {{ section.settings.button_label | escape }}
+          <span class="why-al-sultan__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="why-al-sultan__index" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign item_num = forloop.index | prepend: '0' | slice: -2, 2
+          assign is_default_active = false
+          if forloop.index == section.settings.default_active_item
+            assign is_default_active = true
+          endif
+        -%}
+
+        <div
+          class="why-al-sultan__group{% if is_default_active %} is-active{% endif %}"
+          role="listitem"
+          {{ block.shopify_attributes }}
+        >
+          <button
+            type="button"
+            class="why-al-sultan__item{% if is_default_active %} is-active{% endif %}"
+            aria-expanded="{% if is_default_active %}true{% else %}false{% endif %}"
+            aria-controls="WhyAlSultanDesc-{{ section.id }}-{{ forloop.index }}"
+          >
+            <span class="why-al-sultan__bg-num" aria-hidden="true">{{ item_num }}</span>
+
+            <span class="why-al-sultan__item-row">
+              <span class="why-al-sultan__num">{{ item_num }}</span>
+
+              <span class="why-al-sultan__icon">
+                {%- case block.settings.icon_type -%}
+                  {%- when 'package' -%}
+                    {{ 'icon-trust-package.svg' | inline_asset_content }}
+                  {%- when 'delivery' -%}
+                    {{ 'icon-trust-delivery.svg' | inline_asset_content }}
+                  {%- else -%}
+                    {{ 'icon-trust-shield.svg' | inline_asset_content }}
+                {%- endcase -%}
+              </span>
+
+              <span class="why-al-sultan__content">
+                {%- if block.settings.title != blank -%}
+                  <span class="why-al-sultan__title">{{ block.settings.title | escape }}</span>
+                {%- endif -%}
+
+                <span class="why-al-sultan__desc-wrap">
+                  <span class="why-al-sultan__desc-inner">
+                    {%- if block.settings.text != blank -%}
+                      <span
+                        class="why-al-sultan__desc"
+                        id="WhyAlSultanDesc-{{ section.id }}-{{ forloop.index }}"
+                        {% unless is_default_active %}
+                          aria-hidden="true"
+                        {% endunless %}
+                      >
+                        {{ block.settings.text | strip_html | escape }}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <div class="why-al-sultan__separator" aria-hidden="true">
+            <span class="why-al-sultan__separator-accent"></span>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <a
+        href="{{ section.settings.button_link | default: routes.collections_url }}"
+        class="why-al-sultan__cta why-al-sultan__cta--mobile"
+      >
+        {{ section.settings.button_label | escape }}
+        <span class="why-al-sultan__cta-arrow" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+</why-al-sultan>
+
+{% schema %}
+{
+  "name": "Why Al Sultan Trust",
+  "tag": "section",
+  "class": "section section-why-al-sultan",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WHY AL SULTAN"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (fallback)",
+      "default": "Why Thousands Choose Sultan Cosmetics"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Why Thousands"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Choose Sultan"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "Heading line 3",
+      "default": "Cosmetics"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Supporting copy",
+      "default": "From authenticity to delivery, every detail is handled with care."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "CTA label",
+      "default": "SHOP AUTHENTIC FRAGRANCES"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "range",
+      "id": "default_active_item",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Default active trust item",
+      "default": 2
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Shield + check" },
+            { "value": "package", "label": "Package + check" },
+            { "value": "delivery", "label": "Delivery truck" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Trust item title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Trust item description."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Al Sultan Trust",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon_type": "shield",
+            "title": "100% Authentic Products",
+            "text": "Every fragrance is sourced from trusted suppliers to ensure you receive genuine products with the quality you expect."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon_type": "package",
+            "title": "Carefully Inspected & Securely Packed",
+            "text": "Before shipping, every order is inspected, verified, and securely packaged to ensure it arrives in perfect condition."
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon_type": "delivery",
+            "title": "Fast Delivery & Dedicated Support",
+            "text": "Enjoy reliable delivery across Lebanon and professional customer support before and after every purchase."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

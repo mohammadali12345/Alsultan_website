@@ -1,0 +1,512 @@
+/* ============================================================
+   AL SULTAN — Why Al Sultan Trust Index
+   ============================================================ */
+
+.why-al-sultan {
+  --was-burgundy: #471b23;
+  --was-ivory: #faf8f3;
+  --was-white: #fffdf9;
+  --was-text: #252525;
+  --was-text-muted: #6a6662;
+  --was-gold: #d69830;
+  --was-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --was-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  background-color: var(--was-ivory);
+  color: var(--was-text);
+  overflow: hidden;
+}
+
+.why-al-sultan__inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 6.8rem 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .why-al-sultan__inner {
+    padding: 8rem 2.4rem;
+    gap: 4.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .why-al-sultan__inner {
+    grid-template-columns: minmax(34rem, 0.85fr) minmax(0, 1.65fr);
+    gap: clamp(4.8rem, 6vw, 9rem);
+    padding: 11rem 4rem;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .why-al-sultan__inner {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .why-al-sultan__inner {
+    padding-left: 6.4rem;
+    padding-right: 6.4rem;
+  }
+}
+
+/* ── Left editorial column ── */
+.why-al-sultan__intro {
+  max-width: 42rem;
+}
+
+.why-al-sultan__eyebrow {
+  display: block;
+  margin: 0 0 2.6rem;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--was-gold);
+}
+
+.why-al-sultan__heading {
+  margin: 0;
+  font-family: var(--was-serif);
+  font-size: clamp(3.2rem, 3.4vw, 5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--was-text);
+  max-width: 42rem;
+}
+
+.why-al-sultan__heading-line {
+  display: block;
+}
+
+.why-al-sultan__copy {
+  margin: 3.2rem 0 0;
+  font-family: var(--font-body-family, 'Poppins', sans-serif);
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--was-text-muted);
+  max-width: 40rem;
+}
+
+.why-al-sultan__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 3.2rem;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--was-burgundy);
+  position: relative;
+  padding-bottom: 0.3rem;
+  min-height: 4.4rem;
+  transition: color 0.25s ease;
+}
+
+.why-al-sultan__cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--was-burgundy);
+  transform-origin: left center;
+  transition: transform 0.26s var(--was-ease);
+}
+
+.why-al-sultan__cta-arrow {
+  display: inline-block;
+  transition: transform 0.26s var(--was-ease);
+}
+
+.why-al-sultan__cta:hover,
+.why-al-sultan__cta:focus-visible {
+  color: var(--was-burgundy);
+}
+
+.why-al-sultan__cta:hover::after,
+.why-al-sultan__cta:focus-visible::after {
+  transform: scaleX(1.06);
+}
+
+.why-al-sultan__cta:hover .why-al-sultan__cta-arrow,
+.why-al-sultan__cta:focus-visible .why-al-sultan__cta-arrow {
+  transform: translateX(4px);
+}
+
+.why-al-sultan__cta--mobile {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .why-al-sultan__cta--desktop {
+    display: none;
+  }
+
+  .why-al-sultan__cta--mobile {
+    display: inline-flex;
+    margin-top: 3.6rem;
+  }
+}
+
+/* ── Trust index ── */
+.why-al-sultan__index {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.why-al-sultan__item {
+  position: relative;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  padding: 2.6rem 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.why-al-sultan__item:focus {
+  outline: none;
+}
+
+.why-al-sultan__item:focus-visible {
+  outline: 2px solid var(--was-burgundy);
+  outline-offset: 4px;
+}
+
+.why-al-sultan__item-row {
+  display: grid;
+  grid-template-columns: 4.4rem 4.4rem 1fr;
+  gap: 0 1.6rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.why-al-sultan__num {
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(106, 102, 98, 0.55);
+  padding-top: 0.4rem;
+  transition: color 0.35s var(--was-ease);
+}
+
+.why-al-sultan__icon {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: rgba(71, 27, 35, 0.35);
+  transition:
+    color 0.35s var(--was-ease),
+    transform 0.32s var(--was-ease);
+}
+
+.why-al-sultan__icon svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.why-al-sultan__content {
+  min-width: 0;
+}
+
+.why-al-sultan__title {
+  display: block;
+  margin: 0;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-size: clamp(1.7rem, 1.5vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--was-text);
+  transition: transform 0.35s var(--was-ease);
+}
+
+.why-al-sultan__desc-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--was-ease);
+}
+
+.why-al-sultan__item.is-active .why-al-sultan__desc-wrap {
+  grid-template-rows: 1fr;
+}
+
+.why-al-sultan__desc-inner {
+  overflow: hidden;
+}
+
+.why-al-sultan__desc {
+  margin: 1.2rem 0 0;
+  padding-right: 1rem;
+  max-width: 62rem;
+  font-family: var(--font-body-family, 'Poppins', sans-serif);
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: var(--was-text-muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s var(--was-ease),
+    transform 0.45s var(--was-ease);
+}
+
+.why-al-sultan__item.is-active .why-al-sultan__desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Separator */
+.why-al-sultan__separator {
+  position: relative;
+  height: 1px;
+  background: rgba(71, 27, 35, 0.08);
+  overflow: hidden;
+}
+
+.why-al-sultan__separator-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: rgba(71, 27, 35, 0.35);
+  transition: width 0.4s var(--was-ease);
+}
+
+.why-al-sultan__item.is-active + .why-al-sultan__separator .why-al-sultan__separator-accent,
+.why-al-sultan__group.is-active .why-al-sultan__separator .why-al-sultan__separator-accent {
+  width: 100%;
+}
+
+.why-al-sultan__group {
+  position: relative;
+}
+
+.why-al-sultan__group.is-active .why-al-sultan__num {
+  color: var(--was-burgundy);
+}
+
+.why-al-sultan__group.is-active .why-al-sultan__icon {
+  color: var(--was-burgundy);
+}
+
+/* Giant background number */
+.why-al-sultan__bg-num {
+  position: absolute;
+  right: 0;
+  bottom: 0.4rem;
+  font-family: var(--was-serif);
+  font-size: clamp(8rem, 11vw, 16rem);
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(71, 27, 35, 0.04);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s var(--was-ease),
+    transform 0.55s var(--was-ease);
+}
+
+.why-al-sultan__group.is-active .why-al-sultan__bg-num {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Desktop hover micro-interactions */
+@media screen and (min-width: 990px) {
+  .why-al-sultan__item:hover .why-al-sultan__icon,
+  .why-al-sultan__group.is-active .why-al-sultan__item:hover .why-al-sultan__icon {
+    transform: translateY(-2px);
+  }
+
+  .why-al-sultan__item:hover .why-al-sultan__title,
+  .why-al-sultan__group.is-active .why-al-sultan__item:hover .why-al-sultan__title {
+    transform: translateX(4px);
+  }
+}
+
+/* Active tap feedback mobile */
+.why-al-sultan__item.is-tapping {
+  opacity: 0.88;
+  transition: opacity 0.14s ease;
+}
+
+/* ── Scroll entrance ── */
+.why-al-sultan.is-visible .why-al-sultan__eyebrow,
+.why-al-sultan.is-visible .why-al-sultan__heading,
+.why-al-sultan.is-visible .why-al-sultan__copy,
+.why-al-sultan.is-visible .why-al-sultan__cta--desktop {
+  animation: wasIntroUp 0.75s var(--was-ease) both;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__eyebrow {
+  animation-delay: 0.05s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__heading {
+  animation-delay: 0.12s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__copy {
+  animation-delay: 0.2s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__cta--desktop {
+  animation-delay: 0.28s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__group {
+  animation: wasIntroUp 0.72s var(--was-ease) both;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__group:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__group:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__group:nth-child(3) {
+  animation-delay: 0.26s;
+}
+
+.why-al-sultan.is-visible .why-al-sultan__cta--mobile {
+  animation: wasIntroUp 0.72s var(--was-ease) 0.34s both;
+}
+
+@keyframes wasIntroUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .why-al-sultan__item,
+  .why-al-sultan__icon,
+  .why-al-sultan__title,
+  .why-al-sultan__desc,
+  .why-al-sultan__desc-wrap,
+  .why-al-sultan__separator-accent,
+  .why-al-sultan__bg-num,
+  .why-al-sultan__cta,
+  .why-al-sultan__cta-arrow {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .why-al-sultan__desc {
+    opacity: 1;
+  }
+
+  .why-al-sultan__group.is-active .why-al-sultan__bg-num {
+    opacity: 1;
+    transform: none;
+  }
+
+  .why-al-sultan.is-visible .why-al-sultan__eyebrow,
+  .why-al-sultan.is-visible .why-al-sultan__heading,
+  .why-al-sultan.is-visible .why-al-sultan__copy,
+  .why-al-sultan.is-visible .why-al-sultan__cta,
+  .why-al-sultan.is-visible .why-al-sultan__group {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tablet stack before collision */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .why-al-sultan__inner {
+    grid-template-columns: 1fr;
+    max-width: 72rem;
+  }
+
+  .why-al-sultan__index {
+    margin-top: 1rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .why-al-sultan__inner {
+    padding-top: 6.4rem;
+    padding-bottom: 6.4rem;
+    gap: 4rem;
+  }
+
+  .why-al-sultan__eyebrow {
+    font-size: 1rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .why-al-sultan__heading {
+    font-size: clamp(3.2rem, 8.5vw, 3.6rem);
+    max-width: 33rem;
+  }
+
+  .why-al-sultan__copy {
+    font-size: 1.45rem;
+    margin-top: 2.4rem;
+  }
+
+  .why-al-sultan__item {
+    padding: 2.8rem 0;
+  }
+
+  .why-al-sultan__item-row {
+    grid-template-columns: 3.6rem 3.6rem 1fr;
+    gap: 0 1.2rem;
+  }
+
+  .why-al-sultan__num {
+    font-size: 1.3rem;
+  }
+
+  .why-al-sultan__icon svg {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .why-al-sultan__title {
+    font-size: 1.75rem;
+  }
+
+  .why-al-sultan__desc {
+    font-size: 1.4rem;
+  }
+
+  .why-al-sultan__bg-num {
+    font-size: clamp(8rem, 24vw, 11rem);
+    right: -0.4rem;
+    bottom: 0;
+  }
+}

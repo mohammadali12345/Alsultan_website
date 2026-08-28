@@ -1,0 +1,520 @@
+{{ 'luxury-hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'luxury-hero-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign first_block = section.blocks.first
+  assign second_block = section.blocks[1]
+  if first_block.settings.image_desktop != blank
+    assign preload_desktop = first_block.settings.image_desktop
+    assign preload_mobile = first_block.settings.image_mobile | default: first_block.settings.image_desktop
+  endif
+  if second_block.settings.image_desktop != blank
+    assign preload_desktop_2 = second_block.settings.image_desktop
+    assign preload_mobile_2 = second_block.settings.image_mobile | default: second_block.settings.image_desktop
+  endif
+-%}
+
+{%- if preload_desktop -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_desktop | image_url: width: 1920 }}"
+    imagesrcset="
+      {{ preload_desktop | image_url: width: 1100 }} 1100w,
+      {{ preload_desktop | image_url: width: 1500 }} 1500w,
+      {{ preload_desktop | image_url: width: 1920 }} 1920w
+    "
+    imagesizes="100vw"
+    media="(min-width: 750px)"
+  >
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_mobile | image_url: width: 1000 }}"
+    imagesrcset="
+      {{ preload_mobile | image_url: width: 550 }} 550w,
+      {{ preload_mobile | image_url: width: 750 }} 750w,
+      {{ preload_mobile | image_url: width: 1000 }} 1000w
+    "
+    imagesizes="100vw"
+    media="(max-width: 749px)"
+  >
+{%- endif -%}
+
+{%- if preload_desktop_2 -%}
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_desktop_2 | image_url: width: 1920 }}"
+    media="(min-width: 750px)"
+  >
+  <link
+    rel="preload"
+    as="image"
+    href="{{ preload_mobile_2 | image_url: width: 1000 }}"
+    media="(max-width: 749px)"
+  >
+{%- endif -%}
+
+<luxury-hero-slider
+  id="LuxuryHero-{{ section.id }}"
+  class="luxury-hero{% if section.settings.dark_pagination %} luxury-hero--dark-controls{% endif %}"
+  data-autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
+  data-duration="{{ section.settings.slide_duration | times: 1000 | round }}"
+  data-crossfade="{{ section.settings.crossfade_duration | round }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ section.settings.accessibility_label | escape }}"
+>
+  <div class="luxury-hero__viewport">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign desktop_image = block.settings.image_desktop
+        assign mobile_image = block.settings.image_mobile | default: block.settings.image_desktop
+        assign has_text = false
+        if block.settings.eyebrow != blank or block.settings.heading != blank or block.settings.description != blank or block.settings.button_label != blank
+          assign has_text = true
+        endif
+        assign overlay_strength = block.settings.overlay_strength | divided_by: 100.0
+        assign focal = block.settings.image_focal_point | default: 'center center'
+        assign desktop_pos = block.settings.desktop_text_position
+        assign mobile_pos = block.settings.mobile_text_position
+        assign text_align = block.settings.text_alignment
+      -%}
+
+      <div
+        class="luxury-hero__slide{% if forloop.first %} is-active{% endif %}"
+        data-slide-index="{{ forloop.index0 }}"
+        aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="luxury-hero__media">
+          <div class="luxury-hero__media-inner">
+            {%- if desktop_image != blank or mobile_image != blank -%}
+              <picture>
+                {%- if mobile_image != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="
+                      {{ mobile_image | image_url: width: 375 }} 375w,
+                      {{ mobile_image | image_url: width: 550 }} 550w,
+                      {{ mobile_image | image_url: width: 750 }} 750w,
+                      {{ mobile_image | image_url: width: 1000 }} 1000w
+                    "
+                    sizes="100vw"
+                  >
+                {%- endif -%}
+
+                {%- if desktop_image != blank -%}
+                  {%- liquid
+                    if forloop.index <= 2
+                      assign img_loading = 'eager'
+                    else
+                      assign img_loading = 'lazy'
+                    endif
+                    if forloop.first
+                      assign img_fetchpriority = 'high'
+                    elsif forloop.index == 2
+                      assign img_fetchpriority = 'auto'
+                    else
+                      assign img_fetchpriority = 'low'
+                    endif
+                    assign desktop_alt = desktop_image.alt | default: block.settings.heading | default: shop.name | escape
+                  -%}
+                  {{
+                    desktop_image
+                    | image_url: width: 1920
+                    | image_tag:
+                      widths: '750, 1100, 1500, 1920',
+                      sizes: '100vw',
+                      loading: img_loading,
+                      fetchpriority: img_fetchpriority,
+                      class: 'luxury-hero__image',
+                      alt: desktop_alt
+                  }}
+                {%- elsif mobile_image != blank -%}
+                  {%- liquid
+                    if forloop.index <= 2
+                      assign img_loading = 'eager'
+                    else
+                      assign img_loading = 'lazy'
+                    endif
+                    if forloop.first
+                      assign img_fetchpriority = 'high'
+                    elsif forloop.index == 2
+                      assign img_fetchpriority = 'auto'
+                    else
+                      assign img_fetchpriority = 'low'
+                    endif
+                  -%}
+                  {{
+                    mobile_image
+                    | image_url: width: 1000
+                    | image_tag:
+                      widths: '375, 550, 750, 1000',
+                      sizes: '100vw',
+                      loading: img_loading,
+                      fetchpriority: img_fetchpriority,
+                      class: 'luxury-hero__image',
+                      alt: mobile_image.alt | escape
+                  }}
+                {%- endif -%}
+              </picture>
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'luxury-hero__placeholder' }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if overlay_strength > 0 and has_text -%}
+          <div
+            class="luxury-hero__overlay luxury-hero__overlay--{{ block.settings.overlay_direction }}"
+            style="--overlay-strength: {{ overlay_strength }};"
+          ></div>
+        {%- endif -%}
+
+        {%- if has_text -%}
+          <div
+            class="luxury-hero__content luxury-hero__content--align-{{ text_align }} luxury-hero__content--text-{{ block.settings.text_color }} luxury-hero__content--mobile luxury-hero__content--pos-{{ mobile_pos }}"
+          >
+            <div class="luxury-hero__content-inner">
+              {%- if block.settings.eyebrow != blank -%}
+                <span class="luxury-hero__eyebrow">{{ block.settings.eyebrow | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="luxury-hero__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <div class="luxury-hero__description">{{ block.settings.description }}</div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a
+                  class="luxury-hero__cta"
+                  {% if block.settings.button_link != blank %}
+                    href="{{ block.settings.button_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  {{ block.settings.button_label | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div
+            class="luxury-hero__content luxury-hero__content--align-{{ text_align }} luxury-hero__content--text-{{ block.settings.text_color }} luxury-hero__content--desktop luxury-hero__content--pos-{{ desktop_pos }}"
+          >
+            <div class="luxury-hero__content-inner">
+              {%- if block.settings.eyebrow != blank -%}
+                <span class="luxury-hero__eyebrow">{{ block.settings.eyebrow | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="luxury-hero__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <div class="luxury-hero__description">{{ block.settings.description }}</div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a
+                  class="luxury-hero__cta"
+                  {% if block.settings.button_link != blank %}
+                    href="{{ block.settings.button_link }}"
+                  {% else %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  {{ block.settings.button_label | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="luxury-hero__controls">
+      {%- if section.settings.show_arrows -%}
+        <button type="button" class="luxury-hero__arrow luxury-hero__arrow--prev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="luxury-hero__arrow luxury-hero__arrow--next" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_pagination -%}
+        <div class="luxury-hero__pagination" role="tablist" aria-label="Slide pagination">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="luxury-hero__pagination-item{% if forloop.first %} is-active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              role="tab"
+              aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="luxury-hero__pagination-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="luxury-hero__pagination-bar" aria-hidden="true">
+                <span class="luxury-hero__pagination-progress"></span>
+              </span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</luxury-hero-slider>
+
+<style>
+  @media screen and (max-width: 749px) {
+    #LuxuryHero-{{ section.id }} .luxury-hero__content--desktop {
+      display: none;
+    }
+    #LuxuryHero-{{ section.id }} .luxury-hero__content--mobile {
+      display: flex;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    #LuxuryHero-{{ section.id }} .luxury-hero__content--mobile {
+      display: none;
+    }
+    #LuxuryHero-{{ section.id }} .luxury-hero__content--desktop {
+      display: flex;
+    }
+  }
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.image_desktop != blank or block.settings.image_mobile != blank -%}
+      #LuxuryHero-{{ section.id }} .luxury-hero__slide:nth-child({{ forloop.index }}) .luxury-hero__image {
+        object-position: {{ block.settings.image_focal_point }};
+      }
+    {%- endif -%}
+  {%- endfor -%}
+</style>
+
+{% schema %}
+{
+  "name": "Luxury Hero Slider",
+  "tag": "section",
+  "class": "section luxury-hero-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "slide_duration",
+      "min": 4,
+      "max": 10,
+      "step": 0.5,
+      "unit": "s",
+      "label": "Slide duration",
+      "default": 6.5
+    },
+    {
+      "type": "range",
+      "id": "crossfade_duration",
+      "min": 600,
+      "max": 1400,
+      "step": 100,
+      "unit": "ms",
+      "label": "Crossfade duration",
+      "default": 1000
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows on hover (desktop)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dark_pagination",
+      "label": "Use dark pagination (for light hero images)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Homepage hero slideshow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop image",
+          "info": "Recommended 1920 × 900 px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image",
+          "info": "Recommended 1000 × 1350 px (4:5). Falls back to desktop if empty."
+        },
+        {
+          "type": "select",
+          "id": "image_focal_point",
+          "label": "Image focal point",
+          "options": [
+            { "value": "center center", "label": "Center" },
+            { "value": "top center", "label": "Top" },
+            { "value": "bottom center", "label": "Bottom" },
+            { "value": "left center", "label": "Left" },
+            { "value": "right center", "label": "Right" },
+            { "value": "top left", "label": "Top left" },
+            { "value": "top right", "label": "Top right" },
+            { "value": "bottom left", "label": "Bottom left" },
+            { "value": "bottom right", "label": "Bottom right" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "header",
+          "content": "Content (optional)"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "desktop_text_position",
+          "label": "Desktop text position",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "middle-left", "label": "Middle left" },
+            { "value": "middle-center", "label": "Middle center" },
+            { "value": "middle-right", "label": "Middle right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "select",
+          "id": "mobile_text_position",
+          "label": "Mobile text position",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "middle-left", "label": "Middle left" },
+            { "value": "middle-center", "label": "Middle center" },
+            { "value": "middle-right", "label": "Middle right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "select",
+          "id": "text_color",
+          "label": "Text color",
+          "options": [
+            { "value": "light", "label": "Light" },
+            { "value": "dark", "label": "Dark" }
+          ],
+          "default": "light"
+        },
+        {
+          "type": "range",
+          "id": "overlay_strength",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay strength",
+          "default": 0,
+          "info": "Only applied when slide has text content"
+        },
+        {
+          "type": "select",
+          "id": "overlay_direction",
+          "label": "Overlay direction",
+          "options": [
+            { "value": "bottom", "label": "From bottom" },
+            { "value": "top", "label": "From top" },
+            { "value": "left", "label": "From left" },
+            { "value": "right", "label": "From right" },
+            { "value": "center", "label": "Radial center" }
+          ],
+          "default": "bottom"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero Slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

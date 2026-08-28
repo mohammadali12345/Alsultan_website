@@ -23,123 +23,32 @@
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M2.5 5.5H25.5" stroke="#471b23" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M2.5 12H16" stroke="#471b23" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M2.5 18.5H25.5" stroke="#471b23" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M2.5 5.5H25.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M2.5 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M2.5 18.5H25.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
         {{- 'icon-close.svg' | inline_asset_content -}}
       </span>
     </summary>
-    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
-      <style>
-        /* Custom Drawer Overrides */
-        #menu-drawer .menu-drawer__inner-container {
-          display: flex;
-          flex-direction: column;
-          height: 100vh;
-          overflow: hidden;
-        }
-        #menu-drawer .drawer-custom-tabs {
-          display: flex;
-          border-bottom: 1px solid #eaeaea;
-          background: #fff;
-          height: 60px;
-        }
-        #menu-drawer .drawer-tab {
-          flex: 1;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          cursor: pointer;
-          font-weight: 500;
-          font-size: 15px;
-          letter-spacing: 0.5px;
-          border: none;
-          outline: none;
-          background: #fff;
-          color: #471b23;
-          text-decoration: none;
-        }
-        #menu-drawer .drawer-tab.active {
-          background-color: #471b23;
-          color: #fff;
-        }
-        #menu-drawer .drawer-tab svg {
-          width: 20px;
-          height: 20px;
-          fill: currentColor;
-        }
-        #menu-drawer .drawer-tab.active svg path {
-          stroke: #fff;
-        }
-
-        #menu-drawer .menu-drawer__navigation-container {
-          flex: 1;
-          overflow-y: auto;
-          background: #fff;
-        }
-
-        #menu-drawer .list-menu__item {
-          padding: 1.8rem 2.5rem;
-          color: #471b23;
-          font-weight: 500;
-          font-size: 1.6rem;
-          border-bottom: 1px solid #f2f2f2;
-          display: flex;
-          justify-content: space-between;
-          text-transform: capitalize;
-        }
-
-        #menu-drawer .custom-caret-icon svg {
-          width: 1.2rem;
-          height: 1.2rem;
-          fill: none;
-        }
-        #menu-drawer .custom-caret-icon svg path {
-          stroke: #471b23;
-          stroke-width: 2;
-        }
-
-        /* Hide the native close button normally inside submenus since we have a global sticky one now */
-        .menu-drawer__close-button {
-          display: none !important;
-        }
-
-        /* Sticky Close Footer */
-        .drawer-sticky-close {
-          background: #000;
-          color: #fff;
-          padding: 18px 0;
-          text-align: center;
-          font-weight: 700;
-          font-size: 14px;
-          letter-spacing: 2px;
-          cursor: pointer;
-          width: 100%;
-          border: none;
-        }
-      </style>
-
+    <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }} sultan-drawer">
       <div class="menu-drawer__inner-container">
-        <!-- Top Tabs matching mockup -->
-        <div class="drawer-custom-tabs">
-          <button class="drawer-tab active" type="button" aria-label="Menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 28 24" fill="none">
-              <path d="M2.5 5.5H25.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M2.5 12H16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M2.5 18.5H25.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <div class="sultan-drawer__tabs">
+          <button class="sultan-drawer__tab sultan-drawer__tab--active" type="button" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+              <path d="M2.5 5.5H25.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M2.5 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M2.5 18.5H25.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
             MENU
           </button>
           <a
             href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-            class="drawer-tab"
+            class="sultan-drawer__tab"
             aria-label="Login"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             {%- liquid
               if customer
@@ -163,8 +72,8 @@
                       >
                         {{ link.title | escape }}
                         <span class="custom-caret-icon">
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 16" fill="none">
-                            <path d="M1 1L8 8L1 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+                            <path d="M1 1L8 8L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                           </svg>
                         </span>
                       </summary>
@@ -203,7 +112,7 @@
                                       {{ childlink.title | escape }}
                                       <span class="custom-caret-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 16" fill="none">
-                                          <path d="M1 1L8 8L1 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                          <path d="M1 1L8 8L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                       </span>
                                     </summary>
@@ -421,7 +330,7 @@
         </div>
         <!-- Sticky Drawer Close Button Footer -->
         <button
-          class="drawer-sticky-close"
+          class="sultan-drawer__close"
           type="button"
           onclick="document.querySelector('#Details-menu-drawer-container').removeAttribute('open');"
         >

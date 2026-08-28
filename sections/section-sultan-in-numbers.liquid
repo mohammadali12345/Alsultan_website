@@ -1,0 +1,221 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+{{ 'section-sultan-in-numbers.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-sultan-in-numbers.js' | asset_url }}" defer="defer"></script>
+
+<sultan-in-numbers
+  id="SultanInNumbers-{{ section.id }}"
+  class="sultan-in-numbers"
+  {% if section.settings.center_label != blank %}
+    data-center-label="{{ section.settings.center_label | escape }}"
+  {% endif %}
+>
+  <div class="sin__inner">
+    <div class="sin__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="sin__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank -%}
+        <h2 class="sin__heading">
+          {%- if section.settings.heading_line_1 != blank -%}
+            <span class="sin__heading-line">{{ section.settings.heading_line_1 | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_line_2 != blank -%}
+            <span class="sin__heading-line">{{ section.settings.heading_line_2 | escape }}</span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="sin__copy">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="sin__stage" aria-label="{{ section.settings.composition_label | default: 'Sultan Cosmetics statistics' | escape }}">
+      {%- if section.settings.center_label != blank -%}
+        <span class="sin__center-label" aria-hidden="true">{{ section.settings.center_label | escape }}</span>
+      {%- endif -%}
+
+      <div class="sin__composition" data-active="-1">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign quadrant_class = 'sin__quadrant--tl'
+            case forloop.index
+              when 2
+                assign quadrant_class = 'sin__quadrant--tr'
+              when 3
+                assign quadrant_class = 'sin__quadrant--bl'
+              when 4
+                assign quadrant_class = 'sin__quadrant--br'
+            endcase
+
+            assign number_raw = block.settings.number_value | replace: ',', '' | replace: ' ', ''
+            assign number_int = number_raw | plus: 0
+          -%}
+
+          <button
+            type="button"
+            class="sin__quadrant {{ quadrant_class }}"
+            data-quadrant="{{ forloop.index0 }}"
+            data-index="{{ forloop.index0 }}"
+            aria-expanded="false"
+            {{ block.shopify_attributes }}
+          >
+            <span class="sin__line" aria-hidden="true"></span>
+
+            <span class="sin__content">
+              <span
+                class="sin__number"
+                data-target="{{ number_int }}"
+                data-suffix="{{ block.settings.suffix | escape }}"
+              >
+                <span class="sin__number-value">0</span><span class="sin__number-suffix">{{ block.settings.suffix | escape }}</span>
+              </span>
+
+              <span class="sin__label sin__label--full">{{ block.settings.title | escape }}</span>
+              <span class="sin__label sin__label--short">{{ block.settings.short_label | default: block.settings.title | escape }}</span>
+
+              <span class="sin__detail">{{ block.settings.supporting_text | escape }}</span>
+            </span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</sultan-in-numbers>
+
+{% schema %}
+{
+  "name": "Sultan in Numbers",
+  "tag": "section",
+  "class": "section-sultan-in-numbers",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "AL SULTAN IN NUMBERS"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Sultan Cosmetics"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "in Numbers"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Supporting copy",
+      "default": "Trusted by fragrance lovers across Lebanon with one of the largest selections of authentic perfumes."
+    },
+    {
+      "type": "text",
+      "id": "center_label",
+      "label": "Center label",
+      "default": "EST. 1996"
+    },
+    {
+      "type": "text",
+      "id": "composition_label",
+      "label": "Composition accessibility label",
+      "default": "Sultan Cosmetics statistics"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "statistic",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number_value",
+          "label": "Number value",
+          "default": "50000",
+          "info": "Digits only — suffix is separate"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "short_label",
+          "label": "Short label (mobile resting)",
+          "default": "Orders"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "ORDERS DELIVERED"
+        },
+        {
+          "type": "text",
+          "id": "supporting_text",
+          "label": "Supporting text",
+          "default": "Across Lebanon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sultan in Numbers",
+      "blocks": [
+        {
+          "type": "statistic",
+          "settings": {
+            "number_value": "50000",
+            "suffix": "+",
+            "short_label": "Orders",
+            "title": "ORDERS DELIVERED",
+            "supporting_text": "Across Lebanon"
+          }
+        },
+        {
+          "type": "statistic",
+          "settings": {
+            "number_value": "250",
+            "suffix": "+",
+            "short_label": "Brands",
+            "title": "INTERNATIONAL BRANDS",
+            "supporting_text": "Designer • Arabic • Niche"
+          }
+        },
+        {
+          "type": "statistic",
+          "settings": {
+            "number_value": "2800",
+            "suffix": "+",
+            "short_label": "Products",
+            "title": "AVAILABLE PRODUCTS",
+            "supporting_text": "Authentic Fragrances"
+          }
+        },
+        {
+          "type": "statistic",
+          "settings": {
+            "number_value": "82",
+            "suffix": "%",
+            "short_label": "Repeat",
+            "title": "REPEAT CUSTOMERS",
+            "supporting_text": "Customers Shop Again"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

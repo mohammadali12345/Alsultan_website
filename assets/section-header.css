@@ -1,0 +1,730 @@
+/* ============================================================
+   AL SULTAN — Header V1
+   Premium fragrance ecommerce header system
+   ============================================================ */
+
+:root {
+  --sultan-burgundy: #4d1723;
+  --sultan-burgundy-deep: #471b23;
+  --sultan-burgundy-hover: #3d1219;
+  --sultan-cream: #fffdf9;
+  --sultan-cream-text: #f5f0e8;
+  --sultan-gold-accent: #b8956c;
+  --sultan-hairline: rgba(77, 23, 35, 0.08);
+  --sultan-shadow-soft: 0 4px 24px rgba(77, 23, 35, 0.06);
+  --sultan-transition-fast: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --sultan-transition-smooth: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --sultan-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Hide empty Dawn announcement bar (ticker handles messages) ── */
+.shopify-section-group-header-group .announcement-bar-section:not(:has(.announcement-bar)) {
+  display: none;
+}
+
+/* ── Custom liquid ticker wrapper ── */
+.section:has(.sultan-ticker) .section-padding,
+.section:has(.sultan-ticker) [class*='-padding'] {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ============================================================
+   1. ANNOUNCEMENT TICKER
+   ============================================================ */
+
+.sultan-ticker {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background-color: var(--sultan-burgundy);
+  color: var(--sultan-cream-text);
+  border-bottom: 1px solid rgba(255, 253, 249, 0.06);
+}
+
+.sultan-ticker__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: sultanTickerScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.sultan-ticker__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sultan-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2.4rem;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  height: 3.2rem;
+}
+
+.sultan-ticker__separator {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--sultan-gold-accent);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+@keyframes sultanTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .sultan-ticker__item {
+    padding: 0 1.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    height: 3rem;
+  }
+
+  .sultan-ticker__track {
+    animation-duration: 22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sultan-ticker__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 0.4rem 0;
+  }
+
+  .sultan-ticker__group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .sultan-ticker {
+    overflow: visible;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   2. DESKTOP & MOBILE HEADER BASE
+   ============================================================ */
+
+.header-v1 .header-wrapper {
+  background-color: var(--sultan-cream);
+  border-bottom: 1px solid var(--sultan-hairline);
+  transition:
+    background-color var(--sultan-transition-smooth),
+    box-shadow var(--sultan-transition-smooth),
+    border-color var(--sultan-transition-smooth);
+}
+
+.header-v1 .header {
+  min-height: unset;
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+  column-gap: 2.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .header-v1 .header {
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
+    column-gap: 3.2rem;
+  }
+
+  .header-v1 .header--middle-center.drawer-menu {
+    grid-template-areas: 'left-icons heading icons';
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header-v1 header-drawer {
+    grid-area: left-icons;
+    justify-self: start;
+    margin-left: 0;
+  }
+
+  .header-v1 .header__inline-menu {
+    justify-self: start;
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .header-v1 .header {
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    column-gap: 0.8rem;
+  }
+}
+
+/* ============================================================
+   3. LOGO
+   ============================================================ */
+
+.header-v1 .header__heading-link {
+  padding: 0.4rem 0.8rem;
+}
+
+.header-v1 .header__heading-logo-wrapper {
+  transition: none;
+}
+
+.header-v1 .header__heading-logo {
+  width: 11.8rem;
+  max-width: 11.8rem;
+  height: auto;
+}
+
+@media screen and (max-width: 989px) {
+  .header-v1 .header__heading-logo {
+    width: 8.8rem;
+    max-width: 8.8rem;
+  }
+}
+
+.header-v1 .header__heading-link:hover .header__heading-logo-wrapper {
+  transform: none;
+}
+
+/* ============================================================
+   4. NAVIGATION TYPOGRAPHY & HOVER
+   ============================================================ */
+
+@media screen and (min-width: 990px) {
+  .header-v1 .header__inline-menu .list-menu--inline {
+    gap: 0.4rem;
+  }
+
+  .header-v1 .header__menu-item {
+    position: relative;
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-heading-family, 'Poppins', sans-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sultan-burgundy-deep);
+    text-decoration: none;
+    transition: color var(--sultan-transition-fast);
+  }
+
+  .header-v1 .header__menu-item span {
+    text-decoration: none !important;
+  }
+
+  .header-v1 .header__menu-item:hover span,
+  .header-v1 .header__menu-item:hover .header__active-menu-item {
+    text-decoration: none !important;
+    text-decoration-thickness: unset !important;
+  }
+
+  .header-v1 .header__active-menu-item {
+    color: var(--sultan-burgundy);
+    text-decoration: none !important;
+  }
+
+  .header-v1 details[open] > .header__menu-item {
+    text-decoration: none;
+    color: var(--sultan-burgundy);
+  }
+
+  /* Center-outward accent line */
+  .header-v1 .header__inline-menu > .list-menu--inline > li > .header__menu-item::after,
+  .header-v1 .header__inline-menu > .list-menu--inline > li > header-menu .header__menu-item::after {
+    content: '';
+    position: absolute;
+    left: 1.4rem;
+    right: 1.4rem;
+    bottom: 0.4rem;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--sultan-burgundy) 20%,
+      var(--sultan-gold-accent) 50%,
+      var(--sultan-burgundy) 80%,
+      transparent
+    );
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.26s var(--sultan-ease-out);
+  }
+
+  .header-v1 .header__menu-item:hover {
+    color: var(--sultan-burgundy);
+    transform: none;
+  }
+
+  .header-v1 .header__menu-item:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-v1 .header__menu-item .icon-caret {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: 0.4rem;
+    opacity: 0.6;
+    transition: transform var(--sultan-transition-fast);
+  }
+}
+
+/* ============================================================
+   5. SEARCH / ACCOUNT / CART ICONS
+   ============================================================ */
+
+.header-v1 .header__icons {
+  gap: 0.2rem;
+  padding-right: 0;
+}
+
+.header-v1 .header__icon {
+  width: 4rem;
+  height: 4rem;
+  min-width: 4rem;
+  min-height: 4rem;
+  border-radius: 0;
+  color: var(--sultan-burgundy-deep);
+  background: transparent;
+  box-shadow: none;
+  transition:
+    color var(--sultan-transition-fast),
+    transform var(--sultan-transition-fast);
+}
+
+.header-v1 .header__icon .svg-wrapper {
+  width: 2.2rem;
+  height: 2.2rem;
+  transition:
+    color var(--sultan-transition-fast),
+    transform var(--sultan-transition-fast);
+}
+
+.header-v1 .header__icon .svg-wrapper svg {
+  width: 100%;
+  height: 100%;
+}
+
+.header-v1 .header__icon--cart {
+  margin-right: 0;
+}
+
+.header-v1 .header__icon:hover {
+  color: var(--sultan-burgundy);
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.header-v1 .header__icon:hover .svg-wrapper {
+  transform: none;
+}
+
+.header-v1 .header__icon:active {
+  transform: translateY(0);
+  color: var(--sultan-burgundy-hover);
+}
+
+.header-v1 .header__icon--search svg path,
+.header-v1 .header__icon--search svg circle,
+.header-v1 .header__icon--account svg path,
+.header-v1 .header__icon--account svg circle,
+.header-v1 .header__icon--cart svg path,
+.header-v1 .header__icon--cart svg circle {
+  stroke-width: 1.5;
+}
+
+@media screen and (max-width: 989px) {
+  .header-v1 .header__icon {
+    width: 4.4rem;
+    height: 4.4rem;
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+  }
+
+  .header-v1 .header__icon .svg-wrapper {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Cart badge */
+.header-v1 .cart-count-bubble {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--sultan-burgundy);
+  color: var(--sultan-cream-text);
+  border-radius: 50%;
+  box-shadow: none;
+  transition: transform var(--sultan-transition-fast);
+}
+
+.header-v1 .cart-count-bubble--pulse {
+  animation: sultanCartBadgePulse 0.45s var(--sultan-ease-out);
+}
+
+@keyframes sultanCartBadgePulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Hamburger icon */
+.header-v1 header-drawer .header__icon--menu .icon-hamburger path {
+  stroke: var(--sultan-burgundy-deep);
+  stroke-width: 1.5;
+  transition: stroke var(--sultan-transition-fast);
+}
+
+.header-v1 header-drawer .header__icon--menu:hover .icon-hamburger path {
+  stroke: var(--sultan-burgundy);
+}
+
+.header-v1 header-drawer .header__icon--menu {
+  margin-left: -0.4rem;
+}
+
+/* ============================================================
+   6. DROPDOWN MENUS
+   ============================================================ */
+
+.header-v1 .header__submenu.global-settings-popup,
+.header-v1 .mega-menu__content {
+  background-color: var(--sultan-cream);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--sultan-shadow-soft);
+  padding: 0.8rem 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--sultan-transition-smooth),
+    transform var(--sultan-transition-smooth);
+}
+
+.header-v1 details[open] > .header__submenu {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header-v1 .header__submenu .header__menu-item {
+  padding: 1rem 2.4rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--sultan-burgundy-deep);
+  transition:
+    color var(--sultan-transition-fast),
+    background-color var(--sultan-transition-fast);
+}
+
+.header-v1 .header__submenu .header__menu-item:hover {
+  color: var(--sultan-burgundy);
+  background-color: rgba(77, 23, 35, 0.03);
+  text-decoration: none;
+  transform: none;
+}
+
+.header-v1 .header__submenu .header__menu-item::after {
+  display: none;
+}
+
+/* ============================================================
+   7. STICKY HEADER
+   ============================================================ */
+
+.section-header.shopify-section-header-sticky .header-v1.header-wrapper {
+  background-color: var(--sultan-cream);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.section-header.scrolled-past-header .header-v1.header-wrapper {
+  box-shadow: var(--sultan-shadow-soft);
+  border-bottom-color: rgba(77, 23, 35, 0.1);
+}
+
+/* ============================================================
+   8. HEADER + CONTENT TRANSITION
+   ============================================================ */
+
+.header-v1.header-wrapper--border-bottom {
+  border-bottom: 1px solid var(--sultan-hairline);
+}
+
+.section-header:has(.header-v1) {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   9–11. MOBILE MENU DRAWER
+   ============================================================ */
+
+.header-v1 .menu-drawer {
+  background-color: var(--sultan-cream);
+  filter: drop-shadow(4px 0 24px rgba(77, 23, 35, 0.08));
+}
+
+.header-v1 .js details[open].menu-opening > .menu-drawer,
+.header-v1 .js details[open].menu-opening > .menu-drawer__submenu {
+  transition: transform 0.38s var(--sultan-ease-out), visibility 0.38s var(--sultan-ease-out);
+}
+
+.header-v1 menu-drawer > details[open] > summary::before {
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+  background: rgba(77, 23, 35, 0.35);
+}
+
+/* Drawer tabs */
+.sultan-drawer__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--sultan-hairline);
+  background: var(--sultan-cream);
+  height: 5.6rem;
+  flex-shrink: 0;
+}
+
+.sultan-drawer__tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: pointer;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  outline: none;
+  background: var(--sultan-cream);
+  color: var(--sultan-burgundy-deep);
+  text-decoration: none;
+  transition:
+    background-color var(--sultan-transition-fast),
+    color var(--sultan-transition-fast);
+}
+
+.sultan-drawer__tab svg {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.sultan-drawer__tab svg path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.sultan-drawer__tab--active {
+  background-color: var(--sultan-burgundy);
+  color: var(--sultan-cream-text);
+}
+
+.sultan-drawer__tab:active:not(.sultan-drawer__tab--active) {
+  background-color: rgba(77, 23, 35, 0.06);
+}
+
+/* Drawer navigation */
+.header-v1 #menu-drawer .menu-drawer__inner-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.header-v1 #menu-drawer .menu-drawer__navigation-container {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--sultan-cream);
+  padding: 0;
+}
+
+.header-v1 #menu-drawer .menu-drawer__navigation {
+  padding: 0;
+}
+
+.header-v1 #menu-drawer .menu-drawer__menu-item,
+.header-v1 #menu-drawer .list-menu__item {
+  padding: 1.8rem 2.4rem;
+  color: var(--sultan-burgundy-deep);
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--sultan-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-transform: capitalize;
+  transition:
+    color var(--sultan-transition-fast),
+    background-color var(--sultan-transition-fast);
+}
+
+.header-v1 #menu-drawer .menu-drawer__menu-item:hover,
+.header-v1 #menu-drawer .menu-drawer__menu-item--active {
+  color: var(--sultan-burgundy);
+  background-color: rgba(77, 23, 35, 0.03);
+}
+
+.header-v1 #menu-drawer .custom-caret-icon svg {
+  width: 0.8rem;
+  height: 1.2rem;
+}
+
+.header-v1 #menu-drawer .custom-caret-icon svg path {
+  stroke: var(--sultan-burgundy-deep);
+  stroke-width: 1.5;
+  transition: stroke var(--sultan-transition-fast);
+}
+
+.header-v1 #menu-drawer .menu-drawer__menu-item:hover .custom-caret-icon svg path {
+  stroke: var(--sultan-burgundy);
+}
+
+.header-v1 .menu-drawer__close-button {
+  display: none !important;
+}
+
+/* Sticky close footer */
+.sultan-drawer__close {
+  background: var(--sultan-burgundy);
+  color: var(--sultan-cream-text);
+  padding: 1.8rem 0;
+  text-align: center;
+  font-family: var(--font-heading-family, 'Poppins', sans-serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  flex-shrink: 0;
+  transition:
+    background-color var(--sultan-transition-fast),
+    color var(--sultan-transition-fast);
+}
+
+.sultan-drawer__close:hover {
+  background-color: var(--sultan-burgundy-hover);
+}
+
+.sultan-drawer__close:active {
+  background-color: var(--sultan-burgundy-deep);
+}
+
+/* Drawer item stagger on open */
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li {
+  animation: sultanDrawerItemIn 0.32s var(--sultan-ease-out) both;
+}
+
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(3) {
+  animation-delay: 0.06s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(4) {
+  animation-delay: 0.08s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(5) {
+  animation-delay: 0.1s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(6) {
+  animation-delay: 0.12s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(7) {
+  animation-delay: 0.14s;
+}
+.header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li:nth-child(8) {
+  animation-delay: 0.16s;
+}
+
+@keyframes sultanDrawerItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Submenu slide */
+.header-v1 .js .menu-drawer__submenu {
+  background-color: var(--sultan-cream);
+  transition: transform 0.34s var(--sultan-ease-out), visibility 0.34s var(--sultan-ease-out);
+}
+
+.header-v1 #menu-drawer .menu-drawer__submenu .menu-drawer__menu-item {
+  font-size: 1.4rem;
+  padding-left: 3.2rem;
+}
+
+.header-v1 #menu-drawer .menu-drawer__utility-links {
+  background-color: rgba(77, 23, 35, 0.02);
+  border-top: 1px solid var(--sultan-hairline);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .header-v1 .header-wrapper,
+  .header-v1 .header__icon,
+  .header-v1 .header__icon .svg-wrapper,
+  .header-v1 .header__menu-item,
+  .header-v1 .header__menu-item::after,
+  .header-v1 .header__submenu,
+  .header-v1 .cart-count-bubble,
+  .header-v1 .menu-drawer,
+  .header-v1 .menu-drawer__submenu {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .header-v1 details[open].menu-opening .menu-drawer__menu.has-submenu > li {
+    animation: none !important;
+  }
+
+  .header-v1 .cart-count-bubble--pulse {
+    animation: none !important;
+  }
+}

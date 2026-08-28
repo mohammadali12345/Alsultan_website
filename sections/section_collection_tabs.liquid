@@ -1,100 +1,240 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+{{ 'section-collection-gateway.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-collection-gateway.js' | asset_url }}" defer="defer"></script>
+
+<collection-gateway
+  id="CollectionGateway-{{ section.id }}"
+  class="collection-gateway"
+  data-section-id="{{ section.id }}"
+  data-products-limit="{{ section.settings.products_to_show }}"
+  data-default-collection="0"
+  data-view-all-prefix="{{ section.settings.view_all_prefix | default: 'VIEW ALL' | escape }}"
+>
+  <div class="cg__inner page-width">
+    <header class="cg__intro">
+      <div class="cg__intro-left">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="cg__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h2 class="cg__heading">
+          {%- if section.settings.heading_line_1 != blank -%}
+            <span class="cg__heading-line">{{ section.settings.heading_line_1 | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_line_2 != blank -%}
+            <span class="cg__heading-line">{{ section.settings.heading_line_2 | escape }}</span>
+          {%- endif -%}
+        </h2>
+      </div>
+      {%- if section.settings.description != blank -%}
+        <p class="cg__description">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="cg__panels" data-hover="-1" data-selected="0">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = collections[block.settings.collection]
+          assign panel_title = block.settings.title | default: collection.title | default: 'Collection'
+          assign panel_image = block.settings.image
+          if panel_image == blank and collection.image != blank
+            assign panel_image = collection.image
+          endif
+          if panel_image == blank and collection.products.first.featured_image != blank
+            assign panel_image = collection.products.first.featured_image
+          endif
+          assign panel_index = forloop.index | prepend: '0' | slice: -2, 2
+          assign panel_image_position = block.settings.image_position | default: 'center center'
+        -%}
+        <button
+          type="button"
+          class="cg__panel{% if forloop.first %} is-selected{% endif %}"
+          data-collection-index="{{ forloop.index0 }}"
+          data-collection-handle="{{ collection.handle | escape }}"
+          data-collection-title="{{ panel_title | escape }}"
+          data-collection-url="{{ collection.url | default: routes.collections_url }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          style="--cg-panel-position: {{ panel_image_position }};"
+          {{ block.shopify_attributes }}
+        >
+          <div class="cg__panel-media">
+            {%- if panel_image != blank -%}
+              {{
+                panel_image
+                | image_url: width: 1600
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 990px) 62vw, 100vw',
+                  widths: '550, 750, 1100, 1400, 1600',
+                  alt: panel_title,
+                  class: 'cg__panel-image'
+              }}
+            {%- else -%}
+              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'cg__panel-placeholder' }}
+            {%- endif -%}
+            <span class="cg__panel-scrim" aria-hidden="true"></span>
+          </div>
+          <div class="cg__panel-content">
+            <span class="cg__panel-index">{{ panel_index }}</span>
+            <span class="cg__panel-title">{{ panel_title | escape }}</span>
+            <span class="cg__panel-line" aria-hidden="true"></span>
+            {%- if block.settings.description != blank -%}
+              <p class="cg__panel-copy">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+            <span class="cg__panel-cta">
+              {{ block.settings.cta_label | default: 'EXPLORE COLLECTION' | escape }}
+              <span class="cg__panel-cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="cg__products-meta">
+      <div class="cg__products-meta-left">
+        <span class="cg__selected-label">{{ section.settings.selected_from_label | default: 'Selected from' | escape }}</span>
+        <span class="cg__selected-name" data-selected-name>
+          {%- assign first_block = section.blocks.first -%}
+          {%- assign first_collection = collections[first_block.settings.collection] -%}
+          {{ first_block.settings.title | default: first_collection.title | escape }}
+        </span>
+      </div>
+      <a class="cg__view-all" href="{{ first_collection.url | default: routes.collections_url }}" data-view-all>
+        <span data-view-all-text>
+          {{ section.settings.view_all_prefix | default: 'VIEW ALL' | escape }}
+          {{ first_block.settings.title | default: first_collection.title | upcase | escape }}
+        </span>
+        <span class="cg__view-all-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="cg__rail-outer">
+      <div class="cg__rail-mask">
+        <div class="cg__rail-viewport" tabindex="0" aria-label="{{ section.settings.rail_label | default: 'Featured products from selected collection' | escape }}">
+          <div class="cg__rail-stage" data-rail-stage>
+            <div class="cg__rail-track" data-rail-track role="list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- assign collection = collections[block.settings.collection] -%}
+    <template id="cg-products-{{ section.id }}-{{ forloop.index0 }}">
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: section.settings.products_to_show -%}
+          <a href="{{ product.url }}" class="cg__product" role="listitem">
+            <div class="cg__product-media">
+              <div class="cg__product-media-inner">
+              {%- if product.featured_image -%}
+                {%- liquid
+                  assign featured_image = product.featured_image
+                  assign cg_img_width = 800
+                  assign cg_img_height = cg_img_width | divided_by: featured_image.aspect_ratio | round
+                -%}
+                <img
+                  src="{{ featured_image | image_url: width: cg_img_width }}"
+                  srcset="
+                    {%- if featured_image.width >= 375 -%}{{ featured_image | image_url: width: 375 }} 375w,{%- endif -%}
+                    {%- if featured_image.width >= 550 -%}{{ featured_image | image_url: width: 550 }} 550w,{%- endif -%}
+                    {%- if featured_image.width >= 750 -%}{{ featured_image | image_url: width: 750 }} 750w,{%- endif -%}
+                    {%- if featured_image.width >= 800 -%}{{ featured_image | image_url: width: 800 }} 800w{%- endif -%}
+                  "
+                  sizes="(min-width: 990px) calc((min(100vw, 1360px) - 84px) / 4), 72vw"
+                  width="{{ cg_img_width }}"
+                  height="{{ cg_img_height }}"
+                  alt="{{ featured_image.alt | default: product.title | escape }}"
+                  class="cg__product-image"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'cg__product-placeholder' }}
+              {%- endif -%}
+              </div>
+            </div>
+            <h3 class="cg__product-title">{{ product.title | escape }}</h3>
+            <span class="cg__product-line" aria-hidden="true"></span>
+            <span class="cg__product-price">{{ product.price | money }}</span>
+            <span class="cg__product-view">{{ section.settings.product_view_label | default: 'VIEW PRODUCT' | escape }} →</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </template>
+  {%- endfor -%}
+</collection-gateway>
+
 {% schema %}
 {
-  "name": "Collection Tabs Carousel",
+  "name": "Collection Gateway",
+  "tag": "section",
+  "class": "section-collection-gateway",
+  "max_blocks": 2,
   "settings": [
     {
       "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Our Collections"
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "DISCOVER YOUR SCENT"
     },
     {
-      "type": "header",
-      "content": "Carousel Settings"
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Explore Our"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2",
+      "default": "Collections"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Supporting description",
+      "default": "From iconic fragrances in their original packaging to carefully prepared refill options, discover the collection that suits the way you experience fragrance."
+    },
+    {
+      "type": "text",
+      "id": "selected_from_label",
+      "label": "Selected from label",
+      "default": "Selected from"
+    },
+    {
+      "type": "text",
+      "id": "view_all_prefix",
+      "label": "View all prefix",
+      "default": "VIEW ALL"
+    },
+    {
+      "type": "text",
+      "id": "product_view_label",
+      "label": "Product hover label",
+      "default": "VIEW PRODUCT"
+    },
+    {
+      "type": "text",
+      "id": "rail_label",
+      "label": "Product rail accessibility label",
+      "default": "Featured products from selected collection"
     },
     {
       "type": "range",
       "id": "products_to_show",
       "min": 4,
-      "max": 20,
+      "max": 16,
       "step": 1,
-      "label": "Maximum products to show per tab",
-      "default": 8
-    },
-    {
-      "type": "range",
-      "id": "columns_desktop",
-      "min": 2,
-      "max": 5,
-      "step": 1,
-      "label": "Visible products per slide (Desktop)",
-      "default": 3
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_autoplay",
-      "label": "Enable Autoplay",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_pagination",
-      "label": "Show Pagination Dots",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "autoplay_speed",
-      "min": 2,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "label": "Autoplay Speed",
-      "default": 3
-    },
-    {
-      "type": "color",
-      "id": "section_bg_color",
-      "label": "Section Background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "header",
-      "content": "Content Container"
-    },
-    {
-      "type": "color",
-      "id": "container_bg_color",
-      "label": "Container Background (Dark Brown)",
-      "default": "#451a20"
-    },
-    {
-      "type": "header",
-      "content": "Colors"
-    },
-    {
-      "type": "color",
-      "id": "card_bg_color",
-      "label": "Product Card Background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Product Text Color",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Accent Color (Active Tab)",
-      "default": "#451a20"
+      "label": "Maximum products per collection",
+      "default": 12
     }
   ],
   "blocks": [
     {
       "type": "collection_tab",
-      "name": "Collection Tab",
+      "name": "Collection panel",
       "settings": [
         {
           "type": "collection",
@@ -104,523 +244,64 @@
         {
           "type": "text",
           "id": "title",
-          "label": "Tab Title",
+          "label": "Panel title",
           "info": "Leave empty to use collection title"
         },
         {
-          "type": "header",
-          "content": "Icon"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_icon",
-          "label": "Show Icon",
-          "default": true
-        },
-        {
           "type": "textarea",
-          "id": "icon_svg",
-          "label": "Custom Icon SVG"
+          "id": "description",
+          "label": "Panel description",
+          "default": "Discover fragrances in their original branded presentation."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Panel image",
+          "info": "Defaults to collection image if empty"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image focal position",
+          "options": [
+            { "value": "center center", "label": "Center" },
+            { "value": "center 35%", "label": "Upper center" },
+            { "value": "center 55%", "label": "Mid-lower center" },
+            { "value": "center 65%", "label": "Lower center" },
+            { "value": "45% center", "label": "Left center" },
+            { "value": "55% center", "label": "Right center" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Panel CTA label",
+          "default": "EXPLORE COLLECTION"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Collection Tabs Carousel",
+      "name": "Collection Gateway",
       "blocks": [
-        { "type": "collection_tab", "settings": { "title": "Home" } },
-        { "type": "collection_tab", "settings": { "title": "Search" } },
-        { "type": "collection_tab", "settings": { "title": "Likes" } }
+        {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Original Package",
+            "description": "Discover fragrances in their original branded presentation."
+          }
+        },
+        {
+          "type": "collection_tab",
+          "settings": {
+            "title": "Refill Bottles",
+            "description": "Discover your favorite scents in convenient refill formats."
+          }
+        }
       ]
     }
   ]
 }
 {% endschema %}
-
-<style>
-  :root {
-    --accent-color: {{ section.settings.accent_color }};
-    --text-color: {{ section.settings.text_color }};
-    --container-bg: {{ section.settings.container_bg_color }};
-    --card-bg: {{ section.settings.card_bg_color }};
-  }
-
-  #shopify-section-{{ section.id }} .collection-tabs-wrapper {
-    background-color: {{ section.settings.section_bg_color }};
-    padding: 60px 0;
-    font-family: 'Inter', sans-serif;
-  }
-
-  .main-design-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* Tabs Pill */
-  .tabs-pill-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-  }
-
-  .tabs-pill-dock {
-    display: inline-flex;
-    background: var(--container-bg);
-    padding: 5px;
-    border-radius: 80px;
-    gap: 5px;
-    border: 3px solid var(--container-bg); /* Match container style */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    overflow: hidden;
-  }
-
-  .collection-tab-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 12px 30px;
-    color: #fff;
-    border-radius: 60px;
-    font-weight: 800;
-    font-size: 1.1rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .tab-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-  }
-
-  .tab-icon svg {
-    width: 100%;
-    height: 100%;
-    fill: currentColor;
-    display: block;
-  }
-
-  .collection-tab-btn.active {
-    background: #fff;
-    color: var(--container-bg);
-  }
-
-  /* Stem Connector */
-  .tabs-stem {
-    width: 25px;
-    height: 25px;
-    background: var(--container-bg);
-    margin-top: -5px;
-    margin-bottom: -5px;
-    position: relative;
-    z-index: 5;
-  }
-
-  /* Main Box Container */
-  .content-box-container {
-    background-color: var(--container-bg);
-    border-radius: 40px;
-    padding: 40px;
-    width: 100%;
-    position: relative;
-    z-index: 1;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  }
-
-  /* Carousel Layout */
-  .collection-carousel {
-    display: flex;
-    gap: 25px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
-    width: 100%;
-    padding-bottom: 5px;
-  }
-
-  .collection-carousel::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Product Card */
-  .collection-product-card {
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    transition: transform 0.3s ease;
-    flex: 0 0 calc(100% / {{ section.settings.columns_desktop }} - (25px * ({{ section.settings.columns_desktop }} - 1) / {{ section.settings.columns_desktop }}));
-    scroll-snap-align: start;
-  }
-
-  .collection-product-card:hover {
-    transform: translateY(-5px);
-  }
-
-  .card-image-wrapper {
-    background: var(--card-bg);
-    border-radius: 20px;
-    aspect-ratio: 1/1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding: 0;
-    position: relative;
-  }
-
-  .card-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .card-info {
-    color: var(--text-color);
-    text-align: left;
-  }
-
-  .card-title {
-    color: var(--text-color);
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  /* Navigation Arrows */
-  .carousel-nav-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    transition: all 0.3s ease;
-    opacity: 0;
-  }
-
-  .content-box-container:hover .carousel-nav-btn {
-    opacity: 1;
-  }
-
-  .carousel-nav-btn:hover {
-    background: #fff;
-    color: var(--container-bg);
-  }
-
-  .carousel-nav-btn.prev {
-    left: 10px;
-  }
-
-  .carousel-nav-btn.next {
-    right: 10px;
-  }
-
-  /* Pagination Dots */
-  .carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 25px;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .dot.active {
-    background: #fff;
-    transform: scale(1.3);
-  }
-
-  /* Hide Original design elements */
-  .collection-tabs-header, .feature-banner, .badge-sale {
-    display: none !important;
-  }
-
-  /* Tab Panes */
-  .collection-tab-pane {
-    display: none;
-    width: 100%;
-  }
-  .collection-tab-pane.active {
-    display: block;
-    animation: fadeIn 0.4s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 1024px) {
-    .collection-product-card {
-      flex: 0 0 calc(50% - 13px);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .collection-product-card {
-      flex: 0 0 85%;
-    }
-    .content-box-container {
-      padding: 20px;
-      border-radius: 30px;
-    }
-    .collection-tab-btn {
-      padding: 10px 20px;
-      font-size: 0.9rem;
-    }
-  }
-</style>
-
-<div class="collection-tabs-wrapper" id="Section-{{ section.id }}">
-  <div class="main-design-container">
-    <!-- Tabs Pill and Stem -->
-    <div class="tabs-pill-wrapper">
-      <div class="tabs-pill-dock">
-        {% for block in section.blocks %}
-          <button
-            class="collection-tab-btn {% if forloop.first %}active{% endif %}"
-            data-tab="tab-{{ section.id }}-{{ forloop.index }}"
-          >
-            {% if block.settings.show_icon and block.settings.icon_svg != blank %}
-              <span class="tab-icon">
-                {{ block.settings.icon_svg }}
-              </span>
-            {% endif %}
-            <span class="tab-title">{{ block.settings.title | default: 'Tab' }}</span>
-          </button>
-        {% endfor %}
-      </div>
-      <div class="tabs-stem"></div>
-    </div>
-
-    <!-- Main Content Box -->
-    <div class="content-box-container">
-      <button class="carousel-nav-btn prev" aria-label="Previous">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-
-      {% for block in section.blocks %}
-        {% assign collection = collections[block.settings.collection] %}
-        <div
-          class="collection-tab-pane {% if forloop.first %}active{% endif %}"
-          id="tab-{{ section.id }}-{{ forloop.index }}"
-        >
-          <div class="collection-carousel">
-            {% if collection != blank and collection.products_count > 0 %}
-              {% for product in collection.products limit: section.settings.products_to_show %}
-                <a href="{{ product.url }}" class="collection-product-card">
-                  <div class="card-image-wrapper">
-                    {% if product.featured_image %}
-                      {%- capture sizes -%}
-                        (min-width: 1400px) calc((1400px - 20px * ({{ section.settings.columns_desktop }} - 1)) / {{ section.settings.columns_desktop }}), (min-width: 1024px) calc((100vw - 20px * ({{ section.settings.columns_desktop }} - 1)) / {{ section.settings.columns_desktop }}), (min-width: 600px) calc(50vw - 13px), 85vw
-                      {%- endcapture -%}
-                      {{
-                        product.featured_image
-                        | image_url: width: 1500, quality: 75
-                        | image_tag:
-                          loading: 'lazy',
-                          sizes: sizes,
-                          widths: '375, 550, 750, 1100, 1500',
-                          alt: product.title
-                      }}
-                    {% else %}
-                      {{ 'product-1' | placeholder_svg_tag }}
-                    {% endif %}
-                  </div>
-                  <div class="card-info">
-                    <h3 class="card-title">{{ product.title }}</h3>
-                  </div>
-                </a>
-              {% endfor %}
-            {% else %}
-              {% for i in (1..8) %}
-                <div class="collection-product-card">
-                  <div class="card-image-wrapper">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
-                  <div class="card-info">
-                    <h3 class="card-title">Demo Product {{ i }}</h3>
-                  </div>
-                </div>
-              {% endfor %}
-            {% endif %}
-          </div>
-          <!-- Pagination Dots Container -->
-          {% if section.settings.show_pagination %}
-            <div class="carousel-dots" id="dots-{{ section.id }}-{{ forloop.index }}"></div>
-          {% endif %}
-        </div>
-      {% endfor %}
-
-      <button class="carousel-nav-btn next" aria-label="Next">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-    </div>
-  </div>
-</div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const section = document.getElementById('Section-{{ section.id }}');
-    const tabs = section.querySelectorAll('.collection-tab-btn');
-    const panes = section.querySelectorAll('.collection-tab-pane');
-    const prevBtn = section.querySelector('.carousel-nav-btn.prev');
-    const nextBtn = section.querySelector('.carousel-nav-btn.next');
-
-    function getActivePane() {
-       return section.querySelector('.collection-tab-pane.active');
-    }
-
-    function getActiveCarousel() {
-       const activePane = getActivePane();
-       return activePane ? activePane.querySelector('.collection-carousel') : null;
-    }
-
-    // Initialize Dots
-    function initDots() {
-      panes.forEach(pane => {
-        const carousel = pane.querySelector('.collection-carousel');
-        const dotsContainer = pane.querySelector('.carousel-dots');
-        const cards = carousel.querySelectorAll('.collection-product-card');
-        const columns = {{ section.settings.columns_desktop }};
-        const numDots = Math.ceil(cards.length / columns);
-
-        dotsContainer.innerHTML = '';
-        if (numDots <= 1) return;
-
-        for (let i = 0; i < numDots; i++) {
-          const dot = document.createElement('button');
-          dot.classList.add('dot');
-          if (i === 0) dot.classList.add('active');
-          dot.addEventListener('click', () => {
-             const scrollAmount = i * carousel.offsetWidth;
-             carousel.scrollTo({ left: scrollAmount, behavior: 'smooth' });
-          });
-          dotsContainer.appendChild(dot);
-        }
-
-        carousel.addEventListener('scroll', () => {
-           const activeDotIndex = Math.round(carousel.scrollLeft / carousel.offsetWidth);
-           const dots = dotsContainer.querySelectorAll('.dot');
-           dots.forEach((d, idx) => {
-             d.classList.toggle('active', idx === activeDotIndex);
-           });
-        });
-      });
-    }
-
-    function scrollCarousel(direction) {
-       const c = getActiveCarousel();
-       if(c) {
-           const card = c.querySelector('.collection-product-card');
-           const cardWidth = card ? card.offsetWidth + 25 : 300;
-           const scrollStep = c.offsetWidth; // Scroll by one view
-
-           if (direction === 'next') {
-               if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 10) {
-                  c.scrollTo({ left: 0, behavior: 'smooth' });
-               } else {
-                  c.scrollBy({ left: scrollStep, behavior: 'smooth' });
-               }
-           } else {
-               if (c.scrollLeft <= 10) {
-                  c.scrollTo({ left: c.scrollWidth, behavior: 'smooth' });
-               } else {
-                  c.scrollBy({ left: -scrollStep, behavior: 'smooth' });
-               }
-           }
-       }
-    }
-
-    function activateTab(tab) {
-         tabs.forEach(t => t.classList.remove('active'));
-         panes.forEach(p => p.classList.remove('active'));
-         tab.classList.add('active');
-         const id = tab.dataset.tab;
-         const targetPane = document.getElementById(id);
-         if (targetPane) {
-           targetPane.classList.add('active');
-         }
-         resetAutoplay();
-    }
-
-    tabs.forEach(tab => {
-       tab.addEventListener('click', () => activateTab(tab));
-    });
-
-    if(nextBtn) nextBtn.addEventListener('click', () => {
-       scrollCarousel('next');
-       resetAutoplay();
-    });
-
-    if(prevBtn) prevBtn.addEventListener('click', () => {
-       scrollCarousel('prev');
-       resetAutoplay();
-    });
-
-    // Autoplay
-    const enableAutoplay = {{ section.settings.enable_autoplay | json }};
-    const autoplaySpeed = {{ section.settings.autoplay_speed | times: 1000 }};
-    let autoplayInterval;
-
-    function startAutoplay() {
-        if (!enableAutoplay) return;
-        autoplayInterval = setInterval(() => scrollCarousel('next'), autoplaySpeed);
-    }
-
-    function stopAutoplay() {
-        if (autoplayInterval) clearInterval(autoplayInterval);
-    }
-
-    function resetAutoplay() {
-        stopAutoplay();
-        startAutoplay();
-    }
-
-    const carouselArea = section.querySelector('.content-box-container');
-    if(carouselArea) {
-      carouselArea.addEventListener('mouseenter', stopAutoplay);
-      carouselArea.addEventListener('mouseleave', startAutoplay);
-    }
-
-    if ({{ section.settings.show_pagination | json }}) {
-      initDots();
-    }
-    startAutoplay();
-  });
-</script>

@@ -1,225 +1,191 @@
 {%- liquid
-  assign marquee_speed = section.settings.speed
-  assign marquee_gap = section.settings.gap
-  assign image_aspect_ratio = section.settings.image_aspect_ratio
-
   assign products_to_show = section.settings.product_list
   if products_to_show == blank
     assign products_to_show = collections[section.settings.collection].products
   endif
+
+  assign selected_collection = collections[section.settings.collection]
+  assign collection_url = selected_collection.url | default: routes.all_products_collection_url
+  assign item_width = section.settings.item_width_desktop | default: 280
+  assign item_gap = section.settings.gap | default: 32
+  assign speed_offset = section.settings.speed | minus: 5 | times: 30 | divided_by: 55
+  assign speed_px = speed_offset | plus: 35
 -%}
 
-<style>
-  .marquee-product-carousel-{{ section.id }} {
-    overflow: hidden;
-    position: relative;
-    width: 100%;
-    padding-top: {{ section.settings.top_padding }}px;
-    padding-bottom: {{ section.settings.bottom_padding }}px;
-    background-color: {{ section.settings.bg_color }};
-    --color-text: {{ section.settings.text_color }};
-    --color-text-secondary: {{ section.settings.text_color | color_modify: 'alpha', 0.8 }};
-    --radius-image: {{ section.settings.image_radius }}px;
-  }
+{{ 'section-product-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-product-carousel.js' | asset_url }}" defer="defer"></script>
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll {{ marquee_speed }}s linear infinite;
-    gap: {{ marquee_gap }}px;
-    padding: 20px 0;
-  }
+<product-carousel
+  id="ProductCarousel-{{ section.id }}"
+  class="pc"
+  data-section-id="{{ section.id }}"
+  data-speed-px="{{ speed_px }}"
+  data-pause-on-hover="{{ section.settings.pause_on_hover }}"
+  style="
+    --pc-bg: {{ section.settings.bg_color }};
+    --pc-item-width: {{ item_width }}px;
+    --pc-item-gap: {{ item_gap }}px;
+    --pc-padding-top: {{ section.settings.top_padding }}px;
+    --pc-padding-bottom: {{ section.settings.bottom_padding }}px;
+  "
+>
+  <div class="pc__inner">
+    <header class="pc__header">
+      <div class="pc__header-left">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="pc__eyebrow-wrap">
+            <span class="pc__eyebrow-line" aria-hidden="true"></span>
+            <p class="pc__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          </div>
+        {%- endif -%}
 
-  /* Pause on hover if setting enabled */
-  {% if section.settings.pause_on_hover %}
-  .marquee-product-carousel-{{ section.id }}:hover .marquee-track {
-    animation-play-state: paused;
-  }
-  {% endif %}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pc__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
 
-  @keyframes marquee-scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-50% - ({{ marquee_gap }}px / 2))); }
-  }
-
-  .marquee-item {
-    flex: 0 0 auto;
-    width: {{ section.settings.item_width_desktop }}px;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .marquee-item__image-wrapper {
-    position: relative;
-    width: 100%;
-    border-radius: var(--radius-image, 20px);
-    overflow: hidden;
-    background-color: #ffffff; /* White background for the card as per image */
-    margin-bottom: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  }
-
-  .marquee-item__image-wrapper.aspect-square { aspect-ratio: 1 / 1; }
-  .marquee-item__image-wrapper.aspect-portrait { aspect-ratio: 4 / 5; }
-  .marquee-item__image-wrapper.aspect-landscape { aspect-ratio: 16 / 9; }
-
-  .marquee-item__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  .marquee-item:hover .marquee-item__image {
-    transform: scale(1.05);
-  }
-
-  .marquee-item__content {
-    text-align: center;
-    width: 100%;
-  }
-
-  .marquee-item__title {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0;
-    text-align: center;
-    color: var(--color-text);
-    text-transform: uppercase; /* Uppercase as per image */
-    letter-spacing: 0.05em;
-    line-height: 1.4;
-  }
-
-  .marquee-item__price {
-    font-size: 14px;
-    text-align: center;
-    color: var(--color-text-secondary);
-    margin-top: 6px;
-    font-weight: 400;
-  }
-
-  .section-header {
-    margin-bottom: 40px;
-    text-align: center;
-  }
-
-  .section-header__content-title {
-    color: var(--color-text);
-    margin: 0;
-    {%- if section.settings.bg_color == '#4a1017' or section.settings.bg_color == '#4A1017' -%}
-      color: #ffffff;
-    {%- endif -%}
-  }
-
-  @media screen and (max-width: 749px) {
-    .marquee-item {
-      width: {{ section.settings.item_width_mobile }}px;
-    }
-    .marquee-track {
-        gap: calc({{ marquee_gap }}px * 0.7);
-    }
-    .marquee-item__title {
-      font-size: 12px;
-    }
-    .marquee-item__price {
-      font-size: 12px;
-    }
-  }
-</style>
-
-<div class="marquee-product-carousel-{{ section.id }}">
-  <div
-    class="section-inner"
-    style="max-width: {% if section.settings.width == 'page-width' %}1400px{% else %}100%{% endif %}; margin: 0 auto; padding: 0 20px;"
-  >
-    {%- if section.settings.section_header_heading != blank
-      or section.settings.section_header_heading_secondary != blank
-    -%}
-      <div class="section-header">
-        <div class="section-header__content">
-          <{{ section.settings.section_header_heading_tag }} class="section-header__content-title">
-            {{ section.settings.section_header_heading }}
-            {%- if section.settings.section_header_heading_secondary != blank -%}
-              <span
-                class="section-header__heading-secondary"
-                style="
-                  {%- if section.settings.section_header_heading_secondary_new_line -%}
-                    display: block;
-                    margin-top: 0.1em;
-                  {%- else -%}
-                    display: inline;
-                    margin-left: 0.3em;
-                  {%- endif -%}
-                  font-size: 0.8em;
-                  opacity: 0.8;
-                "
-              >
-                {{- section.settings.section_header_heading_secondary -}}
-              </span>
-            {%- endif -%}
-          </{{ section.settings.section_header_heading_tag }}>
-        </div>
+        {%- if section.settings.index_label != blank -%}
+          <p class="pc__index-label">{{ section.settings.index_label | escape }}</p>
+        {%- endif -%}
       </div>
-    {%- endif -%}
 
-    <div class="marquee-container">
-      <div class="marquee-track">
-        {%- capture marquee_content -%}
+      <div class="pc__header-right">
+        {%- if section.settings.description != blank -%}
+          <div class="pc__description rte">{{ section.settings.description }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.view_all_label != blank -%}
+          <a href="{{ collection_url }}" class="pc__view-all">
+            <span>{{ section.settings.view_all_label | escape }}</span>
+            <span class="pc__view-all-arrow" aria-hidden="true">→</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </header>
+  </div>
+
+  <div class="pc__rail-outer">
+    <div class="pc__rail-viewport" data-rail-viewport>
+      <div class="pc__rail-mask">
+        <div class="pc__rail-stage" data-rail-stage>
+          <div class="pc__rail-track" data-rail-track>
+            {%- if products_to_show != blank and products_to_show.count > 0 -%}
+              {%- for product in products_to_show limit: section.settings.product_limit -%}
+                <a href="{{ product.url }}" class="pc__product">
+                  <div class="pc__product-media">
+                    <div class="pc__product-media-inner">
+                      {%- if product.featured_media -%}
+                        {%- liquid
+                          assign product_image = product.featured_media.preview_image
+                          assign product_image_alt = product_image.alt | default: product.title | escape
+                        -%}
+                        <img
+                          src="{{ product_image | image_url: width: 600 }}"
+                          srcset="
+                            {{ product_image | image_url: width: 300 }} 300w,
+                            {{ product_image | image_url: width: 450 }} 450w,
+                            {{ product_image | image_url: width: 600 }} 600w,
+                            {{ product_image | image_url: width: 800 }} 800w
+                          "
+                          sizes="(min-width: 990px) {{ item_width }}px, 72vw"
+                          width="{{ product_image.width | default: 600 }}"
+                          height="{{ product_image.height | default: 750 }}"
+                          alt="{{ product_image_alt }}"
+                          loading="lazy"
+                          class="pc__product-image"
+                        >
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'pc__product-placeholder' }}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <div class="pc__product-content">
+                    {%- if section.settings.show_product_title -%}
+                      <h3 class="pc__product-title">{{ product.title }}</h3>
+                      <span class="pc__product-line" aria-hidden="true"></span>
+                    {%- endif -%}
+                    {%- if section.settings.show_product_price -%}
+                      <div class="pc__product-price">{{ product.price | money }}</div>
+                    {%- endif -%}
+                  </div>
+                </a>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..6) -%}
+                <div class="pc__product">
+                  <div class="pc__product-media">
+                    <div class="pc__product-media-inner">
+                      {{ 'product-' | append: i | placeholder_svg_tag: 'pc__product-placeholder' }}
+                    </div>
+                  </div>
+                  <div class="pc__product-content">
+                    <h3 class="pc__product-title">Example Product {{ i }}</h3>
+                    <span class="pc__product-line" aria-hidden="true"></span>
+                    <div class="pc__product-price">{{ 3500 | money }}</div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+
           {%- if products_to_show != blank and products_to_show.count > 0 -%}
-            {%- for product in products_to_show limit: section.settings.product_limit -%}
-              <a href="{{ product.url }}" class="marquee-item">
-                <div class="marquee-item__image-wrapper aspect-{{ image_aspect_ratio }}">
-                  {%- if product.featured_media -%}
-                    {%- capture sizes -%}(min-width: 750px) {{ section.settings.item_width_desktop }}px, {{ section.settings.item_width_mobile }}px{%- endcapture -%}
-                    {{ product.featured_media | image_url: width: 600 | image_tag: 
-                      loading: 'lazy', 
-                      sizes: sizes, 
-                      widths: '200, 300, 400, 600', 
-                      class: 'marquee-item__image' 
-                    }}
-                  {%- else -%}
-                    {{ 'product-1' | placeholder_svg_tag: 'marquee-item__image' }}
-                  {%- endif -%}
+            <div class="pc__rail-track pc__rail-track--clone" aria-hidden="true" data-rail-clone>
+              {%- for product in products_to_show limit: section.settings.product_limit -%}
+                <div class="pc__product pc__product--clone">
+                  <div class="pc__product-media">
+                    <div class="pc__product-media-inner">
+                      {%- if product.featured_media -%}
+                        {%- liquid
+                          assign product_image = product.featured_media.preview_image
+                          assign product_image_alt = ''
+                        -%}
+                        <img
+                          src="{{ product_image | image_url: width: 600 }}"
+                          srcset="
+                            {{ product_image | image_url: width: 300 }} 300w,
+                            {{ product_image | image_url: width: 450 }} 450w,
+                            {{ product_image | image_url: width: 600 }} 600w
+                          "
+                          sizes="(min-width: 990px) {{ item_width }}px, 72vw"
+                          width="{{ product_image.width | default: 600 }}"
+                          height="{{ product_image.height | default: 750 }}"
+                          alt=""
+                          loading="lazy"
+                          class="pc__product-image"
+                          aria-hidden="true"
+                        >
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'pc__product-placeholder' }}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <div class="pc__product-content">
+                    {%- if section.settings.show_product_title -%}
+                      <p class="pc__product-title">{{ product.title }}</p>
+                      <span class="pc__product-line" aria-hidden="true"></span>
+                    {%- endif -%}
+                    {%- if section.settings.show_product_price -%}
+                      <div class="pc__product-price">{{ product.price | money }}</div>
+                    {%- endif -%}
+                  </div>
                 </div>
-                <div class="marquee-item__content">
-                  {%- if section.settings.show_product_title -%}
-                    <h3 class="marquee-item__title">{{ product.title }}</h3>
-                  {%- endif -%}
-                  {%- if section.settings.show_product_price -%}
-                    <div class="marquee-item__price">{{ product.price | money }}</div>
-                  {%- endif -%}
-                </div>
-              </a>
-            {%- endfor -%}
-          {%- else -%}
-             {%- for i in (1..6) -%}
-              <div class="marquee-item">
-                <div class="marquee-item__image-wrapper aspect-{{ image_aspect_ratio }}">
-                   {{ 'product-' | append: i | placeholder_svg_tag: 'marquee-item__image' }}
-                </div>
-                <div class="marquee-item__content">
-                  <h3 class="marquee-item__title">Example Product {{ i }}</h3>
-                  <div class="marquee-item__price">{{ 1999 | money }}</div>
-                </div>
-              </div>
-            {%- endfor -%}
+              {%- endfor -%}
+            </div>
           {%- endif -%}
-        {%- endcapture -%}
-
-        {{ marquee_content }}
-        {{ marquee_content }}
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <div class="pc__inner">
+    <div class="pc__footer-line" aria-hidden="true"></div>
+  </div>
+</product-carousel>
 
 {% schema %}
 {
   "name": "Marquee Product Carousel",
   "tag": "section",
+  "class": "section-product-carousel",
   "disabled_on": {
     "groups": ["header", "footer"]
   },
@@ -232,46 +198,41 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background Color",
-      "default": "#4a1017"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text Color",
-      "default": "#ffffff"
+      "default": "#FAF8F3"
     },
     {
       "type": "header",
       "content": "Section Header"
     },
     {
-      "id": "section_header_heading",
-      "type": "inline_richtext",
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "MOST LOVED"
+    },
+    {
+      "type": "text",
+      "id": "heading",
       "label": "Heading",
-      "default": "Our Products"
+      "default": "Best Sellers"
     },
     {
-      "type": "inline_richtext",
-      "id": "section_header_heading_secondary",
-      "label": "Secondary Heading",
-      "default": "Shop our latest additions"
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover the fragrances our customers return to again and again.</p>"
     },
     {
-      "type": "checkbox",
-      "id": "section_header_heading_secondary_new_line",
-      "label": "Place secondary heading on new line",
-      "default": false
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "VIEW ALL BEST SELLERS"
     },
     {
-      "id": "section_header_heading_tag",
-      "type": "select",
-      "label": "Heading Tag",
-      "options": [
-        { "value": "h1", "label": "H1" },
-        { "value": "h2", "label": "H2" },
-        { "value": "h3", "label": "H3" }
-      ],
-      "default": "h2"
+      "type": "text",
+      "id": "index_label",
+      "label": "Editorial index label",
+      "default": "01 / MOST LOVED COLLECTION"
     },
     {
       "type": "header",
@@ -307,10 +268,9 @@
       "min": 5,
       "max": 60,
       "step": 5,
-      "unit": "s",
-      "label": "Scroll Speed (s)",
-      "default": 25,
-      "info": "Lower is faster"
+      "label": "Marquee speed",
+      "default": 50,
+      "info": "Higher values move faster (~35–65 px/sec)."
     },
     {
       "type": "range",
@@ -320,38 +280,17 @@
       "step": 5,
       "unit": "px",
       "label": "Gap between items",
-      "default": 40
+      "default": 30
     },
     {
       "type": "checkbox",
       "id": "pause_on_hover",
-      "label": "Pause on hover",
+      "label": "Pause on hover / focus",
       "default": true
     },
     {
       "type": "header",
       "content": "Item Styling"
-    },
-    {
-      "type": "select",
-      "id": "image_aspect_ratio",
-      "label": "Image Aspect Ratio",
-      "options": [
-        { "value": "square", "label": "Square (1:1)" },
-        { "value": "portrait", "label": "Portrait (4:5)" },
-        { "value": "landscape", "label": "Landscape (16:9)" }
-      ],
-      "default": "square"
-    },
-    {
-      "type": "range",
-      "id": "image_radius",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "label": "Image Border Radius",
-      "default": 25
     },
     {
       "type": "range",
@@ -361,17 +300,7 @@
       "step": 10,
       "unit": "px",
       "label": "Item Width (Desktop)",
-      "default": 300
-    },
-    {
-      "type": "range",
-      "id": "item_width_mobile",
-      "min": 100,
-      "max": 300,
-      "step": 10,
-      "unit": "px",
-      "label": "Item Width (Mobile)",
-      "default": 200
+      "default": 280
     },
     {
       "type": "checkbox",
@@ -390,34 +319,24 @@
       "content": "Section Layout"
     },
     {
-      "type": "select",
-      "id": "width",
-      "label": "Section Width",
-      "options": [
-        { "value": "page-width", "label": "Page Width" },
-        { "value": "full-width-padded", "label": "Full Width Padded" }
-      ],
-      "default": "full-width-padded"
-    },
-    {
       "type": "range",
       "id": "top_padding",
       "min": 0,
-      "max": 100,
+      "max": 120,
       "step": 4,
       "unit": "px",
       "label": "Top Padding",
-      "default": 40
+      "default": 96
     },
     {
       "type": "range",
       "id": "bottom_padding",
       "min": 0,
-      "max": 100,
+      "max": 120,
       "step": 4,
       "unit": "px",
       "label": "Bottom Padding",
-      "default": 40
+      "default": 88
     }
   ],
   "presets": [

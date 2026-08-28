@@ -1,99 +1,137 @@
 {{ 'section-video-text.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-video-text.js' | asset_url }}" defer="defer"></script>
 
-<div
-  class="video-text-section"
-  style="margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px; background-color: {{ section.settings.bg_color }};"
+{%- liquid
+  assign heading_text = section.settings.heading | default: 'Your Signature Scent, Sustainably'
+  assign heading_parts = heading_text | split: ', '
+  assign image_position = section.settings.image_position | default: 'center center'
+  assign poster_alt = section.settings.image.alt
+  if poster_alt == blank
+    assign poster_alt = heading_text
+  endif
+-%}
+
+<video-scent-section
+  id="VideoScent-{{ section.id }}"
+  class="vss"
+  data-section-id="{{ section.id }}"
+  style="--vss-margin-top: {{ section.settings.margin_top }}px; --vss-margin-bottom: {{ section.settings.margin_bottom }}px; --vss-bg: {{ section.settings.bg_color }};"
 >
-  <div class="video-text-container">
-    <div class="video-text-grid {% if section.settings.layout == 'right' %}media-right{% endif %}">
-      <!-- Media Column -->
-      <div class="vt-media-column js-video-trigger" data-video-url="{{ section.settings.video_url }}">
-        {% if section.settings.image != blank %}
-          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
-        {% else %}
-          <img src="https://via.placeholder.com/800x600" alt="Video Placeholder">
-        {% endif %}
+  <div class="vss__inner">
+    <header class="vss__header">
+      <div class="vss__header-left">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="vss__eyebrow-wrap">
+            <span class="vss__eyebrow-line" aria-hidden="true"></span>
+            <p class="vss__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          </div>
+        {%- endif -%}
 
-        <div class="vt-play-button">
-          <svg viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-        </div>
+        {%- if heading_text != blank -%}
+          <h2 class="vss__heading">
+            {%- if heading_parts.size > 1 -%}
+              <span class="vss__heading-line">{{ heading_parts[0] }},</span>
+              <span class="vss__heading-line">{{ heading_parts[1] }}</span>
+            {%- else -%}
+              <span class="vss__heading-line">{{ heading_text | escape }}</span>
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
       </div>
 
-      <!-- Text Column -->
-      <div class="vt-text-column">
-        {% if section.settings.heading != blank %}
-          <h2 class="vt-heading">{{ section.settings.heading }}</h2>
-        {% endif %}
-
-        {% if section.settings.description != blank %}
-          <div class="vt-description rte">
+      {%- if section.settings.description != blank -%}
+        <div class="vss__header-right">
+          <div class="vss__description rte">
             {{ section.settings.description }}
           </div>
-        {% endif %}
+        </div>
+      {%- endif -%}
+    </header>
 
-        {% if section.settings.button_label != blank %}
-          <a href="{{ section.settings.button_link }}" class="vt-button">{{ section.settings.button_label }}</a>
-        {% endif %}
+    <div class="vss__media-wrap">
+      <div class="vss__media-mask">
+        <button
+          type="button"
+          class="vss__media-trigger"
+          data-video-url="{{ section.settings.video_url | escape }}"
+          aria-label="{{ section.settings.watch_label | default: 'Watch the story' | escape }}"
+        >
+          <span class="vss__poster-frame">
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  loading: 'lazy',
+                  alt: poster_alt,
+                  class: 'vss__poster-image',
+                  widths: '600,900,1200,1600',
+                  sizes: '(min-width: 990px) 1200px, 100vw'
+              }}
+            {%- else -%}
+              <span class="vss__poster-placeholder" aria-hidden="true"></span>
+            {%- endif -%}
+          </span>
+
+          <span class="vss__media-overlay" aria-hidden="true"></span>
+
+          <span class="vss__play-cluster">
+            <span class="vss__play-circle" aria-hidden="true">
+              <svg class="vss__play-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </span>
+            {%- if section.settings.watch_label != blank -%}
+              <span class="vss__play-label">
+                <span class="vss__play-label-line" aria-hidden="true"></span>
+                <span class="vss__play-label-text">{{ section.settings.watch_label | escape }}</span>
+              </span>
+            {%- endif -%}
+          </span>
+
+          {%- if section.settings.film_label != blank -%}
+            <span class="vss__film-label">{{ section.settings.film_label | escape }}</span>
+          {%- endif -%}
+        </button>
       </div>
     </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="vss__cta-wrap">
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="vss__cta"
+        >
+          <span class="vss__cta-text">{{ section.settings.button_label | escape }}</span>
+          <span class="vss__cta-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    {%- endif -%}
+
+    <div class="vss__footer-detail" aria-hidden="true"></div>
   </div>
-</div>
 
-<!-- Video Modal -->
-<div class="vt-modal js-video-modal">
-  <div class="vt-modal-content">
-    <button class="vt-modal-close js-modal-close">&times;</button>
-    <div class="js-video-container"></div>
+  <div
+    class="vss__modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ section.settings.watch_label | default: 'Video' | escape }}"
+    hidden
+  >
+    <div class="vss__modal-panel">
+      <button type="button" class="vss__modal-close" aria-label="Close video">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="vss__video-container"></div>
+    </div>
   </div>
-</div>
+</video-scent-section>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const trigger = document.querySelector('.js-video-trigger');
-    const modal = document.querySelector('.js-video-modal');
-    const closeBtn = document.querySelector('.js-modal-close');
-    const container = document.querySelector('.js-video-container');
-
-    if (!trigger || !modal) return;
-
-    trigger.addEventListener('click', function () {
-      const url = this.getAttribute('data-video-url');
-      let embedHtml = '';
-
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        let videoId = '';
-        if (url.includes('youtu.be/')) {
-          videoId = url.split('youtu.be/')[1].split('?')[0];
-        } else {
-          videoId = url.split('v=')[1].split('&')[0];
-        }
-        embedHtml = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-      } else if (url.includes('vimeo.com')) {
-        const videoId = url.split('/').pop();
-        embedHtml = `<iframe src="https://player.vimeo.com/video/${videoId}?autoplay=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-      } else if (url.endsWith('.mp4')) {
-        embedHtml = `<video src="${url}" controls autoplay style="width:100%; height:100%;"></video>`;
-      }
-
-      container.innerHTML = embedHtml;
-      modal.classList.add('is-active');
-      document.body.style.overflow = 'hidden';
-    });
-
-    function closeModal() {
-      modal.classList.remove('is-active');
-      container.innerHTML = '';
-      document.body.style.overflow = '';
-    }
-
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
-    });
-  });
-</script>
+<style>
+  #VideoScent-{{ section.id }} .vss__poster-image {
+    object-position: {{ image_position }};
+  }
+</style>
 
 {% schema %}
 {
@@ -109,6 +147,21 @@
       "label": "Cover Image"
     },
     {
+      "type": "select",
+      "id": "image_position",
+      "label": "Cover image focal point",
+      "default": "center center",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "center top", "label": "Center top" },
+        { "value": "center bottom", "label": "Center bottom" },
+        { "value": "center 40%", "label": "Center upper" },
+        { "value": "center 55%", "label": "Center lower" },
+        { "value": "left center", "label": "Left center" },
+        { "value": "right center", "label": "Right center" }
+      ]
+    },
+    {
       "type": "url",
       "id": "video_url",
       "label": "Video URL",
@@ -120,46 +173,55 @@
     },
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE ART OF REFILL"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "YOUR SIGNATURE SCENT, SUSTAINABLY"
+      "default": "Your Signature Scent, Sustainably",
+      "info": "Use a comma to split the heading across two lines"
     },
     {
       "type": "richtext",
       "id": "description",
       "label": "Description",
-      "default": "<p>Why let your favorite fragrance fade when you can refill and relive it? Our refillable perfume options let you keep the essence you love while reducing waste and saving on every bottle.</p>"
+      "default": "<p>Keep the fragrance you love alive. Our refill options let you return to your signature scent while using less packaging and spending less on every refill.</p>"
+    },
+    {
+      "type": "text",
+      "id": "watch_label",
+      "label": "Play label",
+      "default": "WATCH THE STORY"
+    },
+    {
+      "type": "text",
+      "id": "film_label",
+      "label": "Film detail label",
+      "default": "FILM 01"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button Label",
-      "default": "SHOP NOW"
+      "label": "CTA label",
+      "default": "EXPLORE REFILLS"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button Link"
+      "label": "CTA link"
     },
     {
       "type": "header",
       "content": "Layout Settings"
     },
     {
-      "type": "select",
-      "id": "layout",
-      "label": "Media Alignment",
-      "options": [
-        { "value": "left", "label": "Media Left" },
-        { "value": "right", "label": "Media Right" }
-      ],
-      "default": "left"
-    },
-    {
       "type": "color",
       "id": "bg_color",
       "label": "Background Color",
-      "default": "#f7f7f7"
+      "default": "#471B23"
     },
     {
       "type": "range",
@@ -169,7 +231,7 @@
       "step": 4,
       "unit": "px",
       "label": "Margin Top",
-      "default": 40
+      "default": 0
     },
     {
       "type": "range",
@@ -179,7 +241,7 @@
       "step": 4,
       "unit": "px",
       "label": "Margin Bottom",
-      "default": 40
+      "default": 0
     }
   ],
   "presets": [
