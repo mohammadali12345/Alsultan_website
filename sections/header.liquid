@@ -438,6 +438,23 @@
       bubble.classList.add('cart-count-bubble--pulse');
     });
   }
+
+  const HeaderDrawerElement = customElements.get('header-drawer');
+  if (HeaderDrawerElement) {
+    const originalOpenMenuDrawer = HeaderDrawerElement.prototype.openMenuDrawer;
+    HeaderDrawerElement.prototype.openMenuDrawer = function (summaryElement) {
+      this.querySelectorAll('#menu-drawer details').forEach((details) => {
+        if (details !== this.mainDetailsToggle) {
+          details.removeAttribute('open');
+          details.classList.remove('menu-opening');
+        }
+      });
+      this.querySelectorAll('#menu-drawer .submenu-open').forEach((submenu) => {
+        submenu.classList.remove('submenu-open');
+      });
+      originalOpenMenuDrawer.call(this, summaryElement);
+    };
+  }
 {% endjavascript %}
 
 <script type="application/ld+json">
