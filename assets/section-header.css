@@ -774,15 +774,39 @@
 
 /* Mobile drawer — vertical accordion (Home / Shop / About / Contact stay visible) */
 @media screen and (max-width: 989px) {
+  .header-v1 #menu-drawer .menu-drawer__navigation-container {
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
   .header-v1 #menu-drawer .menu-drawer__navigation {
     flex: 1 1 auto;
     min-height: 0;
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   .header-v1 #menu-drawer .menu-drawer__utility-links {
     flex-shrink: 0;
-    margin-top: auto;
+    margin-top: 0;
+    position: relative;
+    z-index: 2;
+    background-color: var(--sultan-cream);
+    border-top: 1px solid var(--sultan-hairline);
+    padding: 1.2rem 2.4rem;
+    padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .header-v1 #menu-drawer .menu-drawer__utility-links .list-social {
+    justify-content: center;
+    margin-left: 0;
+    flex-wrap: nowrap;
+  }
+
+  .header-v1 #menu-drawer .menu-drawer__utility-links .list-social__link {
+    padding: 0.8rem 1rem;
   }
 
   .header-v1 #menu-drawer .menu-drawer__submenu {
@@ -840,7 +864,12 @@
 
 .header-v1 #menu-drawer .menu-drawer__utility-links {
   background-color: rgba(77, 23, 35, 0.02);
-  border-top: 1px solid var(--sultan-hairline);
+}
+
+@media screen and (min-width: 990px) {
+  .header-v1 #menu-drawer .menu-drawer__utility-links {
+    border-top: 1px solid var(--sultan-hairline);
+  }
 }
 
 /* ============================================================
