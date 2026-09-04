@@ -92,7 +92,7 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="color-{{ section.settings.color_scheme }} gradient product-premium-trust" data-pdp-section="trust">
   <div class="page-width section-{{ section.id }}-padding">
     <div class="custom-features">
       <div class="custom-features__header">
@@ -109,7 +109,7 @@
 
       <div class="custom-features__grid">
         {%- for block in section.blocks -%}
-          <div class="custom-feature-item" {{ block.shopify_attributes }}>
+          <div class="custom-feature-item pdp-trust-item" {{ block.shopify_attributes }}>
             {%- if block.settings.icon != blank -%}
               <div class="custom-feature-item__icon">
                 {{ block.settings.icon | replace: 'width=', 'width="60"' | replace: 'height=', 'height="60"' }}
