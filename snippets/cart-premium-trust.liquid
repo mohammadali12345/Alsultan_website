@@ -1,0 +1,17 @@
+{% comment %}
+  Compact trust reassurance for cart drawer / cart page footer.
+{% endcomment %}
+<ul class="cart-premium__trust" aria-label="Checkout reassurance">
+  <li class="cart-premium__trust-item">
+    <span class="cart-premium__trust-icon" aria-hidden="true">
+      {{- 'icon-lock.svg' | inline_asset_content -}}
+    </span>
+    <span>Secure checkout</span>
+  </li>
+  <li class="cart-premium__trust-item">
+    <span class="cart-premium__trust-icon" aria-hidden="true">
+      {{- 'icon-truck.svg' | inline_asset_content -}}
+    </span>
+    <span>Fast delivery across Lebanon</span>
+  </li>
+</ul>
