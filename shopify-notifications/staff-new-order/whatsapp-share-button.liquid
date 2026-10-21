@@ -1,0 +1,73 @@
+{% comment %}
+  Al Sultan: "Share order on WhatsApp" button for the staff "New order" email.
+  Placed directly below the main "View order" button. Opens WhatsApp with the order summary
+  already written; the owner picks the employees' group and presses Send.
+  The message is built only with assign/append, so it does not depend on whitespace handling.
+  Uses the same variables and discount logic as Shopify's own New order template.
+{% endcomment %}
+{% capture als_nl %}
+{% endcapture %}
+{% assign als_phone = shipping_address.phone | default: billing_address.phone | default: customer.phone %}
+{% assign als_name = shipping_address.name | default: billing_address.name | default: customer.name %}
+{% assign als_order_discount = 0 %}
+{% assign als_discount_titles = '' %}
+{% for als_da in discount_applications %}
+  {% if als_da.target_selection == 'all' and als_da.target_type == 'line_item' %}
+    {% assign als_order_discount = als_order_discount | plus: als_da.total_allocated_amount %}
+    {% if als_da.title != blank %}{% assign als_discount_titles = als_discount_titles | append: ', ' | append: als_da.title %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% assign als_discount_titles = als_discount_titles | remove_first: ', ' %}
+{% assign als_shipping = shipping_price %}
+{% if shipping_methods.size > 0 %}
+  {% assign als_shipping = 0 %}
+  {% for als_m in shipping_methods %}{% assign als_shipping = als_shipping | plus: als_m.price_with_discounts %}{% endfor %}
+{% endif %}
+{% assign als_shipping_titles = shipping_methods | map: 'title' | uniq | join: ', ' %}
+{% assign als_payment = transactions | map: 'gateway_display_name' | uniq | join: ', ' %}
+{% assign als_date = created_at | date: '%d %b %Y, %H:%M' %}
+
+{% assign als_wa = '*Al Sultan Cosmetics – New order ' | append: name | append: '*' | append: als_nl | append: als_date | append: als_nl | append: als_nl %}
+{% assign als_wa = als_wa | append: '*Customer:* ' | append: als_name | append: als_nl %}
+{% if als_phone != blank %}{% assign als_wa = als_wa | append: '*Phone:* ' | append: als_phone | append: als_nl %}{% endif %}
+{% if shipping_address %}
+  {% assign als_wa = als_wa | append: '*Address:* ' | append: shipping_address.address1 %}
+  {% if shipping_address.address2 != blank %}{% assign als_wa = als_wa | append: ', ' | append: shipping_address.address2 %}{% endif %}
+  {% assign als_wa = als_wa | append: ', ' | append: shipping_address.city %}
+  {% if shipping_address.province != blank and shipping_address.province != shipping_address.city %}{% assign als_wa = als_wa | append: ', ' | append: shipping_address.province %}{% endif %}
+  {% if shipping_address.zip != blank %}{% assign als_wa = als_wa | append: ' ' | append: shipping_address.zip %}{% endif %}
+  {% assign als_wa = als_wa | append: ', ' | append: shipping_address.country | append: als_nl %}
+{% endif %}
+{% if als_shipping_titles != blank %}{% assign als_wa = als_wa | append: '*Delivery:* ' | append: als_shipping_titles | append: als_nl %}{% endif %}
+{% if als_payment != blank %}{% assign als_wa = als_wa | append: '*Payment:* ' | append: als_payment | append: als_nl %}{% endif %}
+{% assign als_wa = als_wa | append: als_nl | append: '*Items:*' | append: als_nl %}
+{% for line in subtotal_line_items %}
+  {% if line.product.title != blank %}{% assign als_item = line.product.title %}{% else %}{% assign als_item = line.title %}{% endif %}
+  {% if line.product.title != blank and line.variant.title != blank and line.variant.title != 'Default Title' %}{% assign als_item = als_item | append: ' - ' | append: line.variant.title %}{% endif %}
+  {% assign als_price = line.final_line_price | money | strip_html %}
+  {% assign als_wa = als_wa | append: '• ' | append: line.quantity | append: ' × ' | append: als_item | append: ' – ' | append: als_price | append: als_nl %}
+{% endfor %}
+{% assign als_subtotal = subtotal_price | plus: als_order_discount | money | strip_html %}
+{% assign als_wa = als_wa | append: als_nl | append: 'Subtotal: ' | append: als_subtotal | append: als_nl %}
+{% if als_order_discount > 0 %}
+  {% assign als_disc = als_order_discount | money | strip_html %}
+  {% assign als_wa = als_wa | append: 'Discount' %}
+  {% if als_discount_titles != blank %}{% assign als_wa = als_wa | append: ' (' | append: als_discount_titles | append: ')' %}{% endif %}
+  {% assign als_wa = als_wa | append: ': -' | append: als_disc | append: als_nl %}
+{% endif %}
+{% if als_shipping > 0 %}{% assign als_ship = als_shipping | money | strip_html %}{% else %}{% assign als_ship = 'Free' %}{% endif %}
+{% assign als_wa = als_wa | append: 'Shipping: ' | append: als_ship | append: als_nl %}
+{% if tax_price > 0 %}{% assign als_tax = tax_price | money | strip_html %}{% assign als_wa = als_wa | append: 'Tax: ' | append: als_tax | append: als_nl %}{% endif %}
+{% assign als_total = total_price | money | strip_html %}
+{% assign als_wa = als_wa | append: '*Total: ' | append: als_total | append: '*' %}
+{% if note != blank %}{% assign als_wa = als_wa | append: als_nl | append: als_nl | append: '*Note:* ' | append: note %}{% endif %}
+{% for attr in attributes %}
+  {% assign als_key_start = attr.first | slice: 0 %}
+  {% if als_key_start != '_' and attr.last != blank %}{% assign als_wa = als_wa | append: als_nl | append: '*' | append: attr.first | append: ':* ' | append: attr.last %}{% endif %}
+{% endfor %}
+{% assign als_wa_text = als_wa | strip_html | url_encode | replace: '+', '%20' %}
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:12px 0 0;"><tr>
+  <td style="background:#25D366;border-radius:4px;">
+    <a href="https://wa.me/?text={{ als_wa_text }}" target="_blank" style="display:inline-block;padding:12px 20px;font:700 13px Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none;border-radius:4px;">Share order on WhatsApp</a>
+  </td>
+</tr></table>
