@@ -235,8 +235,13 @@ product-carousel,
   will-change: transform;
 }
 
+/* The mask and stage must span the whole track so the touch viewport has overflow to scroll. */
+.pc.is-touch-rail .pc__rail-mask {
+  width: max-content;
+}
+
 .pc.is-touch-rail .pc__rail-stage {
-  width: auto;
+  width: max-content;
   transform: none !important;
 }
 
