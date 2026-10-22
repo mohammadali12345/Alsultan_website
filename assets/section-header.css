@@ -895,3 +895,13 @@
     animation: none !important;
   }
 }
+
+/* ============================================================
+   MOBILE — Hide inline nav; hamburger drawer takes over
+   ============================================================ */
+
+@media screen and (max-width: 989px) {
+  .header-v1 .header__inline-menu {
+    display: none;
+  }
+}
