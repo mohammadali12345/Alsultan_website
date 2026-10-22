@@ -1,0 +1,351 @@
+/* ============================================================
+   AL SULTAN PRODUCT CARDS — Premium Redesign v4
+   Design standard: luxury fragrance editorial
+   ============================================================ */
+
+
+/* ── 1. CARD WRAPPER ────────────────────────────────────── */
+
+.product-card-wrapper {
+  will-change: transform;
+  transition:
+    transform 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card-wrapper:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 60px rgba(77, 23, 35, 0.13),
+    0 6px 20px rgba(77, 23, 35, 0.07);
+}
+
+
+/* ── 2. CARD INNER: NO DEFAULT BORDER ───────────────────── */
+
+.product-card-wrapper .card__inner {
+  border: none !important;
+  background: transparent !important;
+}
+
+
+/* ── 3. IMAGE: 4:5 PORTRAIT RATIO ──────────────────────── */
+
+.product-card-wrapper .card__inner.ratio::before {
+  padding-top: 125% !important;
+}
+
+
+/* ── 4. IMAGE CONTAINER ─────────────────────────────────── */
+
+.product-card-wrapper .card__media {
+  overflow: hidden;
+  position: absolute !important;
+  inset: 0;
+  background: var(--als-ivory-warm);
+}
+
+.product-card-wrapper .card__media img,
+.product-card-wrapper .card__media .product-img-main {
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card-wrapper:hover .card__media img,
+.product-card-wrapper:hover .card__media .product-img-main {
+  transform: scale(1.035);
+}
+
+
+/* ── 5. GRADIENT OVERLAY ─────────────────────────────────
+   Pools darkness at the very bottom; stays transparent
+   through most of the image so the product photo breathes.
+   Fades in on hover only.
+─────────────────────────────────────────────────────────── */
+
+.product-card-wrapper .card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 6, 8, 0.92) 0%,
+    rgba(14, 6, 8, 0.68) 18%,
+    rgba(14, 6, 8, 0.28) 40%,
+    rgba(14, 6, 8, 0.04) 62%,
+    transparent 78%
+  );
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.product-card-wrapper:hover .card__media::after {
+  opacity: 1;
+}
+
+
+/* ── 6. INNER OVERLAY PANEL ─────────────────────────────
+   Sits inside the image, pinned to the bottom.
+   Contains product name (ivory) + DISCOVER label (gold).
+   Fades in and rises 12px on hover.
+─────────────────────────────────────────────────────────── */
+
+.product-card-wrapper .card__inner > .card__content {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  padding: 0 18px 22px !important;
+  background: transparent !important;
+  grid-template-rows: unset !important;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0 !important;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.product-card-wrapper:hover .card__inner > .card__content {
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+/* Reset inner padding */
+.product-card-wrapper .card__inner > .card__content > .card__information {
+  padding: 0 !important;
+  width: 100%;
+}
+
+/* Overlay product name — ivory, editorial serif */
+.product-card-wrapper .card__inner > .card__content .card__heading,
+.product-card-wrapper .card__inner > .card__content .card__heading a,
+.product-card-wrapper .card__inner > .card__content h3 {
+  font-family: var(--als-font-display) !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem) !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--als-ivory) !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  text-shadow: 0 1px 8px rgba(14, 6, 8, 0.4);
+}
+
+/* DISCOVER label — below name, gold, spaced caps */
+.product-card-wrapper .card__inner > .card__content > .card__information::after {
+  content: 'DISCOVER';
+  display: block;
+  font-family: var(--als-font-body);
+  font-weight: 500;
+  font-size: 0.5rem;
+  letter-spacing: 0.32em;
+  color: rgba(200, 149, 42, 0.88);
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(200, 149, 42, 0.28);
+}
+
+
+/* ── 7. ACTION ICONS: FROSTED GLASS ─────────────────────── */
+
+.product-card-wrapper .card__action-icons {
+  z-index: 3;
+}
+
+.product-card-wrapper .card__action-icons .card__action-icon {
+  background: rgba(250, 248, 243, 0.9) !important;
+  border: 1px solid rgba(200, 149, 42, 0.20) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px rgba(14, 6, 8, 0.10) !important;
+  border-radius: 50% !important;
+  color: var(--als-text) !important;
+  transition:
+    background 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.22s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.product-card-wrapper .card__action-icons .card__action-icon:hover {
+  background: var(--als-burgundy) !important;
+  border-color: transparent !important;
+  color: var(--als-ivory) !important;
+  transform: scale(1.1) !important;
+}
+
+.product-card-wrapper .card__action-icons .card__action-icon:hover svg {
+  color: var(--als-ivory) !important;
+  fill: var(--als-ivory) !important;
+  stroke: var(--als-ivory) !important;
+}
+
+
+/* ── 8. OUTER CONTENT: BELOW-IMAGE AREA ─────────────────── */
+
+.product-card-wrapper .card > .card__content {
+  position: relative;
+  padding-top: 0;
+}
+
+/* Gold accent line: 12% stub at rest → full width on hover */
+.product-card-wrapper .card > .card__content::before {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--als-gold) 0%,
+    var(--als-gold) 60%,
+    rgba(200, 149, 42, 0.08) 100%
+  );
+  transform: scaleX(0.12);
+  transform-origin: left;
+  transition: transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card-wrapper:hover .card > .card__content::before {
+  transform: scaleX(1);
+}
+
+/* Information area below image */
+.product-card-wrapper .card > .card__content .card__information {
+  padding: 14px 0 0;
+}
+
+/* Vendor name — faint spaced caps above the product name */
+.product-card-wrapper .card-information > .caption-with-letter-spacing,
+.product-card-wrapper .card > .card__content .caption-with-letter-spacing {
+  font-family: var(--als-font-body);
+  font-weight: 500;
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--als-text-faint);
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Product name below image */
+.product-card-wrapper .card > .card__content .card__heading,
+.product-card-wrapper .card > .card__content .card__heading.h5 {
+  font-family: var(--als-font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.5vw, 1.275rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--als-text);
+  margin: 0;
+}
+
+.product-card-wrapper .card > .card__content .card__heading a,
+.product-card-wrapper .card > .card__content .card__heading.h5 a {
+  font-family: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.38s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card-wrapper:hover .card > .card__content .card__heading a {
+  color: var(--als-burgundy-mid);
+}
+
+
+/* ── 9. PRICE ────────────────────────────────────────────── */
+
+.product-card-wrapper .card-information {
+  padding: 4px 0 24px;
+}
+
+.product-card-wrapper .price__regular .price-item--regular,
+.product-card-wrapper .price__sale .price-item--sale {
+  font-family: var(--als-font-display);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--als-gold);
+}
+
+.product-card-wrapper .price__sale .price-item--regular {
+  font-family: var(--als-font-body);
+  font-weight: 300;
+  font-size: 0.8125rem;
+  color: var(--als-text-faint);
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+
+
+/* ── 10. BEST SELLERS CAROUSEL — BRAND FONT CONSISTENCY ─── */
+
+/* Fix: carousel used Poppins and grey price — apply brand tokens */
+.pc__product-title {
+  font-family: var(--als-font-display) !important;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.2;
+  color: var(--als-text) !important;
+}
+
+.pc__product-price {
+  font-family: var(--als-font-display) !important;
+  font-weight: 400;
+  font-size: 0.975rem;
+  letter-spacing: 0.01em;
+  color: var(--als-gold) !important;
+}
+
+/* Fix: carousel images used contain — causes white borders.
+   Higher specificity (.pc__product-media-inner >) beats the
+   !important in section-product-carousel.css */
+.pc__product-media-inner > .pc__product-image,
+.pc__product-media-inner > .pc__product-placeholder {
+  object-fit: cover !important;
+  object-position: center 18% !important;
+}
+
+
+/* ── 11. MOBILE: THIRD-PARTY BUTTON OVERRIDES ───────────── */
+
+/* Share app button: pull back from over cards on small screens.
+   z-index 1000000 is set by the app itself; we reduce width
+   so the readable product column is not obscured. */
+@media (max-width: 749px) {
+  /* Push the Share tab partially off-screen to reclaim card space */
+  #shopify-section-header ~ * [class*="share"],
+  .social_share_button,
+  [id*="share-button"],
+  [class*="share-button"] {
+    right: -2px !important;
+  }
+}
+
+
+/* ── 12. REDUCE MOTION ──────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card-wrapper,
+  .product-card-wrapper .card__media img,
+  .product-card-wrapper .card__media .product-img-main,
+  .product-card-wrapper .card__media::after,
+  .product-card-wrapper .card__inner > .card__content,
+  .product-card-wrapper .card > .card__content::before,
+  .product-card-wrapper .card__action-icons .card__action-icon {
+    transition: none !important;
+  }
+  .product-card-wrapper:hover {
+    transform: none;
+  }
+}
+
