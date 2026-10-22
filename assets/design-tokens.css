@@ -1,0 +1,139 @@
+/* ============================================================
+   AL SULTAN DESIGN TOKENS — Phase 1 Foundation
+   Prefix: --als- (Al Sultan) — avoids collision with Shopify's
+   built-in --color-*, --font-* variables.
+
+   Load order: after base.css via layout/theme.liquid
+   ============================================================ */
+
+:root {
+
+  /* ── BRAND PALETTE ───────────────────────────────────────── */
+
+  /* Core brand */
+  --als-burgundy:         #4d1723;
+  --als-burgundy-deep:    #0e0608;   /* near-black with burgundy soul — hero bg */
+  --als-burgundy-mid:     #6b2434;   /* lighter burgundy for hover states */
+  --als-gold:             #C8952A;   /* primary accent */
+  --als-gold-light:       #e5b84e;   /* gold on dark backgrounds */
+
+  /* Background surfaces */
+  --als-ivory:            #FAF8F3;   /* primary light background */
+  --als-ivory-warm:       #F5F0E8;   /* secondary warm surface (collection bg) */
+
+  /* Text hierarchy */
+  --als-text:             #252525;   /* primary text */
+  --als-text-muted:       #7a6065;   /* secondary / body copy on ivory */
+  --als-text-faint:       #b8aaac;   /* tertiary / fine print */
+
+  /* Semantic border colors */
+  --als-border:           rgba(77, 23, 35, 0.12);   /* subtle rule on ivory */
+  --als-border-gold:      rgba(200, 149, 42, 0.35); /* gold accent border */
+  --als-border-gold-faint:rgba(200, 149, 42, 0.15); /* faint gold rule */
+
+
+  /* ── TYPOGRAPHY ──────────────────────────────────────────── */
+
+  /* Display typeface — Cormorant Garamond (editorial, headlines) */
+  --als-font-display:     'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+
+  /* Body typeface — Jost (navigation, UI, body copy) */
+  --als-font-body:        'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Font weights */
+  --als-fw-display-thin:  300;  /* Cormorant italic large headlines */
+  --als-fw-display-reg:   400;  /* Cormorant regular subheads */
+  --als-fw-body-thin:     200;  /* Jost editorial body, large quote runs */
+  --als-fw-body-light:    300;  /* Jost standard body copy */
+  --als-fw-body-reg:      400;  /* Jost UI text, nav links */
+  --als-fw-body-medium:   500;  /* Jost labels, CTAs, caps */
+
+  /* Type scale — fluid, clamp-based for desktop/mobile continuity */
+  --als-text-hero:     clamp(2.8rem, 7vw, 5rem);     /* hero headline */
+  --als-text-display:  clamp(2rem, 4.5vw, 3.2rem);   /* section title */
+  --als-text-xl:       clamp(1.5rem, 2.5vw, 2.2rem); /* product name, editorial sub */
+  --als-text-lg:       clamp(1rem, 1.5vw, 1.125rem); /* lead body copy */
+  --als-text-base:     1rem;                          /* standard body */
+  --als-text-sm:       0.875rem;                      /* secondary body */
+  --als-text-xs:       0.75rem;                       /* fine print */
+  --als-text-label:    0.6875rem;                     /* UI labels — 11px */
+
+  /* Line heights */
+  --als-lh-display: 1.05;
+  --als-lh-heading: 1.15;
+  --als-lh-body:    1.72;
+  --als-lh-tight:   1.3;
+
+  /* Letter spacing */
+  --als-ls-tight:  0.01em;
+  --als-ls-body:   0.04em;
+  --als-ls-label:  0.18em;
+  --als-ls-caps:   0.22em;
+  --als-ls-wide:   0.3em;
+
+
+  /* ── SPACING SCALE ───────────────────────────────────────── */
+
+  --als-space-2:    2px;
+  --als-space-4:    4px;
+  --als-space-8:    8px;
+  --als-space-12:   12px;
+  --als-space-16:   16px;
+  --als-space-20:   20px;
+  --als-space-24:   24px;
+  --als-space-32:   32px;
+  --als-space-40:   40px;
+  --als-space-48:   48px;
+  --als-space-64:   64px;
+  --als-space-80:   80px;
+  --als-space-100:  100px;
+  --als-space-120:  120px;
+
+  /* Section vertical rhythm — consistent across all sections */
+  --als-section-pad: clamp(64px, 9vw, 100px);
+
+  /* Layout gutter — horizontal page padding */
+  --als-gutter:       clamp(24px, 4vw, 48px);
+
+  /* Container widths */
+  --als-container:    1280px;
+  --als-container-sm: 800px;
+
+  /* Header height */
+  --als-header-h: 72px;
+
+
+  /* ── MOTION ──────────────────────────────────────────────── */
+
+  /* Easing curves */
+  --als-ease:       cubic-bezier(0.16, 1, 0.3, 1);   /* standard — fast start, long settle */
+  --als-ease-gold:  cubic-bezier(0.23, 1, 0.32, 1);  /* slightly softer — hover states */
+  --als-ease-soft:  cubic-bezier(0.4, 0, 0.2, 1);    /* material design soft */
+
+  /* Duration tokens */
+  --als-dur-fast:    180ms;  /* icon swaps, opacity flicks */
+  --als-dur-base:    300ms;  /* standard hover transitions */
+  --als-dur-slow:    500ms;  /* card breathing, drawer opens */
+  --als-dur-reveal:  650ms;  /* scroll entrance reveals */
+  --als-dur-hero:    800ms;  /* hero slide transitions */
+
+
+  /* ── ELEVATION / SHADOW ──────────────────────────────────── */
+
+  /* Card hover shadow — warm, directional */
+  --als-shadow-card:  0 20px 60px rgba(77, 23, 35, 0.10);
+  --als-shadow-modal: 0 40px 100px rgba(14, 6, 8, 0.25);
+
+  /* Overlay tints */
+  --als-overlay-light:  rgba(250, 248, 243, 0.95);
+  --als-overlay-dark:   rgba(14, 6, 8, 0.92);
+
+
+  /* ── BORDER RADIUS ───────────────────────────────────────── */
+
+  /* Al Sultan uses sharp geometry — minimal rounding */
+  --als-radius-none: 0;
+  --als-radius-sm:   2px;
+  --als-radius-md:   4px;
+
+}
