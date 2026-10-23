@@ -42,13 +42,13 @@
   overflow: hidden;
   position: absolute !important;
   inset: 0;
-  background: var(--als-ivory-warm);
+  background: #ffffff;
 }
 
 .product-card-wrapper .card__media img,
 .product-card-wrapper .card__media .product-img-main {
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
+  object-position: center center;
   transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -288,6 +288,12 @@
 
 /* ── 10. BEST SELLERS CAROUSEL — BRAND FONT CONSISTENCY ─── */
 
+/* White background on carousel image container to match product cards */
+.pc__product-media,
+.pc__product-media-inner {
+  background: #ffffff !important;
+}
+
 /* Fix: carousel used Poppins and grey price — apply brand tokens */
 .pc__product-title {
   font-family: var(--als-font-display) !important;
@@ -306,17 +312,65 @@
   color: var(--als-gold) !important;
 }
 
-/* Fix: carousel images used contain — causes white borders.
-   Higher specificity (.pc__product-media-inner >) beats the
-   !important in section-product-carousel.css */
+/* Carousel images: contain so every bottle is fully visible.
+   Higher specificity beats section-product-carousel.css !important */
 .pc__product-media-inner > .pc__product-image,
 .pc__product-media-inner > .pc__product-placeholder {
-  object-fit: cover !important;
-  object-position: center 18% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
 }
 
 
-/* ── 11. MOBILE: THIRD-PARTY BUTTON OVERRIDES ───────────── */
+/* ── 11. COLLECTION GATEWAY — "SELECTED FROM" SECTION ────── */
+
+/* Image container — white background matches product cards */
+.cg__product-media,
+.cg__product-media-inner {
+  background: #ffffff;
+}
+
+/* Product title: was Poppins weight 500 caps — now brand serif italic */
+.cg__product-title {
+  font-family: var(--als-font-display) !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--als-text) !important;
+  text-transform: none !important;
+}
+
+/* Price: was Poppins grey — now brand serif gold */
+.cg__product-price {
+  font-family: var(--als-font-display) !important;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.01em !important;
+  color: var(--als-gold) !important;
+}
+
+/* Section heading "Explore Our Collections" — brand display font */
+.cg__heading {
+  font-family: var(--als-font-display) !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+}
+
+/* Panel tabs "Original Package" / "Refill Bottles" — body font */
+.cg__panel-title {
+  font-family: var(--als-font-body) !important;
+}
+
+/* "Selected from … Original Package" meta label */
+.cg__selected-name {
+  font-family: var(--als-font-display) !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+}
+
+
+/* ── 12. MOBILE: THIRD-PARTY BUTTON OVERRIDES ───────────── */
 
 /* Share app button: pull back from over cards on small screens.
    z-index 1000000 is set by the app itself; we reduce width
