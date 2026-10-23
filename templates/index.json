@@ -238,7 +238,8 @@
             "title": "Original Package",
             "description": "Discover fragrances in their original branded presentation.",
             "image_position": "center 55%",
-            "cta_label": "EXPLORE COLLECTION"
+            "cta_label": "EXPLORE COLLECTION",
+            "hide_product_price": false
           }
         },
         "collection_tab_bD9pyj": {
@@ -284,7 +285,7 @@
         "film_label": "FILM 01",
         "button_label": "EXPLORE REFILLS",
         "button_link": "shopify://collections/refill-bottles",
-        "bg_color": "#471B23",
+        "bg_color": "#471b23",
         "margin_top": 0,
         "margin_bottom": 0
       }
@@ -307,7 +308,7 @@
       "type": "product-carousel",
       "name": "Marquee Product Carousel",
       "settings": {
-        "bg_color": "#FAF8F3",
+        "bg_color": "#faf8f3",
         "eyebrow": "MOST LOVED",
         "heading": "Best Sellers",
         "description": "<p>Discover the fragrances our customers return to again and again.</p>",
@@ -510,11 +511,11 @@
         "heading_line_2": "Our Customers",
         "index_heading": "CUSTOMER INDEX",
         "band_text": "REAL STORIES — REAL EXPERIENCES — AL SULTAN COSMETICS — CUSTOMER STORIES —",
-        "bg_color": "#FAF8F3",
+        "bg_color": "#faf8f3",
         "text_color": "#252525",
-        "accent_color": "#D69830",
-        "navigation_color": "#471B23",
-        "card_bg_color": "#FFFDF9",
+        "accent_color": "#d69830",
+        "navigation_color": "#471b23",
+        "card_bg_color": "#fffdf9",
         "feature_image": "shopify://shop_images/reviews_picture.jpg",
         "default_active_item": 1,
         "autoplay": true,
