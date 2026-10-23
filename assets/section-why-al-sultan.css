@@ -11,6 +11,7 @@
   --was-gold: #d69830;
   --was-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --was-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  display: block;
   background-color: var(--was-ivory);
   color: var(--was-text);
   overflow: hidden;

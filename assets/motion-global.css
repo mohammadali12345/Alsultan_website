@@ -1,0 +1,146 @@
+/* ============================================================
+   AL SULTAN — Sitewide Motion & Micro-interactions
+   ============================================================ */
+
+/* ── Reduced-motion: honour the OS preference ── */
+@media (prefers-reduced-motion: reduce) {
+  .als-badge-bounce,
+  .als-btn-press,
+  .als-ripple,
+  .als-nav-link::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Cart icon badge bounce ────────────────────
+   Added by cart-premium-motion.js on PUB_SUB cartUpdate.
+   Targets the count bubble inside #cart-icon-bubble.        */
+
+@keyframes als-badge-bounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.55); }
+  55%  { transform: scale(0.88); }
+  75%  { transform: scale(1.2); }
+  90%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+#cart-icon-bubble .cart-count-bubble.is-bouncing {
+  animation: als-badge-bounce 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Also pulse the entire icon (ring flash) */
+@keyframes als-icon-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(71, 27, 35, 0.35); }
+  60%  { box-shadow: 0 0 0 8px rgba(71, 27, 35, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(71, 27, 35, 0); }
+}
+
+#cart-icon-bubble.is-cart-updated {
+  animation: als-icon-ring 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-radius: 50%;
+}
+
+/* ── Global primary-button press (non-PDP) ─────
+   Applied to Dawn's generic .button--primary and
+   any element carrying .als-btn.                           */
+
+.button--primary,
+.als-btn {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.button--primary:active:not(:disabled),
+.als-btn:active:not(:disabled) {
+  transform: scale(0.97) translateY(1px);
+  transition-duration: 0.08s;
+}
+
+/* ── Navigation link hover underline ───────────
+   Smooth animated underline on primary nav links.         */
+
+.header__menu-item .header__active-menu-item,
+.list-menu__item--link {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .list-menu__item--link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .list-menu__item--link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Newsletter / CTA block button ────────────
+   Scoped to the newsletter / email banner section.        */
+
+.newsletter__button {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease;
+}
+
+.newsletter__button:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+
+/* ── Collection card / product-card image lift ─
+   Subtle scale on hover for product grids (desktop only). */
+
+@media (hover: hover) and (min-width: 750px) {
+  .card__media .media {
+    overflow: hidden;
+  }
+
+  .card__media .media img {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .card:hover .card__media .media img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Sticky bar entrance from below (mobile PDP) ──
+   Slides up the first time the sticky bar becomes visible.*/
+
+@keyframes als-sticky-bar-in {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.product-premium__sticky-bar.is-sticky-visible {
+  animation: als-sticky-bar-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Collection Gateway card hover ────────────
+   Warm-shadow depth lift on hover.                        */
+
+@media (hover: hover) and (min-width: 750px) {
+  .cg__panel {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease;
+  }
+
+  .cg__panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(71, 27, 35, 0.12);
+  }
+}

@@ -6,28 +6,63 @@
 
   function initDrawerMotion(drawer) {
     if (!drawer || drawer.dataset.premiumMotionInit) return;
+    // Only wrap close() once the cart-drawer custom element has been upgraded.
+    if (typeof drawer.close !== 'function') return;
     drawer.dataset.premiumMotionInit = 'true';
     drawer.classList.add('is-motion-enhanced');
 
     var origClose = drawer.close.bind(drawer);
+    var origOpen = drawer.open.bind(drawer);
+    var closeTimer = null;
 
     drawer.close = function () {
       if (REDUCED || !drawer.classList.contains('active')) {
         origClose();
         return;
       }
+      // Ignore repeat close requests while the exit is already running.
+      if (closeTimer) return;
       drawer.classList.add('is-closing');
-      window.setTimeout(function () {
+      closeTimer = window.setTimeout(function () {
+        closeTimer = null;
         origClose();
         drawer.classList.remove('is-closing', 'is-opening');
         resetEnterStates(drawer);
       }, CLOSE_MS);
     };
 
+    // Reopening mid-exit cancels the pending close so the drawer slides back in.
+    drawer.open = function (triggeredBy) {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+        drawer.classList.remove('is-closing');
+      }
+      origOpen(triggeredBy);
+    };
+
+    // cart-drawer.js binds the overlay to the original close() in its
+    // constructor, before this wrapper exists. Intercept overlay clicks in the
+    // capture phase so they always go through the animated close above.
+    drawer.addEventListener(
+      'click',
+      function (evt) {
+        if (evt.target.id !== 'CartDrawer-Overlay') return;
+        evt.stopPropagation();
+        drawer.close();
+      },
+      true
+    );
+
+    // runOpenSequence() itself changes the class attribute, so only react to
+    // the closed -> open transition; otherwise the observer re-triggers forever.
+    var wasActive = drawer.classList.contains('active');
     var observer = new MutationObserver(function () {
-      if (drawer.classList.contains('active') && !drawer.classList.contains('is-closing')) {
+      var isActive = drawer.classList.contains('active');
+      if (isActive && !wasActive && !drawer.classList.contains('is-closing')) {
         runOpenSequence(drawer);
       }
+      wasActive = isActive;
     });
 
     observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
@@ -62,28 +97,21 @@
     });
   }
 
+  // Dawn replaces the totals markup on every AJAX update, so the last total is
+  // remembered on the persistent root and compared after each cartUpdate.
   function initTotalPulse(root) {
     if (!root) return;
     var totalEl = root.querySelector('.totals__total-value');
     if (!totalEl) return;
 
-    if (totalEl.dataset.premiumTotalInit) return;
-    totalEl.dataset.premiumTotalInit = 'true';
+    var next = totalEl.textContent.trim();
+    var last = root.dataset.premiumLastTotal;
+    root.dataset.premiumLastTotal = next;
+    if (last === undefined || last === next || REDUCED) return;
 
-    var last = totalEl.textContent.trim();
-    var observer = new MutationObserver(function () {
-      var next = totalEl.textContent.trim();
-      if (next === last || REDUCED) {
-        last = next;
-        return;
-      }
-      last = next;
-      totalEl.classList.remove('is-total-updated');
-      void totalEl.offsetWidth;
-      totalEl.classList.add('is-total-updated');
-    });
-
-    observer.observe(totalEl, { childList: true, characterData: true, subtree: true });
+    totalEl.classList.remove('is-total-updated');
+    void totalEl.offsetWidth;
+    totalEl.classList.add('is-total-updated');
   }
 
   function initQuantityFeedback(root) {
@@ -119,6 +147,46 @@
     });
   }
 
+  function bounceBadge(badge) {
+    badge.classList.remove('is-bouncing');
+    void badge.offsetWidth;
+    badge.classList.add('is-bouncing');
+    badge.addEventListener('animationend', function () {
+      badge.classList.remove('is-bouncing');
+    }, { once: true });
+  }
+
+  function pulseCartIcon() {
+    if (REDUCED) return;
+    var icon = document.getElementById('cart-icon-bubble');
+    if (!icon) return;
+
+    // Ring-flash the icon wrapper immediately
+    icon.classList.remove('is-cart-updated');
+    void icon.offsetWidth;
+    icon.classList.add('is-cart-updated');
+    icon.addEventListener('animationend', function () {
+      icon.classList.remove('is-cart-updated');
+    }, { once: true });
+
+    // Badge: bounce if already in DOM; otherwise watch for Dawn to inject it
+    var badge = icon.querySelector('.cart-count-bubble');
+    if (badge) {
+      bounceBadge(badge);
+    } else {
+      var obs = new MutationObserver(function () {
+        var b = icon.querySelector('.cart-count-bubble');
+        if (b) {
+          obs.disconnect();
+          bounceBadge(b);
+        }
+      });
+      obs.observe(icon, { childList: true, subtree: true });
+      // Auto-disconnect after 4s to avoid memory leak if badge never appears
+      window.setTimeout(function () { obs.disconnect(); }, 4000);
+    }
+  }
+
   function refreshAfterCartUpdate() {
     var drawer = document.querySelector('cart-drawer.cart-premium');
     if (drawer && drawer.classList.contains('active')) {
@@ -128,14 +196,21 @@
     initTotalPulse(document.getElementById('main-cart-footer'));
     initQuantityFeedback(drawer);
     initQuantityFeedback(document.querySelector('cart-items.cart-premium'));
+    pulseCartIcon();
   }
+
+  var cartUpdateSubscribed = false;
 
   function boot() {
     document.documentElement.classList.add('cart-premium-ready');
 
     var drawer = document.querySelector('cart-drawer.cart-premium');
     if (drawer) {
-      initDrawerMotion(drawer);
+      // This script is deferred ahead of cart-drawer.js, so wait for the
+      // element to be defined (and upgraded) before touching its methods.
+      customElements.whenDefined('cart-drawer').then(function () {
+        initDrawerMotion(drawer);
+      });
       initTotalPulse(drawer);
       initQuantityFeedback(drawer);
     }
@@ -144,7 +219,8 @@
     initTotalPulse(document.getElementById('main-cart-footer'));
     initQuantityFeedback(document.querySelector('cart-items.cart-premium'));
 
-    if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+    if (!cartUpdateSubscribed && typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      cartUpdateSubscribed = true;
       subscribe(PUB_SUB_EVENTS.cartUpdate, function () {
         window.setTimeout(refreshAfterCartUpdate, 60);
       });
