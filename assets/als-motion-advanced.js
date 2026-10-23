@@ -125,7 +125,8 @@
     if (el.dataset.alsSplit) return; // already done
     el.dataset.alsSplit = '1';
 
-    var original = el.textContent.trim();
+    // innerText is layout-aware: <br> → \n, so it splits correctly
+    var original = (el.innerText || el.textContent).trim();
     if (!original) return;
 
     // Preserve accessibility
