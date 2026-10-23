@@ -782,6 +782,11 @@
   transform: translateY(14px);
 }
 
+/* ATC button stays at its natural position — never displace the primary tap target */
+.product-premium.is-motion-enhanced .product-premium__purchase.is-purchase-entering .pdp-purchase-item--atc {
+  transform: none;
+}
+
 @keyframes pdp-purchase-enter {
   to {
     opacity: 1;
@@ -1161,7 +1166,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 25;
+  z-index: 200;
   background: var(--pdp-warm-white);
   border-top: 1px solid var(--pdp-border);
   padding: 1.2rem 1.6rem calc(1.2rem + env(safe-area-inset-bottom, 0));
@@ -1206,6 +1211,24 @@ body.product-premium-sticky-active {
 @media screen and (min-width: 990px) {
   .product-premium__sticky-bar {
     display: none !important;
+  }
+}
+
+/* Clear the WhatsApp widget (right: 20px, width: 60px) so it never blocks the sticky ATC */
+@media screen and (max-width: 480px) {
+  .product-premium__sticky-bar {
+    padding-right: calc(88px + env(safe-area-inset-right, 0px));
+  }
+}
+
+/* On PDP: raise third-party chat widgets (Carthike, WhatsApp) above the main ATC and sticky bar
+   so they never intercept taps intended for the primary purchase CTA. */
+@media screen and (max-width: 480px) {
+  body:has(.product-premium) #carthike-chat-button-container,
+  body:has(.product-premium) #carthike-share-button-container,
+  body:has(.product-premium) .wa-popup-container,
+  body:has(.product-premium) .whatsapp-widget-container {
+    bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
