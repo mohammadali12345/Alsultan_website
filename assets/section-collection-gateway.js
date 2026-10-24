@@ -44,6 +44,7 @@ class CollectionGateway extends HTMLElement {
     if (!this.panels.length || !this.railTrack) return;
 
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.canDrift = !this.reducedMotion && typeof window.AlsDriftRail === 'function';
     this.pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     this.isFinePointer = this.pointerQuery.matches;
     this.updateRailMode();
@@ -94,8 +95,14 @@ class CollectionGateway extends HTMLElement {
 
   updateRailMode() {
     this.isFinePointer = this.pointerQuery.matches;
-    this.isTouchRail = !this.isFinePointer;
+    const isDrift = !this.isFinePointer && this.canDrift;
+    const mode = this.isFinePointer ? 'marquee' : isDrift ? 'drift' : 'touch';
+    if (mode === this.railMode) return;
+    this.railMode = mode;
+    this.isDrift = isDrift;
+    this.isTouchRail = mode === 'touch';
     this.classList.toggle('is-touch-rail', this.isTouchRail);
+    this.classList.toggle('is-drift-rail', this.isDrift);
 
     if (this.isTouchRail) {
       this.stopMarquee();
@@ -106,7 +113,7 @@ class CollectionGateway extends HTMLElement {
 
   onResize() {
     this.updateRailMode();
-    if (!this.isTouchRail && this.marqueeRunning) {
+    if (this.railMode === 'marquee' && this.marqueeRunning) {
       this.measureMarquee();
     }
   }
@@ -309,6 +316,25 @@ class CollectionGateway extends HTMLElement {
     if (this.isTouchRail || this.reducedMotion) return;
 
     this.stopMarquee();
+
+    if (this.isDrift) {
+      if (!this.drift) {
+        this.drift = new window.AlsDriftRail({
+          viewport: this.railViewport,
+          stage: this.railStage,
+          speed: 26,
+          getItems: () => this.railStage.querySelectorAll('.cg__product'),
+          getLoopWidth: () => {
+            const clone = this.railStage.querySelector('.cg__rail-track--clone');
+            return clone ? clone.offsetLeft - this.railTrack.offsetLeft : 0;
+          },
+        });
+      }
+      this.marqueeRunning = true;
+      this.drift.start({ reset: true });
+      return;
+    }
+
     this.measureMarquee();
 
     if (this.marqueeLoopWidth <= 0) return;
@@ -368,6 +394,7 @@ class CollectionGateway extends HTMLElement {
 
   stopMarquee() {
     this.marqueeRunning = false;
+    this.drift?.stop();
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;

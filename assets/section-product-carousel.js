@@ -33,6 +33,7 @@ class ProductCarousel extends HTMLElement {
     if (!this.railStage || !this.railTrack || !this.railViewport) return;
 
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.canDrift = !this.reducedMotion && typeof window.AlsDriftRail === 'function';
     this.pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
     this.isFinePointer = this.pointerQuery.matches;
     this.updateRailMode();
@@ -65,8 +66,14 @@ class ProductCarousel extends HTMLElement {
 
   updateRailMode() {
     this.isFinePointer = this.pointerQuery.matches;
-    this.isTouchRail = !this.isFinePointer || this.reducedMotion;
+    const isDrift = !this.isFinePointer && this.canDrift;
+    const mode = isDrift ? 'drift' : !this.isFinePointer || this.reducedMotion ? 'touch' : 'marquee';
+    if (mode === this.railMode) return;
+    this.railMode = mode;
+    this.isDrift = isDrift;
+    this.isTouchRail = mode === 'touch';
     this.classList.toggle('is-touch-rail', this.isTouchRail);
+    this.classList.toggle('is-drift-rail', this.isDrift);
 
     if (this.isTouchRail) {
       this.stopMarquee();
@@ -78,7 +85,7 @@ class ProductCarousel extends HTMLElement {
 
   onResize() {
     this.updateRailMode();
-    if (!this.isTouchRail && this.marqueeRunning) {
+    if (this.railMode === 'marquee' && this.marqueeRunning) {
       this.measureMarquee();
     }
   }
@@ -158,6 +165,24 @@ class ProductCarousel extends HTMLElement {
     if (this.isTouchRail || this.reducedMotion) return;
 
     this.stopMarquee();
+
+    if (this.isDrift) {
+      this.prepareDriftClones();
+      if (!this.drift) {
+        this.drift = new window.AlsDriftRail({
+          viewport: this.railViewport,
+          stage: this.railStage,
+          speed: 28,
+          getItems: () => this.railStage.querySelectorAll('.pc__product'),
+          getLoopWidth: () => (this.cloneTrack ? this.cloneTrack.offsetLeft - this.railTrack.offsetLeft : 0),
+        });
+      }
+      this.marqueeRunning = true;
+      this.drift.start({ reset: !this.driftStarted });
+      this.driftStarted = true;
+      return;
+    }
+
     this.measureMarquee();
 
     if (this.marqueeLoopWidth <= 0) return;
@@ -192,8 +217,26 @@ class ProductCarousel extends HTMLElement {
     this.rafId = requestAnimationFrame(this.marqueeTick);
   }
 
+  // The server-rendered clones are inert placeholders; on touch they are on
+  // screen half the time, so swap them for real (tabindex -1) product links.
+  prepareDriftClones() {
+    if (!this.cloneTrack || this.cloneTrack.dataset.alsLinked) return;
+    this.cloneTrack.dataset.alsLinked = 'true';
+    this.cloneTrack.style.width = '';
+    const fragment = document.createDocumentFragment();
+    Array.from(this.railTrack.children).forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.classList.add('pc__product--clone');
+      clone.setAttribute('tabindex', '-1');
+      clone.setAttribute('aria-hidden', 'true');
+      fragment.appendChild(clone);
+    });
+    this.cloneTrack.replaceChildren(fragment);
+  }
+
   stopMarquee() {
     this.marqueeRunning = false;
+    this.drift?.stop();
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
