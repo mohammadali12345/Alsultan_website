@@ -322,7 +322,7 @@ class CollectionGateway extends HTMLElement {
         this.drift = new window.AlsDriftRail({
           viewport: this.railViewport,
           stage: this.railStage,
-          speed: 26,
+          speed: 48,
           getItems: () => this.railStage.querySelectorAll('.cg__product'),
           getLoopWidth: () => {
             const clone = this.railStage.querySelector('.cg__rail-track--clone');

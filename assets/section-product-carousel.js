@@ -172,7 +172,7 @@ class ProductCarousel extends HTMLElement {
         this.drift = new window.AlsDriftRail({
           viewport: this.railViewport,
           stage: this.railStage,
-          speed: 28,
+          speed: 50,
           getItems: () => this.railStage.querySelectorAll('.pc__product'),
           getLoopWidth: () => (this.cloneTrack ? this.cloneTrack.offsetLeft - this.railTrack.offsetLeft : 0),
         });

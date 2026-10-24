@@ -74,6 +74,9 @@ class TestimonialsSlider extends HTMLElement {
     const defaultActive = parseInt(this.dataset.defaultActive, 10) || 0;
     this.activeIndex = Math.min(Math.max(0, defaultActive), this.total - 1);
 
+    this.deckStack = this.querySelector('.ts__story-stack--quote');
+    if (!this.reducedMotion && this.deckStack) this.classList.add('ts--deck');
+
     this.bindEvents();
     this.setActive(this.activeIndex, { immediate: true });
     this.initObserver();
@@ -117,7 +120,26 @@ class TestimonialsSlider extends HTMLElement {
         this.touchStartY = event.touches[0].clientY;
       }, { passive: true });
 
+      // The deck leans with the finger while it moves horizontally.
+      this.featuredArea.addEventListener('touchmove', (event) => {
+        if (!this.deckStack || this.reducedMotion || !event.touches?.length) return;
+        const dx = event.touches[0].clientX - this.touchStartX;
+        const dy = event.touches[0].clientY - this.touchStartY;
+        if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx)) return;
+        const width = this.deckStack.offsetWidth || 1;
+        this.deckStack.classList.add('is-dragging');
+        this.deckStack.style.setProperty('--ts-drag', Math.max(-1, Math.min(1, dx / width)).toFixed(3));
+      }, { passive: true });
+
+      const releaseDrag = () => {
+        if (!this.deckStack) return;
+        this.deckStack.classList.remove('is-dragging');
+        this.deckStack.style.setProperty('--ts-drag', '0');
+      };
+      this.featuredArea.addEventListener('touchcancel', releaseDrag, { passive: true });
+
       this.featuredArea.addEventListener('touchend', (event) => {
+        releaseDrag();
         if (!event.changedTouches?.length || this.reducedMotion) return;
         const deltaX = event.changedTouches[0].clientX - this.touchStartX;
         const deltaY = event.changedTouches[0].clientY - this.touchStartY;
@@ -281,11 +303,15 @@ class TestimonialsSlider extends HTMLElement {
     }, this.autoplayInterval);
   }
 
-  pauseAutoplay() {
+  stopAutoplay() {
     if (this.autoplayTimer) {
       clearInterval(this.autoplayTimer);
       this.autoplayTimer = null;
     }
+  }
+
+  pauseAutoplay() {
+    this.stopAutoplay();
     if (this.autoplayResumeTimer) {
       clearTimeout(this.autoplayResumeTimer);
       this.autoplayResumeTimer = null;
@@ -415,6 +441,7 @@ class TestimonialsSlider extends HTMLElement {
 
     const fromIndex = this.activeIndex;
     this.isTransitioning = true;
+    this.updateDeck(index);
     this.classList.add('is-transitioning', 'is-gold-sweep', 'is-panel-transitioning');
 
     const outgoingQuote = this.quoteStories[fromIndex];
@@ -456,8 +483,25 @@ class TestimonialsSlider extends HTMLElement {
     }, 180);
   }
 
+  // Positions every quote card in the 3D deck relative to the active one:
+  // --o is the signed distance (wrapped to the shortest way round).
+  updateDeck(index) {
+    if (!this.classList.contains('ts--deck')) return;
+    const n = this.total;
+    this.quoteStories.forEach((story, i) => {
+      let o = i - index;
+      if (o > n / 2) o -= n;
+      if (o < -n / 2) o += n;
+      story.style.setProperty('--o', o);
+      story.style.setProperty('--ao', Math.abs(o));
+      story.style.zIndex = String(10 - Math.abs(o));
+      story.toggleAttribute('data-deck-far', Math.abs(o) > 2);
+    });
+  }
+
   setActive(index, { immediate = false } = {}) {
     this.activeIndex = index;
+    this.updateDeck(index);
 
     this.quoteStories.forEach((story, i) => {
       story.classList.toggle('is-active', i === index);

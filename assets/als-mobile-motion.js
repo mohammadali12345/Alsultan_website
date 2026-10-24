@@ -308,10 +308,10 @@
         raf = 0;
         if (!enabled) return;
         var vh = window.innerHeight;
-        var reach = vh * 0.22;
+        var reach = vh * 0.34;
         for (var i = 0; i < groups.length; i++) {
           var r = groups[i].getBoundingClientRect();
-          var t = clamp((r.top + Math.min(r.height, 150) / 2 - vh * 0.5) / reach, -1.6, 1.6);
+          var t = clamp((r.top + r.height / 2 - vh * 0.5) / reach, -1.6, 1.6);
           var peak = smoothstep(clamp(1 - Math.abs(t), 0, 1));
           var prog = clamp((1.2 - t) / 2.4, 0, 1);
           var s = groups[i].style;
@@ -326,9 +326,24 @@
         if (enabled && inView && !raf) raf = requestAnimationFrame(update);
       }
 
+      // In depth mode every description is visible, so expose them all.
+      function syncA11y() {
+        root.querySelectorAll('.why-al-sultan__item').forEach(function (item) {
+          var open = enabled || item.classList.contains('is-active');
+          item.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var desc = item.querySelector('.why-al-sultan__desc');
+          if (desc) desc.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+      }
+
+      root.addEventListener('click', function () {
+        if (enabled) window.setTimeout(syncA11y, 0);
+      });
+
       function setMode() {
         enabled = mq.matches;
         root.classList.toggle('als-num-scroll', enabled);
+        syncA11y();
         if (!enabled) {
           groups.forEach(function (g) {
             g.style.removeProperty('--als-t');
@@ -592,6 +607,234 @@
   }
 
   /* ─────────────────────────────────────────────────────────────
+     SHARED: run a frame callback only while an element is near
+     the viewport. mode 'scroll' runs on scroll/resize; mode 'loop'
+     runs every frame (for content that moves by itself).
+  ───────────────────────────────────────────────────────────── */
+  function whileInView(el, fn, mode) {
+    var inView = false;
+    var raf = 0;
+    function frame() {
+      raf = 0;
+      if (!inView) return;
+      fn();
+      if (mode === 'loop' && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    function request() {
+      if (inView && !raf) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (entries) {
+      inView = entries[entries.length - 1].isIntersecting;
+      request();
+    }, { rootMargin: '20% 0px' }).observe(el);
+    if (mode !== 'loop') {
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request, { passive: true });
+    }
+    document.addEventListener('visibilitychange', request);
+    return request;
+  }
+
+  // 0 when the element's top is at the bottom of the screen, 1 once it has
+  // travelled `span` of the viewport height upward.
+  function enterProgress(rect, span) {
+    var vh = window.innerHeight;
+    return clamp((vh - rect.top) / (vh * span), 0, 1);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     6. CUSTOMER STORIES — the deck rises out of the page as the
+     section scrolls in (card positions are set by the slider).
+  ───────────────────────────────────────────────────────────── */
+  function initStoryDeck() {
+    if (REDUCED) return;
+    document.querySelectorAll('testimonials-slider').forEach(function (ts) {
+      var stack = ts.querySelector('.ts__story-stack--quote');
+      if (!stack || stack.dataset.alsDeck) return;
+      stack.dataset.alsDeck = '1';
+      whileInView(stack, function () {
+        var p = enterProgress(stack.getBoundingClientRect(), 0.75);
+        stack.style.setProperty('--ts-enter', (1 - smoothstep(p)).toFixed(3));
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     7. INSTAGRAM — floating editorial frames
+     The app owns its carousel; we only add depth on top: frames
+     rise from alternating depths as the section enters, lean like
+     a curved gallery wall by their position, drift in opposing
+     parallax while the page scrolls, and tip back on exit.
+  ───────────────────────────────────────────────────────────── */
+  function initInstagram() {
+    if (REDUCED) return;
+    document.querySelectorAll('.gfa-widget').forEach(function (widget) {
+      var section = widget.closest('.shopify-section') || widget;
+      if (section.dataset.alsIg) return;
+      section.dataset.alsIg = '1';
+
+      function setup() {
+        var viewport = widget.querySelector('.gfa-carousel__viewport');
+        var slides = widget.querySelectorAll('.gfa-carousel__slide');
+        if (!viewport || !slides.length) return false;
+        section.classList.add('als-ig');
+
+        whileInView(section, function () {
+          var vh = window.innerHeight;
+          var sRect = section.getBoundingClientRect();
+          var vRect = viewport.getBoundingClientRect();
+          var enter = enterProgress(sRect, 0.8);
+          var exit = clamp(-sRect.top / Math.max(sRect.height, 1), 0, 1);
+          var centre = clamp((sRect.top + sRect.height / 2 - vh / 2) / vh, -1, 1);
+          viewport.style.setProperty('--ig-exit', exit.toFixed(3));
+
+          var list = widget.querySelectorAll('.gfa-carousel__slide');
+          var rects = [];
+          for (var i = 0; i < list.length; i++) rects.push(list[i].getBoundingClientRect());
+          var mid = vRect.left + vRect.width / 2;
+          for (var j = 0; j < list.length; j++) {
+            var r = rects[j];
+            if (r.right < vRect.left - r.width || r.left > vRect.right + r.width) continue;
+            var media = list[j].querySelector('.gfa-carousel__slide-media') || list[j];
+            var p = clamp((r.left + r.width / 2 - mid) / vRect.width, -1, 1);
+            var stagger = (j % 2) * 0.16;
+            var inn = smoothstep(clamp((enter - stagger) / (1 - stagger), 0, 1));
+            var s = media.style;
+            s.setProperty('--ig-p', p.toFixed(3));
+            s.setProperty('--ig-ap', Math.abs(p).toFixed(3));
+            s.setProperty('--ig-in', inn.toFixed(3));
+            s.setProperty('--ig-y', ((j % 2 ? 1 : -1) * centre * 16).toFixed(1) + 'px');
+            s.setProperty('--ig-depth', (j % 2 ? 90 : 40) + 'px');
+          }
+        }, 'loop');
+        return true;
+      }
+
+      if (!setup()) {
+        var mo = new MutationObserver(function () {
+          if (setup()) mo.disconnect();
+        });
+        mo.observe(widget, { childList: true, subtree: true });
+      }
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     8. GET UPDATE — a gilded, cinematic moment
+     Purely presentational: the form, its submission, the welcome
+     discount redirect and the success message are left untouched.
+  ───────────────────────────────────────────────────────────── */
+  function initNewsletter() {
+    document.querySelectorAll('main .newsletter').forEach(function (nl) {
+      if (nl.dataset.alsNl) return;
+      nl.dataset.alsNl = '1';
+      nl.classList.add('als-nl');
+      if (REDUCED) {
+        nl.classList.add('is-in');
+        return;
+      }
+
+      var heading = nl.querySelector('.newsletter__wrapper > h2, .newsletter__wrapper > .h1');
+      if (heading && !heading.dataset.alsSplit) {
+        var text = heading.textContent.trim();
+        heading.dataset.alsSplit = '1';
+        heading.setAttribute('aria-label', text);
+        heading.innerHTML = text.split('').map(function (ch, i) {
+          return ch === ' '
+            ? '<span class="als-nl-space" aria-hidden="true"> </span>'
+            : '<span class="als-nl-char" aria-hidden="true" style="--ci:' + i + '">' + ch + '</span>';
+        }).join('');
+      }
+
+      var wrapper = nl.querySelector('.newsletter__wrapper') || nl;
+      new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        nl.classList.toggle('is-live', e.isIntersecting);
+        if (e.isIntersecting && e.intersectionRatio > 0.25) nl.classList.add('is-in');
+      }, { threshold: [0, 0.25] }).observe(wrapper);
+
+      whileInView(wrapper, function () {
+        var p = enterProgress(wrapper.getBoundingClientRect(), 0.7);
+        nl.style.setProperty('--nl-tilt', (1 - smoothstep(p)).toFixed(3));
+      });
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     9. OUR BRANDS — curved exhibition wall
+     Phones: logos drift (opposite to the product rails) around a
+     shallow curved wall; the one at centre faces you flat and a
+     band of gold light crosses each logo as it passes. Desktop:
+     the grid unfolds in 3D on entry and each logo tilts toward
+     the pointer.
+  ───────────────────────────────────────────────────────────── */
+  function initBrands() {
+    document.querySelectorAll('.brands-grid-wrapper').forEach(function (wrap) {
+      if (wrap.dataset.alsBrands) return;
+      wrap.dataset.alsBrands = '1';
+      wrap.classList.add('als-brands');
+      var grid = wrap.querySelector('.brands-grid');
+      if (!grid) return;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > .brand-card'));
+      cards.forEach(function (c, i) { c.style.setProperty('--bi', i); });
+
+      if (REDUCED) {
+        wrap.classList.add('is-in');
+        return;
+      }
+
+      new IntersectionObserver(function (entries, io) {
+        if (entries[entries.length - 1].isIntersecting) {
+          wrap.classList.add('is-in');
+          io.disconnect();
+        }
+      }, { threshold: 0.2 }).observe(wrap);
+
+      var mobile = window.matchMedia('(max-width: 767px)');
+      var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      if (mobile.matches && window.AlsDriftRail && cards.length > 2) {
+        var stage = document.createElement('div');
+        stage.className = 'als-brands-stage';
+        var track = document.createElement('div');
+        track.className = 'als-brands-track';
+        cards.forEach(function (c) { track.appendChild(c); });
+        var clone = track.cloneNode(true);
+        clone.classList.add('als-brands-track--clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, [tabindex]').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+        stage.appendChild(track);
+        stage.appendChild(clone);
+        grid.appendChild(stage);
+        grid.classList.add('is-wall');
+
+        var rail = new window.AlsDriftRail({
+          viewport: grid,
+          stage: stage,
+          speed: -30,
+          getItems: function () { return stage.querySelectorAll('.brand-card'); },
+          getLoopWidth: function () { return clone.offsetLeft - track.offsetLeft; },
+        });
+        rail.start({ reset: true });
+      } else if (fine.matches) {
+        cards.forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--tx', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+            card.style.setProperty('--ty', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+            card.classList.add('is-tilting');
+          });
+          card.addEventListener('pointerleave', function () {
+            card.style.setProperty('--tx', '0');
+            card.style.setProperty('--ty', '0');
+            card.classList.remove('is-tilting');
+          });
+        });
+      }
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────────
      BOOT
   ───────────────────────────────────────────────────────────── */
   function boot() {
@@ -599,12 +842,19 @@
     initTicker();
     initHeaderIcons();
     initNavDrawer();
+    initStoryDeck();
+    initInstagram();
+    initNewsletter();
+    initBrands();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
+  // This file is deferred in <head>, so it runs before the section
+  // components (deferred later in <body>) are defined; wait for them.
+  if (document.readyState === 'complete') {
     boot();
+  } else {
+    document.addEventListener('DOMContentLoaded', boot);
+    window.addEventListener('load', boot);
   }
 
   document.addEventListener('shopify:section:load', boot);
