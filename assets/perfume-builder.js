@@ -254,10 +254,7 @@
     return {
       recipient: null,
       styles: [],
-      notes: [],       // always kept in sync: [topNote, heartNote, baseNote].filter(Boolean)
-      topNote: null,   // stage 1 pick
-      heartNote: null, // stage 2 pick (unlocks after topNote)
-      baseNote: null,  // stage 3 pick (unlocks after heartNote)
+      notes: [],
       intensity: null,
       personalizationType: 'signature',
       personalizationText: '',
@@ -265,11 +262,6 @@
       stepIndex: 0,
       exploreOpen: false
     };
-  }
-
-  /* Keeps state.notes in sync with the stage picks */
-  function syncNotes() {
-    state.notes = [state.topNote, state.heartNote, state.baseNote].filter(Boolean);
   }
 
   var state = createInitialState();
@@ -380,7 +372,7 @@
         case 'style':
           return state.styles.length > 0 && state.styles.length <= DATA.limits.styles;
         case 'scent':
-          return !!state.topNote && !!state.heartNote && !!state.baseNote;
+          return state.notes.length > 0;
         case 'intensity':
           return !!state.intensity;
         case 'personalize':
@@ -563,143 +555,83 @@
       );
     },
 
-    /* ── 3-stage progressive note section ────────────────────── */
+    /* ── Note section: organized by tier with smart recommendations ── */
     noteSection: function () {
       var self = this;
+      var atLimit = state.notes.length >= DATA.limits.notes;
+
+      /* Style-based recs from choices made in the Style step */
+      var styleRecs = getRecommendedNoteIds();
+      var styleRecSet = {};
+      styleRecs.forEach(function (id) { styleRecSet[id] = true; });
+
+      /* Pairing recs: based on already-selected notes */
+      var selectedTop = null;
+      var selectedHeart = null;
+      state.notes.forEach(function (id) {
+        if (NOTE_STAGES[id] === 'top') selectedTop = id;
+        if (NOTE_STAGES[id] === 'heart') selectedHeart = id;
+      });
+      var pairingRecs = {};
+      if (selectedTop && TOP_TO_HEART[selectedTop]) {
+        TOP_TO_HEART[selectedTop].forEach(function (id) { pairingRecs[id] = true; });
+      }
+      if (selectedHeart && HEART_TO_BASE[selectedHeart]) {
+        HEART_TO_BASE[selectedHeart].forEach(function (id) { pairingRecs[id] = true; });
+      }
+
+      function isRec(id) { return !!(styleRecSet[id] || pairingRecs[id]); }
+
+      function renderTier(stageKey, tierTitle, defaultDesc) {
+        var tierNotes = DATA.customerNotes.filter(function (n) { return NOTE_STAGES[n.id] === stageKey; });
+        var hasRecs = tierNotes.some(function (n) { return isRec(n.id); });
+
+        var sub = defaultDesc;
+        if (stageKey === 'heart' && selectedTop) {
+          var topLabel = (byId(DATA.customerNotes, selectedTop) || {}).label || '';
+          if (topLabel) sub = '✦ highlighted notes pair well with ' + escapeHtml(topLabel);
+        } else if (stageKey === 'base' && selectedHeart) {
+          var heartLabel = (byId(DATA.customerNotes, selectedHeart) || {}).label || '';
+          if (heartLabel) sub = '✦ highlighted notes anchor ' + escapeHtml(heartLabel) + ' beautifully';
+        } else if (hasRecs) {
+          sub = '✦ highlighted notes suit your chosen style';
+        }
+
+        var recNotes = tierNotes.filter(function (n) { return isRec(n.id); });
+        var restNotes = tierNotes.filter(function (n) { return !isRec(n.id); });
+
+        var html = '<div class="pb-notes-block' + (hasRecs ? ' pb-notes-block--recommended' : '') + '">';
+        html += '<div class="pb-notes-block__head">';
+        html += '<h3 class="pb-notes-block__title">' + escapeHtml(tierTitle) + '</h3>';
+        html += '<p class="pb-notes-block__sub">' + sub + '</p>';
+        html += '</div>';
+        html += '<div class="pb-notes-grid' + (hasRecs ? ' pb-notes-grid--recommended' : '') + '" role="group" aria-label="' + escapeHtml(tierTitle) + '">';
+
+        recNotes.forEach(function (n) {
+          var selected = state.notes.indexOf(n.id) !== -1;
+          html += self.stageNoteButton(n, selected, true, atLimit && !selected);
+        });
+        restNotes.forEach(function (n) {
+          var selected = state.notes.indexOf(n.id) !== -1;
+          /* Use noteButton (no muting) when there are no recs, stageNoteButton (muted) when there are */
+          if (hasRecs) {
+            html += self.stageNoteButton(n, selected, false, atLimit && !selected);
+          } else {
+            html += self.noteButton(n, atLimit);
+          }
+        });
+
+        html += '</div>';
+        html += '</div>';
+        return html;
+      }
+
       var html = '';
-
-      /* ── Stage progress indicator ── */
-      html += '<div class="pb-pyramid" aria-label="Fragrance layers">' +
-        '<div class="pb-pyramid__step' + (state.topNote ? ' is-complete' : ' is-active') + '">' +
-        '<span class="pb-pyramid__dot"></span>' +
-        '<span class="pb-pyramid__label">Opening</span>' +
-        '</div>' +
-        '<div class="pb-pyramid__connector"></div>' +
-        '<div class="pb-pyramid__step' +
-          (state.heartNote ? ' is-complete' : (state.topNote ? ' is-active' : '')) + '">' +
-        '<span class="pb-pyramid__dot"></span>' +
-        '<span class="pb-pyramid__label">Heart</span>' +
-        '</div>' +
-        '<div class="pb-pyramid__connector"></div>' +
-        '<div class="pb-pyramid__step' +
-          (state.baseNote ? ' is-complete' : (state.heartNote ? ' is-active' : '')) + '">' +
-        '<span class="pb-pyramid__dot"></span>' +
-        '<span class="pb-pyramid__label">Base</span>' +
-        '</div>' +
-        '</div>';
-
-      /* ── Stage 1: Top / Opening ── */
-      var topNotes = DATA.customerNotes.filter(function (n) { return NOTE_STAGES[n.id] === 'top'; });
-      var topDone = !!state.topNote;
-      html += '<div class="pb-scent-stage pb-scent-stage--top' + (topDone ? ' is-complete' : ' is-active') + '">';
-      html += '<div class="pb-scent-stage__head">' +
-        '<div class="pb-scent-stage__num">01</div>' +
-        '<div>' +
-        '<h3 class="pb-scent-stage__title">Opening Note</h3>' +
-        '<p class="pb-scent-stage__sub">The first impression — bright, sparkling, immediate</p>' +
-        '</div>' +
-        (topDone ? '<span class="pb-scent-stage__check" aria-hidden="true">✓</span>' : '') +
-        '</div>';
-      if (topDone) {
-        var topObj = byId(DATA.customerNotes, state.topNote);
-        html += '<div class="pb-scent-stage__selected-chip">' +
-          '<span class="pb-scent-stage__chip-label">' + escapeHtml(topObj ? topObj.label : '') + '</span>' +
-          '<button type="button" class="pb-scent-stage__chip-clear" data-pb-clear-stage="top" aria-label="Change opening note">Change</button>' +
-          '</div>';
-      } else {
-        html += '<div class="pb-notes-grid" role="group" aria-label="Opening notes">';
-        topNotes.forEach(function (n) {
-          html += self.stageNoteButton(n, false, true, false);
-        });
-        html += '</div>';
-      }
-      html += '</div>'; // end stage 1
-
-      /* ── Stage 2: Heart ── */
-      var heartNotes = DATA.customerNotes.filter(function (n) { return NOTE_STAGES[n.id] === 'heart'; });
-      var heartLocked = !state.topNote;
-      var heartDone = !!state.heartNote;
-      var heartRecs = state.topNote ? (TOP_TO_HEART[state.topNote] || []) : [];
-      var heartRecSet = {};
-      heartRecs.forEach(function (id) { heartRecSet[id] = true; });
-
-      html += '<div class="pb-scent-stage pb-scent-stage--heart' +
-        (heartDone ? ' is-complete' : (heartLocked ? ' is-locked' : ' is-active')) + '">';
-      html += '<div class="pb-scent-stage__head">' +
-        '<div class="pb-scent-stage__num">02</div>' +
-        '<div>' +
-        '<h3 class="pb-scent-stage__title">Heart Note</h3>' +
-        '<p class="pb-scent-stage__sub">' +
-          (heartLocked
-            ? 'Choose your Opening note first'
-            : '✦ highlighted notes pair best with ' + escapeHtml((byId(DATA.customerNotes, state.topNote) || {}).label || '')) +
-        '</p>' +
-        '</div>' +
-        (heartDone ? '<span class="pb-scent-stage__check" aria-hidden="true">✓</span>' : '') +
-        '</div>';
-
-      if (heartDone) {
-        var heartObj = byId(DATA.customerNotes, state.heartNote);
-        html += '<div class="pb-scent-stage__selected-chip">' +
-          '<span class="pb-scent-stage__chip-label">' + escapeHtml(heartObj ? heartObj.label : '') + '</span>' +
-          '<button type="button" class="pb-scent-stage__chip-clear" data-pb-clear-stage="heart" aria-label="Change heart note">Change</button>' +
-          '</div>';
-      } else {
-        html += '<div class="pb-notes-grid" role="group" aria-label="Heart notes"' + (heartLocked ? ' aria-disabled="true"' : '') + '>';
-        /* recommended first */
-        var heartOrdered = heartRecs.filter(function (id) { return byId(heartNotes, id); })
-          .map(function (id) { return byId(DATA.customerNotes, id); }).filter(Boolean);
-        var heartRest = heartNotes.filter(function (n) { return !heartRecSet[n.id]; });
-        heartOrdered.concat(heartRest).forEach(function (n) {
-          html += self.stageNoteButton(n, false, !!heartRecSet[n.id], heartLocked);
-        });
-        html += '</div>';
-      }
-      html += '</div>'; // end stage 2
-
-      /* ── Stage 3: Base ── */
-      var baseNotes = DATA.customerNotes.filter(function (n) { return NOTE_STAGES[n.id] === 'base'; });
-      var baseLocked = !state.heartNote;
-      var baseDone = !!state.baseNote;
-      var baseRecs = state.heartNote ? (HEART_TO_BASE[state.heartNote] || []) : [];
-      var baseRecSet = {};
-      baseRecs.forEach(function (id) { baseRecSet[id] = true; });
-
-      html += '<div class="pb-scent-stage pb-scent-stage--base' +
-        (baseDone ? ' is-complete' : (baseLocked ? ' is-locked' : ' is-active')) + '">';
-      html += '<div class="pb-scent-stage__head">' +
-        '<div class="pb-scent-stage__num">03</div>' +
-        '<div>' +
-        '<h3 class="pb-scent-stage__title">Base Note</h3>' +
-        '<p class="pb-scent-stage__sub">' +
-          (baseLocked
-            ? 'Choose your Heart note first'
-            : '✦ highlighted notes anchor ' + escapeHtml((byId(DATA.customerNotes, state.heartNote) || {}).label || '') + ' beautifully') +
-        '</p>' +
-        '</div>' +
-        (baseDone ? '<span class="pb-scent-stage__check" aria-hidden="true">✓</span>' : '') +
-        '</div>';
-
-      if (baseDone) {
-        var baseObj = byId(DATA.customerNotes, state.baseNote);
-        html += '<div class="pb-scent-stage__selected-chip">' +
-          '<span class="pb-scent-stage__chip-label">' + escapeHtml(baseObj ? baseObj.label : '') + '</span>' +
-          '<button type="button" class="pb-scent-stage__chip-clear" data-pb-clear-stage="base" aria-label="Change base note">Change</button>' +
-          '</div>';
-      } else {
-        html += '<div class="pb-notes-grid" role="group" aria-label="Base notes"' + (baseLocked ? ' aria-disabled="true"' : '') + '>';
-        var baseOrdered = baseRecs.filter(function (id) { return byId(baseNotes, id); })
-          .map(function (id) { return byId(DATA.customerNotes, id); }).filter(Boolean);
-        var baseRest = baseNotes.filter(function (n) { return !baseRecSet[n.id]; });
-        baseOrdered.concat(baseRest).forEach(function (n) {
-          html += self.stageNoteButton(n, false, !!baseRecSet[n.id], baseLocked);
-        });
-        html += '</div>';
-      }
-      html += '</div>'; // end stage 3
-
+      html += renderTier('top', 'Opening Note', 'Bright, fresh, immediate — the first impression');
+      html += renderTier('heart', 'Heart Note', 'The character and soul of your fragrance');
+      html += renderTier('base', 'Base Note', 'The lasting dry-down — warm, deep, grounding');
+      html += this.creationStrip();
       html += '<p class="pb-notes-disclaimer">These selections shape your scent profile. Your final fragrance will be crafted by Al Sultan.</p>';
-
       return html;
     },
 
@@ -1017,25 +949,6 @@
         });
       });
 
-      /* Clear-stage buttons ("Change" in the selected chip) */
-      this.panel.querySelectorAll('[data-pb-clear-stage]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var stage = btn.getAttribute('data-pb-clear-stage');
-          if (stage === 'top') {
-            state.topNote = null;
-            state.heartNote = null;
-            state.baseNote = null;
-          } else if (stage === 'heart') {
-            state.heartNote = null;
-            state.baseNote = null;
-          } else if (stage === 'base') {
-            state.baseNote = null;
-          }
-          syncNotes();
-          self.renderStep(null);
-        });
-      });
-
       var exploreToggle = this.panel.querySelector('[data-pb-explore-toggle]');
       if (exploreToggle) {
         exploreToggle.addEventListener('click', function () {
@@ -1105,41 +1018,9 @@
         case 'style':
           this.toggleMulti('styles', id, DATA.limits.styles);
           break;
-        case 'scent': {
-          /* Determine which stage this note belongs to and assign it */
-          var stage = NOTE_STAGES[id];
-          if (stage === 'top') {
-            /* Changing top note clears downstream choices */
-            if (state.topNote === id) {
-              state.topNote = null;
-            } else {
-              state.topNote = id;
-              /* Clear heart+base if they no longer fit the new top note */
-              if (state.heartNote && TOP_TO_HEART[id] &&
-                  TOP_TO_HEART[id].indexOf(state.heartNote) === -1) {
-                // keep heart even if not top-rec (user's choice)
-              }
-            }
-            syncNotes();
-          } else if (stage === 'heart' && state.topNote) {
-            if (state.heartNote === id) {
-              state.heartNote = null;
-              state.baseNote = null; // changing heart invalidates base rec
-            } else {
-              state.heartNote = id;
-              /* Clear base if it no longer fits the new heart */
-              if (state.baseNote && HEART_TO_BASE[id] &&
-                  HEART_TO_BASE[id].indexOf(state.baseNote) === -1) {
-                // keep base even if not heart-rec
-              }
-            }
-            syncNotes();
-          } else if (stage === 'base' && state.heartNote) {
-            state.baseNote = state.baseNote === id ? null : id;
-            syncNotes();
-          }
+        case 'scent':
+          this.toggleMulti('notes', id, DATA.limits.notes);
           break;
-        }
         case 'intensity':
           state.intensity = id;
           break;
