@@ -45,8 +45,29 @@ cart-drawer.cart-premium.active .cart-drawer__overlay {
   opacity: 1;
 }
 
+/* Dawn's .drawer backdrop: fade it instead of letting visibility snap it */
+cart-drawer.cart-premium {
+  transition: visibility var(--duration-default) ease, background-color 0.35s var(--cp-ease);
+}
+
+cart-drawer.cart-premium:not(.active),
+cart-drawer.cart-premium.is-closing {
+  background-color: transparent;
+}
+
+/* Exit runs while .active is still set, then JS removes .active */
 cart-drawer.cart-premium.is-closing .drawer__inner {
+  transform: translateX(100%);
   transition-duration: 0.28s;
+}
+
+cart-drawer.cart-premium.is-closing .cart-drawer__overlay {
+  opacity: 0;
+  transition-duration: 0.28s;
+}
+
+cart-drawer.cart-premium.is-closing {
+  transition-duration: var(--duration-default), 0.28s;
 }
 
 cart-drawer.cart-premium .drawer__header {
@@ -528,6 +549,7 @@ cart-items.cart-premium--page .cart-item {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  cart-drawer.cart-premium,
   cart-drawer.cart-premium .drawer__inner,
   cart-drawer.cart-premium .cart-drawer__overlay,
   cart-drawer.cart-premium .cart-drawer .cart-item,
