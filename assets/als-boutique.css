@@ -1,0 +1,503 @@
+/* ==========================================================================
+   AL SULTAN — Boutique layer, Phase 5 (site-wide)
+   Stage 2: navigation + predictive search. Builds on als-mobile-motion.css.
+   ========================================================================== */
+
+:root {
+  --alsb-burgundy: #4d1723;
+  --alsb-gold: #c8952a;
+  --alsb-gold-light: #e2bd6f;
+  --alsb-ivory: #faf8f3;
+  --alsb-ink: #2a1418;
+  --alsb-muted: #6f625f;
+  --alsb-hair: rgba(77, 23, 35, 0.12);
+  --alsb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --alsb-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --alsb-serif: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  --alsb-sans: var(--als-font-body, 'Poppins', system-ui, sans-serif);
+}
+
+/* ── 1. Boutique menu ──────────────────────────────────────────────────── */
+
+@media screen and (max-width: 989px) {
+  /* Dawn lays this out as a 2-row grid (menu, utility links); with the
+     search pill and shop blocks added it must be a scrolling column. */
+  #menu-drawer[data-alsb-menu] .menu-drawer__navigation-container {
+    display: flex !important;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The theme sets flex: 1 1 auto + overflow hidden here, which lets the
+     column squeeze the menu to zero height once more blocks are added. */
+  #menu-drawer[data-alsb-menu] .menu-drawer__navigation {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    padding-top: 0.4rem;
+  }
+
+  #menu-drawer[data-alsb-menu] .menu-drawer__utility-links {
+    margin-top: auto;
+  }
+
+  #menu-drawer.als-editorial-drawer .menu-drawer__navigation .menu-drawer__menu-item:has(.als-nav-idx) {
+    min-height: 6rem;
+    font-family: var(--alsb-serif);
+    font-size: 2.6rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--alsb-burgundy);
+  }
+
+  #menu-drawer.als-editorial-drawer .als-nav-idx {
+    font-size: 1.4rem;
+  }
+
+  .alsb-menu-search {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: calc(100% - 4.8rem);
+    min-height: 5rem;
+    margin: 1.6rem 2.4rem 0.8rem;
+    padding: 0 1.8rem;
+    border: 1px solid var(--alsb-hair);
+    border-radius: 2.6rem;
+    background: #fffdf9;
+    color: var(--alsb-muted);
+    font-family: var(--alsb-sans);
+    font-size: 1.35rem;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.25s var(--alsb-ease), transform 0.3s var(--alsb-spring);
+  }
+
+  .alsb-menu-search:active {
+    transform: scale(0.98);
+  }
+
+  .alsb-menu-search svg {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    color: var(--alsb-gold);
+  }
+
+  .alsb-menu-block {
+    position: relative;
+    z-index: 1;
+    padding: 2.4rem 2.4rem 0.8rem;
+  }
+
+  .alsb-menu-block__label {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0 0 1.2rem;
+    font-family: var(--alsb-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--alsb-gold);
+  }
+
+  .alsb-menu-block__label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--alsb-hair);
+  }
+
+  .alsb-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .alsb-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 8.4rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 1.6rem;
+    border: 1px solid var(--alsb-hair);
+    background:
+      radial-gradient(90% 90% at 100% 0%, rgba(200, 149, 42, 0.14), transparent 60%),
+      #fffdf9;
+    color: var(--alsb-burgundy);
+    text-decoration: none;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: transform 0.35s var(--alsb-spring), border-color 0.3s var(--alsb-ease);
+  }
+
+  .alsb-tile:active {
+    transform: scale(0.97);
+    border-color: var(--alsb-gold);
+  }
+
+  .alsb-tile--feature {
+    background:
+      radial-gradient(90% 90% at 100% 0%, rgba(226, 189, 111, 0.28), transparent 60%),
+      linear-gradient(160deg, #5a1d2a, #3a1119);
+    border-color: transparent;
+    color: #fff6e6;
+  }
+
+  .alsb-tile__num {
+    font-family: var(--alsb-serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--alsb-gold);
+  }
+
+  .alsb-tile__name {
+    font-family: var(--alsb-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .alsb-tile::after {
+    content: '';
+    position: absolute;
+    right: 1.4rem;
+    top: 1.5rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.45;
+  }
+
+  .alsb-houses {
+    display: flex;
+    gap: 0.8rem;
+    margin: 0 -2.4rem;
+    padding: 0.2rem 2.4rem 0.8rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .alsb-houses::-webkit-scrollbar {
+    display: none;
+  }
+
+  .alsb-house {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0 1.6rem;
+    border-radius: 2rem;
+    border: 1px solid var(--alsb-hair);
+    background: #fffdf9;
+    color: var(--alsb-ink);
+    font-family: var(--alsb-sans);
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+
+  .alsb-house:active {
+    background: var(--alsb-burgundy);
+    border-color: var(--alsb-burgundy);
+    color: #fff6e6;
+  }
+
+  /* Stagger with the Phase 2 drawer choreography */
+  #menu-drawer.als-editorial-drawer .alsb-reveal {
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+    transition: opacity 0.2s ease, transform 0.24s ease;
+  }
+
+  details.menu-opening > #menu-drawer.als-editorial-drawer .alsb-reveal {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s ease calc(0.42s + var(--i, 0) * 0.065s),
+      transform 0.85s var(--alsb-ease) calc(0.42s + var(--i, 0) * 0.065s);
+  }
+
+  /* Refined back navigation in sub-menus */
+  #menu-drawer .menu-drawer__close-button {
+    min-height: 5.2rem;
+    font-family: var(--alsb-sans);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--alsb-gold);
+  }
+
+  #menu-drawer .menu-drawer__submenu .menu-drawer__menu-item {
+    font-family: var(--alsb-serif);
+    font-size: 2.1rem;
+    min-height: 5.2rem;
+    color: var(--alsb-burgundy);
+  }
+}
+
+/* ── 2. Predictive search ──────────────────────────────────────────────── */
+
+.search-modal.modal__content {
+  background: var(--alsb-ivory);
+}
+
+.search-modal__form .field__input,
+.search-modal__form .search__input {
+  border-radius: 2.6rem !important;
+  font-family: var(--alsb-sans);
+  font-size: 1.6rem !important;
+}
+
+.search-modal__form .field {
+  border-radius: 2.6rem;
+}
+
+.search-modal__form .field::after,
+.search-modal__form .field::before {
+  border-radius: 2.6rem !important;
+}
+
+.search-modal__form .field:focus-within::after {
+  box-shadow: 0 0 0 1.5px var(--alsb-gold) !important;
+}
+
+/* Typing feedback: a gold thread runs under the field while Shopify answers */
+predictive-search {
+  position: relative;
+}
+
+predictive-search[loading]::after {
+  content: '';
+  position: absolute;
+  left: 2.4rem;
+  right: 2.4rem;
+  top: calc(100% - 0.4rem);
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--alsb-gold), transparent) 0 0 / 40% 100% no-repeat;
+  animation: alsb-thread 0.9s linear infinite;
+  pointer-events: none;
+}
+
+.search-modal predictive-search[loading]::after {
+  top: auto;
+  bottom: -0.2rem;
+}
+
+@keyframes alsb-thread {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+
+.predictive-search {
+  background: var(--alsb-ivory);
+  border-radius: 0 0 2rem 2rem;
+}
+
+.predictive-search__heading {
+  font-family: var(--alsb-sans) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  letter-spacing: 0.26em !important;
+  color: var(--alsb-gold) !important;
+  border-bottom-color: var(--alsb-hair) !important;
+}
+
+/* Suggestions become compact chips so products surface sooner */
+#predictive-search-results-queries-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0.4rem 2rem 1.2rem;
+}
+
+#predictive-search-results-queries-list .predictive-search__list-item .predictive-search__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.8rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--alsb-hair);
+  border-radius: 2rem;
+  background: #fffdf9;
+  font-family: var(--alsb-sans);
+  font-size: 1.3rem;
+}
+
+#predictive-search-results-queries-list .predictive-search__list-item[aria-selected='true'] .predictive-search__item,
+#predictive-search-results-queries-list .predictive-search__item:hover {
+  border-color: var(--alsb-gold);
+  background: #fbf3e4;
+}
+
+/* Product rows */
+.predictive-search__item--link-with-thumbnail {
+  align-items: center;
+  gap: 1.4rem;
+  border-radius: 1.4rem;
+  padding: 0.8rem 1.2rem !important;
+  transition: background 0.2s var(--alsb-ease);
+}
+
+.predictive-search__list-item[aria-selected='true'] .predictive-search__item--link-with-thumbnail,
+.predictive-search__item--link-with-thumbnail:active {
+  background: #fbf3e4;
+}
+
+.predictive-search__image {
+  width: 6rem !important;
+  height: 6rem !important;
+  flex: 0 0 6rem;
+  padding: 0.4rem;
+  border-radius: 1.2rem;
+  object-fit: contain !important;
+  background: linear-gradient(180deg, #fdfbf7, #f2eadc);
+  mix-blend-mode: multiply;
+}
+
+.predictive-search__item-heading {
+  font-family: var(--alsb-serif) !important;
+  font-size: 1.75rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--alsb-ink);
+}
+
+.predictive-search__item-content .price-item {
+  font-family: var(--alsb-sans);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--alsb-burgundy);
+}
+
+/* Each result set settles in — opacity/transform only, never clipping, so
+   the dropdown stays visible and tappable (see the Phase 3 search fix). */
+.predictive-search__list-item {
+  animation: alsb-result-in 0.42s var(--alsb-ease) both;
+}
+
+#predictive-search-results-products-list .predictive-search__list-item:nth-child(2) { animation-delay: 0.03s; }
+#predictive-search-results-products-list .predictive-search__list-item:nth-child(3) { animation-delay: 0.06s; }
+#predictive-search-results-products-list .predictive-search__list-item:nth-child(4) { animation-delay: 0.09s; }
+#predictive-search-results-products-list .predictive-search__list-item:nth-child(n + 5) { animation-delay: 0.12s; }
+
+@keyframes alsb-result-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.8rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.predictive-search__item--term {
+  min-height: 5.2rem;
+  margin: 0.8rem 2rem 1.6rem;
+  width: calc(100% - 4rem);
+  border-radius: 2.6rem;
+  background: var(--alsb-burgundy) !important;
+  color: #fff6e6 !important;
+  justify-content: center;
+  font-family: var(--alsb-sans);
+  font-size: 1.3rem !important;
+  letter-spacing: 0.04em;
+}
+
+.predictive-search__item--term .svg-wrapper,
+.predictive-search__item--term svg {
+  color: var(--alsb-gold-light);
+}
+
+/* Before typing: real collection shortcuts */
+/* Positioned like Dawn's results panel: a dropdown under the field */
+.alsb-search-start {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 1.6rem 2rem 2rem;
+  border-radius: 0 0 2rem 2rem;
+  background: var(--alsb-ivory);
+  box-shadow: 0 2.4rem 4rem -2.4rem rgba(42, 20, 24, 0.45);
+  animation: alsb-result-in 0.42s var(--alsb-ease) both;
+}
+
+predictive-search[open] .alsb-search-start {
+  display: none;
+}
+
+.alsb-search-start[hidden] {
+  display: none;
+}
+
+.alsb-search-start__label {
+  margin: 0 0 1rem;
+  font-family: var(--alsb-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--alsb-gold);
+}
+
+.alsb-search-start__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.alsb-search-start__chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.6rem;
+  border: 1px solid var(--alsb-hair);
+  border-radius: 2rem;
+  background: #fffdf9;
+  color: var(--alsb-ink);
+  font-family: var(--alsb-sans);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.alsb-search-start__chips a:active,
+.alsb-search-start__chips a:hover {
+  border-color: var(--alsb-gold);
+}
+
+/* ── 3. Reduced motion ─────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  #menu-drawer.als-editorial-drawer .alsb-reveal,
+  .predictive-search__list-item {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  predictive-search[loading]::after {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
