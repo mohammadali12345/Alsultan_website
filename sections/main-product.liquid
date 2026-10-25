@@ -13,6 +13,7 @@
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
   {{ 'section-main-product-premium.css' | asset_url | stylesheet_tag }}
+  {{ 'als-pdp.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
@@ -45,6 +46,7 @@
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-premium-motion.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'als-pdp.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -115,11 +117,20 @@
                     </h2>
                   </a>
                 </div>
-                {%- if product.type != blank -%}
-                  <div class="product-premium__meta">
-                    <span>{{ product.type | escape }}</span>
-                  </div>
-                {%- endif -%}
+                <div class="product-premium__meta">
+                  {%- if product.type != blank -%}
+                    <span class="als-pdp-type">{{ product.type | escape }}</span>
+                  {%- endif -%}
+                  <span
+                    class="als-pdp-avail{% unless product.selected_or_first_available_variant.available %} is-sold-out{% endunless %}"
+                    data-als-avail
+                  >
+                    <span class="als-pdp-avail__dot" aria-hidden="true"></span>
+                    <span data-als-avail-text>
+                      {%- if product.selected_or_first_available_variant.available -%}Available{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                    </span>
+                  </span>
+                </div>
               {%- when 'price' -%}
                 <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                   {%- render 'price',
@@ -128,6 +139,17 @@
                     show_badges: true,
                     price_class: 'price--large'
                   -%}
+                  {%- assign als_variant = product.selected_or_first_available_variant -%}
+                  {%- if als_variant.compare_at_price > als_variant.price -%}
+                    {%- assign als_saving = als_variant.compare_at_price | minus: als_variant.price -%}
+                    <p class="als-pdp-save">
+                      You save {{ als_saving | money }}
+                      <span class="als-pdp-save__pct">
+                        {{- als_saving | times: 100 | divided_by: als_variant.compare_at_price -}}
+                        %</span
+                      >
+                    </p>
+                  {%- endif -%}
                 </div>
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -701,6 +723,8 @@
           {%- endfor -%}
         </section>
 
+        <div class="als-scent" data-als-scent hidden></div>
+
         {%- if product.description != blank -%}
           <div class="product-premium__story" id="ProductStory-{{ section.id }}" data-pdp-section="story">
             <header class="product-premium__story-header">
@@ -749,9 +773,19 @@
     </div>
 
     <div class="product-premium__sticky-bar" hidden>
+      {%- if product.featured_media -%}
+        <div class="als-sticky__thumb" aria-hidden="true">
+          {{ product.featured_media.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+        </div>
+      {%- endif -%}
       <div class="product-premium__sticky-info">
         <p class="product-premium__sticky-title">{{ product.title | escape }}</p>
-        <p class="product-premium__sticky-variant" hidden></p>
+        <p class="als-sticky__line">
+          <span class="als-sticky__price" data-als-sticky-price>
+            {{- product.selected_or_first_available_variant.price | money -}}
+          </span>
+          <span class="product-premium__sticky-variant" hidden></span>
+        </p>
       </div>
       <button type="button" class="product-premium__sticky-atc" data-premium-sticky-atc>
         {{ 'products.product.add_to_cart' | t }}

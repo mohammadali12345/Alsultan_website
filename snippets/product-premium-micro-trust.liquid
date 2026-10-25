@@ -1,23 +1,60 @@
 {% comment %}
-  Micro trust row below purchase controls — site-wide messaging, not product-specific.
+  Purchase assurance below the buy buttons — site-wide facts only.
+  Delivery and shipping wording mirrors the announcement bar and store features;
+  support contact and the 2-day damaged/incorrect window come from the refund policy.
 {% endcomment %}
-<ul class="product-premium__micro-trust" aria-label="Store guarantees">
-  <li class="product-premium__micro-trust-item">
-    <span class="product-premium__micro-trust-icon" aria-hidden="true">
-      {{- 'icon-checkmark.svg' | inline_asset_content -}}
-    </span>
-    <span>Shop with confidence</span>
-  </li>
-  <li class="product-premium__micro-trust-item">
-    <span class="product-premium__micro-trust-icon" aria-hidden="true">
-      {{- 'icon-truck.svg' | inline_asset_content -}}
-    </span>
-    <span>Worldwide shipping</span>
-  </li>
-  <li class="product-premium__micro-trust-item">
-    <span class="product-premium__micro-trust-icon" aria-hidden="true">
-      {{- 'icon-lock.svg' | inline_asset_content -}}
-    </span>
-    <span>Secure checkout</span>
-  </li>
-</ul>
+{%- liquid
+  assign als_wa_number = '96176969882'
+  capture als_wa_text
+    echo 'Hello Al Sultan, I have a question about ' | append: product.title
+  endcapture
+-%}
+<div class="product-premium__micro-trust als-assure" data-als-assure>
+  <ul class="als-assure__grid" aria-label="Purchase assurance">
+    <li class="als-assure__item">
+      <span class="als-assure__icon" aria-hidden="true">
+        {{- 'icon-truck.svg' | inline_asset_content -}}
+      </span>
+      <span class="als-assure__copy">
+        <span class="als-assure__title">Delivery across Lebanon</span>
+        <span class="als-assure__text">Worldwide shipping available</span>
+      </span>
+    </li>
+    <li class="als-assure__item">
+      <span class="als-assure__icon" aria-hidden="true">
+        {{- 'icon-lock.svg' | inline_asset_content -}}
+      </span>
+      <span class="als-assure__copy">
+        <span class="als-assure__title">Secure checkout</span>
+        <span class="als-assure__text">Protected payment at checkout</span>
+      </span>
+    </li>
+    <li class="als-assure__item">
+      <a
+        class="als-assure__link"
+        href="https://wa.me/{{ als_wa_number }}?text={{ als_wa_text | url_encode }}"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="als-assure__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.1 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6v.4c0 .4-.2.7-.5.9-.7.5-1.6.6-2.5.3-2.3-.8-4.1-2.6-4.9-4.9-.3-.9-.2-1.9.5-2.6Z" fill="currentColor"/></svg>
+        </span>
+        <span class="als-assure__copy">
+          <span class="als-assure__title">Help on WhatsApp</span>
+          <span class="als-assure__text">+961 76 969 882</span>
+        </span>
+      </a>
+    </li>
+    <li class="als-assure__item">
+      <a class="als-assure__link" href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">
+        <span class="als-assure__icon" aria-hidden="true">
+          {{- 'icon-checkmark.svg' | inline_asset_content -}}
+        </span>
+        <span class="als-assure__copy">
+          <span class="als-assure__title">Damaged or incorrect?</span>
+          <span class="als-assure__text">Report within 2 days of delivery</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</div>
