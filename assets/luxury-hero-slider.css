@@ -10,6 +10,9 @@
   --luxury-burgundy: #4d1723;
   --luxury-cream: #fffdf9;
   --luxury-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Custom elements default to inline, where overflow: hidden has no effect
+     and the oversized parallax / Ken Burns media widens the page. */
+  display: block;
   position: relative;
   width: 100%;
   overflow: hidden;
