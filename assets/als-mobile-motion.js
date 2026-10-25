@@ -54,6 +54,7 @@
     this.onMove = this.onMove.bind(this);
     this.onUp = this.onUp.bind(this);
     this.onCancel = this.onCancel.bind(this);
+    this.onLostCapture = this.onLostCapture.bind(this);
     this.onClickCapture = this.onClickCapture.bind(this);
     this.onResize = this.onResize.bind(this);
     this.onVisibility = this.onVisibility.bind(this);
@@ -63,7 +64,7 @@
     this.viewport.addEventListener('pointermove', this.onMove);
     this.viewport.addEventListener('pointerup', this.onUp);
     this.viewport.addEventListener('pointercancel', this.onCancel);
-    this.viewport.addEventListener('lostpointercapture', this.onUp);
+    this.viewport.addEventListener('lostpointercapture', this.onLostCapture);
     this.viewport.addEventListener('click', this.onClickCapture, true);
     this.viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -252,6 +253,15 @@
     } else {
       this.release(1500);
     }
+  };
+
+  // Taking capture for a drag makes the touched card lose its implicit
+  // capture, and that event bubbles here. Only the viewport's own loss of
+  // capture means the finger is gone; anything else would end every drag a
+  // few pixels in and leave the rail coasting on its own.
+  DriftRail.prototype.onLostCapture = function (e) {
+    if (e.target !== this.viewport) return;
+    this.onUp(e);
   };
 
   DriftRail.prototype.onCancel = function () {

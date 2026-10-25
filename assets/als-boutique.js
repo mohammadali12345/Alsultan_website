@@ -162,6 +162,39 @@
     }
     input.addEventListener('input', sync);
     sync();
+
+    fitResultsToViewport(modalSearch);
+  }
+
+  // Dawn caps the results at innerHeight minus the header, measured once.
+  // A phone keyboard covers the page without changing innerHeight, so the
+  // results under it never overflow and can't be scrolled to. Size them to
+  // the visible viewport instead, and keep that current as the keyboard
+  // opens and closes.
+  function fitResultsToViewport(search) {
+    var vv = window.visualViewport;
+
+    function results() {
+      return search.querySelector('.predictive-search');
+    }
+
+    function fit() {
+      var panel = results();
+      if (!panel || !search.hasAttribute('open')) return;
+      var visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      var room = Math.floor(visibleBottom - panel.getBoundingClientRect().top - 8);
+      if (room > 120) panel.style.maxHeight = room + 'px';
+    }
+
+    if (vv) {
+      vv.addEventListener('resize', fit);
+      vv.addEventListener('scroll', fit);
+    }
+    window.addEventListener('resize', fit);
+    // Dawn writes its own max-height when it opens; correct it right after.
+    new MutationObserver(function () {
+      requestAnimationFrame(fit);
+    }).observe(search, { attributes: true, attributeFilter: ['open'], childList: true, subtree: true });
   }
 
   /* ── 3. Cart drawer ────────────────────────────────────────────────── */

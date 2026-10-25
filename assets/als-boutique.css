@@ -17,16 +17,43 @@
   --alsb-sans: var(--als-font-body, 'Poppins', system-ui, sans-serif);
 }
 
+/* ── 0. Horizontal stability ───────────────────────────────────────────── */
+
+/* iOS Safari zooms into any form field under 16px when it's focused, and
+   the zoomed page then slides sideways under the finger. These fields were
+   14–15.4px (newsletter email, sort menus, quantity, account and contact
+   forms); 16px stops the zoom without disabling pinch-zoom. The search
+   field is already larger and keeps its size. */
+@media screen and (max-width: 989px) {
+  .field__input:not(.search__input),
+  .select__select,
+  .facet-filters__sort,
+  .quantity__input,
+  .customer input:not([type='checkbox']):not([type='radio']):not([type='submit']),
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* ── 1. Boutique menu ──────────────────────────────────────────────────── */
 
+
 @media screen and (max-width: 989px) {
-  /* Dawn lays this out as a 2-row grid (menu, utility links); with the
-     search pill and shop blocks added it must be a scrolling column. */
+  /* With the search pill and shop blocks added, the whole column is the one
+     scroller. section-header.css makes this container overflow: hidden and
+     scrolls only the link list inside it; with the extra blocks that left
+     everything below the fold unreachable. One scroller, contained so the
+     page behind never moves, vertical pans only. */
   #menu-drawer[data-alsb-menu] .menu-drawer__navigation-container {
     display: flex !important;
     flex-direction: column;
-    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   /* The theme sets flex: 1 1 auto + overflow hidden here, which lets the
@@ -37,8 +64,19 @@
     padding-top: 0.4rem;
   }
 
+  /* Size to the visible viewport, so mobile toolbars never cover the foot
+     of the menu (Dawn measures innerHeight once, at open). */
+  @supports (height: 100dvh) {
+    #menu-drawer[data-alsb-menu] {
+      height: calc(100dvh - var(--header-bottom-position, 0px)) !important;
+    }
+  }
+
+  /* Account and social links stay reachable at the foot of the column */
   #menu-drawer[data-alsb-menu] .menu-drawer__utility-links {
     margin-top: auto;
+    position: sticky !important;
+    bottom: 0;
   }
 
   #menu-drawer.als-editorial-drawer .menu-drawer__navigation .menu-drawer__menu-item:has(.als-nav-idx) {
@@ -309,6 +347,25 @@ predictive-search[loading]::after {
 .predictive-search {
   background: var(--alsb-ivory);
   border-radius: 0 0 2rem 2rem;
+}
+
+/* Results scroll on their own (height set from the visible viewport in
+   als-boutique.js); the page behind never takes the gesture. */
+.search-modal .predictive-search {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: 1.4rem;
+  padding-bottom: max(1.2rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Chat widgets sit at z-index 1e6 and would cover open search or menu */
+body:has(details-modal.header__search details[open]) :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container),
+body:has(header-drawer details[open]) :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .predictive-search__heading {
@@ -750,9 +807,20 @@ cart-drawer .drawer__inner-empty .button::after {
   mix-blend-mode: multiply;
 }
 
-.product-card-wrapper .card__media img {
+/* The bottle's box is inset inside the frame by layout, not by padding on
+   an object-fit image (how padding and object-position combine has varied
+   between engines, which can push the bottle off-centre). Equal top and
+   bottom space, centred; percentages of the frame (width 1, height 1.14). */
+.product-card-wrapper .card__media .media > img {
+  position: absolute !important;
+  top: 8% !important;
+  left: 10% !important;
+  width: 80% !important;
+  height: 84% !important;
+  max-width: none;
+  padding: 0 !important;
   object-fit: contain !important;
-  padding: 8% 10% 10%;
+  object-position: 50% 50% !important;
 }
 
 /* Readable type: the shared card CSS sizes assume 16px rem; theme rem is 10px */
@@ -799,6 +867,28 @@ cart-drawer .drawer__inner-empty .button::after {
 
 .product-card-wrapper .card__inner > .card__content > .card__information::after {
   font-size: 0.9rem;
+}
+
+/* Homepage rails (Best Sellers, Original Package / Refill): the frames were
+   pure #fff (als-product-cards.css) on the ivory page, so every product sat
+   in a white box. Same warm frame as the grid cards; the photo layer
+   multiplies into it so white and near-white studio backgrounds take the
+   frame's tone. The blend sits on the inner layer because the drift
+   parallax makes it its own stacking context (blending the <img> inside it
+   would only blend against transparency). Colours of the bottles are
+   untouched: multiply leaves anything darker than the frame as it is. */
+.pc__product-media,
+.cg__product-media {
+  background:
+    radial-gradient(70% 55% at 50% 58%, rgba(226, 189, 111, 0.16), transparent 70%),
+    linear-gradient(180deg, #fdfbf7, #f4ede1) !important;
+  border-radius: 1.4rem;
+}
+
+.pc__product-media-inner,
+.cg__product-media-inner {
+  background: transparent !important;
+  mix-blend-mode: multiply;
 }
 
 /* Whole card = one link. Dawn stretches the title link's ::after over .card,
