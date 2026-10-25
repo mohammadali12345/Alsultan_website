@@ -16,6 +16,10 @@
     return n;
   }
 
+  // The Create Your Perfume builder stays hidden: never echo its link into
+  // tiles, search shortcuts or cart suggestions, even if the menu carries it.
+  var HIDDEN_LINK = /create-your(-own)?-perfume/i;
+
   /* Real menu data, read from the rendered drawer */
   function menuData() {
     var drawer = document.getElementById('menu-drawer');
@@ -40,7 +44,10 @@
         }
       });
     });
-    return { shop: shop, houses: houses };
+    function visible(l) {
+      return !HIDDEN_LINK.test(l.href || '');
+    }
+    return { shop: shop.filter(visible), houses: houses.filter(visible) };
   }
 
   /* ── 1. Boutique menu ──────────────────────────────────────────────── */

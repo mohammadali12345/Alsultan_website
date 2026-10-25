@@ -801,6 +801,87 @@ cart-drawer .drawer__inner-empty .button::after {
   font-size: 0.9rem;
 }
 
+/* Whole card = one link. Dawn stretches the title link's ::after over .card,
+   but the shared card CSS (position: relative) and the reveal motion
+   (translateY(0)) each made the info block the overlay's containing block,
+   leaving the image unclickable. Action icons (z-index 3) stay above the
+   overlay (z-index 1). */
+.product-card-wrapper.als-card-revealed .card > .card__content,
+.product-card-wrapper .card > .card__content {
+  position: static !important;
+  transform: none !important;
+}
+
+/* Dawn sizes the overlay from --border-width, which some sections (the PDP
+   rail) leave undefined, collapsing it to nothing: pin it to the card. */
+.product-card-wrapper .card > .card__content .card__heading a::after {
+  content: '';
+  position: absolute;
+  inset: 0 !important;
+  z-index: 1;
+}
+
+/* Same trap on the PDP rail, whose reveal moves the title itself */
+.product-card-wrapper .card > .card__content .card__heading,
+.product-card-wrapper .card > .card__content .card__information {
+  transform: none !important;
+}
+
+/* The reveal's clip-path makes .card__inner its own layer, which would sink
+   the action icons under the overlay: lift the layer but let taps through
+   everywhere except the buttons. */
+.product-card-wrapper .card__inner {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The icons only show on hover, so they only take clicks while shown: on
+   touch screens an invisible button would swallow taps meant for the card. */
+.product-card-wrapper .card__action-icons:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .product-card-wrapper:hover .card__inner .card__action-icons,
+  .product-card-wrapper:hover .card__inner .card__action-icons * {
+    pointer-events: auto;
+  }
+}
+
+.product-card-wrapper .card__inner .card__action-icons:focus-within,
+.product-card-wrapper .card__inner .card__action-icons:focus-within * {
+  pointer-events: auto;
+}
+
+.product-card-wrapper .card {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.product-card-wrapper .card__media {
+  transition:
+    box-shadow 0.4s var(--alsb-ease),
+    transform 0.25s var(--alsb-ease);
+}
+
+.product-card-wrapper:has(.card > .card__content .full-unstyled-link:focus-visible) .card__media {
+  outline: 2px solid rgba(200, 149, 42, 0.85);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .product-card-wrapper:hover .card__media {
+    box-shadow:
+      0 1.4rem 3rem -2rem rgba(74, 21, 32, 0.32),
+      inset 0 0 0 1px rgba(200, 149, 42, 0.32);
+  }
+
+  .product-card-wrapper:hover .card > .card__content .card__heading {
+    color: var(--alsb-burgundy);
+  }
+}
+
 /* Touch: a soft press instead of hover lift */
 @media (hover: none) {
   .product-card-wrapper:hover {
