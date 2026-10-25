@@ -715,7 +715,109 @@ cart-drawer .drawer__inner-empty .button::after {
   text-decoration: none;
 }
 
-/* ── 4. Reduced motion ─────────────────────────────────────────────────── */
+/* ── 4. Shared product cards (Stage 4 consistency) ──────────────────────── */
+
+/* Fix the doubled ratio (shared card CSS adds padding-top:125% on top of
+   Dawn's padding-bottom) and pin the inner overlay so frames stay compact. */
+.product-card-wrapper .card__inner.ratio {
+  aspect-ratio: 1 / 1.14;
+  height: auto !important;
+}
+
+.product-card-wrapper .card__inner.ratio::before {
+  display: none !important;
+}
+
+.product-card-wrapper .card__inner > .card__content {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+.product-card-wrapper {
+  border-radius: 1.8rem;
+  background: transparent;
+}
+
+.product-card-wrapper .card__media {
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(70% 55% at 50% 58%, rgba(226, 189, 111, 0.16), transparent 70%),
+    linear-gradient(180deg, #fdfbf7, #f4ede1) !important;
+}
+
+/* Bottles: always fully visible, white photo backgrounds melt into the frame */
+.product-card-wrapper .card__media .media {
+  mix-blend-mode: multiply;
+}
+
+.product-card-wrapper .card__media img {
+  object-fit: contain !important;
+  padding: 8% 10% 10%;
+}
+
+/* Readable type: the shared card CSS sizes assume 16px rem; theme rem is 10px */
+.product-card-wrapper .card > .card__content .card__heading,
+.product-card-wrapper .card > .card__content .card__heading.h5 {
+  font-size: clamp(1.55rem, 4.2vw, 1.8rem) !important;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.product-card-wrapper .card > .card__content .caption-with-letter-spacing {
+  font-size: 1rem !important;
+  letter-spacing: 0.22em;
+}
+
+.product-card-wrapper .price__regular .price-item--regular,
+.product-card-wrapper .price__sale .price-item--sale {
+  font-family: var(--alsb-sans) !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  color: var(--alsb-burgundy) !important;
+}
+
+.product-card-wrapper .price__sale .price-item--regular {
+  font-size: 1.15rem !important;
+}
+
+.product-card-wrapper .card-information {
+  padding: 0.4rem 0 0.4rem;
+}
+
+.product-card-wrapper .card > .card__content .card__information {
+  padding-top: 1.2rem;
+}
+
+.product-card-wrapper .card__badge .badge {
+  border-radius: 2rem;
+  font-family: var(--alsb-sans);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+}
+
+.product-card-wrapper .card__inner > .card__content > .card__information::after {
+  font-size: 0.9rem;
+}
+
+/* Touch: a soft press instead of hover lift */
+@media (hover: none) {
+  .product-card-wrapper:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .product-card-wrapper:active .card__media {
+    transform: scale(0.98);
+  }
+
+  .product-card-wrapper .card__media {
+    transition: transform 0.25s var(--alsb-ease);
+  }
+}
+
+/* ── 5. Reduced motion ─────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   #menu-drawer.als-editorial-drawer .alsb-reveal,

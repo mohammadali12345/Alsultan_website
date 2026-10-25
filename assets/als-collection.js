@@ -202,7 +202,7 @@
 
   function initMore(section) {
     var more = section.querySelector('[data-als-col-more]');
-    var grid = section.querySelector('#product-grid');
+    var grid = section.querySelector('ul.product-grid');
     if (!more || !grid || more.dataset.alsReady) return;
     more.dataset.alsReady = 'true';
     section.classList.add('als-col-progressive');
@@ -228,7 +228,7 @@
         })
         .then(function (html) {
           var doc = new DOMParser().parseFromString(html, 'text/html');
-          var incoming = Array.prototype.slice.call(doc.querySelectorAll('#product-grid > li'));
+          var incoming = Array.prototype.slice.call(doc.querySelectorAll('ul.product-grid > li'));
           var nextMore = doc.querySelector('[data-als-col-more]');
           var added = incoming.map(function (li) {
             var node = document.importNode(li, true);
@@ -264,8 +264,9 @@
   /* ── Boot / re-boot after Shopify filter re-renders ─────────────────── */
 
   function initGrid(section) {
-    var grid = section.querySelector('#product-grid');
-    if (grid && grid.tagName === 'UL') {
+    // Collections: #product-grid is the <ul>; search: it wraps the <ul>
+    var grid = section.querySelector('ul.product-grid');
+    if (grid) {
       prepareCards(grid, Array.prototype.slice.call(grid.children));
     }
     initMore(section);

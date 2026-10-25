@@ -374,108 +374,11 @@
   --grid-desktop-vertical-spacing: 3.6rem;
 }
 
-/* Fix the doubled ratio (shared card CSS adds padding-top:125% on top of
-   Dawn's padding-bottom) and pin the inner overlay so frames stay compact. */
-.als-col .product-card-wrapper .card__inner.ratio {
-  aspect-ratio: 1 / 1.14;
-  height: auto !important;
-}
-
-.als-col .product-card-wrapper .card__inner.ratio::before {
-  display: none !important;
-}
-
-.als-col .product-card-wrapper .card__inner > .card__content {
-  position: absolute !important;
-  inset: 0 !important;
-}
-
-.als-col .product-card-wrapper {
-  border-radius: 1.8rem;
-  background: transparent;
-}
-
-.als-col .product-card-wrapper .card__media {
-  border-radius: 1.8rem;
-  background:
-    radial-gradient(70% 55% at 50% 58%, rgba(226, 189, 111, 0.16), transparent 70%),
-    linear-gradient(180deg, #fdfbf7, #f4ede1) !important;
-}
-
-/* Bottles: always fully visible, white photo backgrounds melt into the frame */
-.als-col .product-card-wrapper .card__media .media {
-  mix-blend-mode: multiply;
-}
-
-.als-col .product-card-wrapper .card__media img {
-  object-fit: contain !important;
-  padding: 8% 10% 10%;
-}
-
-/* Readable type: the shared card CSS sizes assume 16px rem; theme rem is 10px */
-.als-col .product-card-wrapper .card > .card__content .card__heading,
-.als-col .product-card-wrapper .card > .card__content .card__heading.h5 {
-  font-size: clamp(1.55rem, 4.2vw, 1.8rem) !important;
-  line-height: 1.25;
-  font-weight: 400;
-}
-
-.als-col .product-card-wrapper .card > .card__content .caption-with-letter-spacing {
-  font-size: 1rem !important;
-  letter-spacing: 0.22em;
-}
-
-.als-col .product-card-wrapper .price__regular .price-item--regular,
-.als-col .product-card-wrapper .price__sale .price-item--sale {
-  font-family: var(--alsc-sans) !important;
-  font-size: 1.35rem !important;
-  font-weight: 600 !important;
-  color: var(--alsc-burgundy) !important;
-}
-
-.als-col .product-card-wrapper .price__sale .price-item--regular {
-  font-size: 1.15rem !important;
-}
-
-.als-col .product-card-wrapper .card-information {
-  padding: 0.4rem 0 0.4rem;
-}
-
-.als-col .product-card-wrapper .card > .card__content .card__information {
-  padding-top: 1.2rem;
-}
-
-.als-col .product-card-wrapper .card__badge .badge {
-  border-radius: 2rem;
-  font-family: var(--alsc-sans);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.4rem 1rem;
-}
-
-.als-col .product-card-wrapper .card__inner > .card__content > .card__information::after {
-  font-size: 0.9rem;
-}
-
-/* Touch: a soft press instead of hover lift */
-@media (hover: none) {
-  .als-col .product-card-wrapper:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .als-col .product-card-wrapper:active .card__media {
-    transform: scale(0.98);
-  }
-
-  .als-col .product-card-wrapper .card__media {
-    transition: transform 0.25s var(--alsc-ease);
-  }
-}
+/* Shared card fixes (ratio, frames, readable type, touch press) live in
+   als-boutique.css so every product grid gets them. */
 
 /* Grid entrance: rises once as cards first come into view */
-.als-col-motion #product-grid > .als-col-card {
+.als-col-motion .als-col-card {
   opacity: 0;
   transform: translate3d(0, 2.4rem, 0) scale(0.98);
   transition:
@@ -484,7 +387,7 @@
   transition-delay: calc(var(--col, 0) * 80ms);
 }
 
-.als-col-motion #product-grid > .als-col-card.is-in {
+.als-col-motion .als-col-card.is-in {
   opacity: 1;
   transform: none;
 }
@@ -659,12 +562,30 @@
   text-transform: uppercase;
 }
 
+/* Search results page shares the collection grid language */
+.als-search .template-search__header h1 {
+  font-family: var(--alsc-serif);
+  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  font-weight: 500;
+  color: var(--alsc-burgundy);
+}
+
+.als-search .template-search__search .field {
+  border-radius: 2.6rem;
+}
+
+.als-search .template-search__search .field::after,
+.als-search .template-search__search .field::before,
+.als-search .template-search__search .field__input {
+  border-radius: 2.6rem !important;
+}
+
 /* ── 6. Reduced motion ─────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   .als-col-banner .collection-banner__bg-image,
   .als-col-ready .als-col-head > *,
-  .als-col-motion #product-grid > .als-col-card {
+  .als-col-motion .als-col-card {
     animation: none !important;
     transition: none !important;
     transform: none !important;
