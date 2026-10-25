@@ -1,6 +1,8 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'als-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'als-collection.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -36,8 +38,15 @@
   }
 {%- endstyle -%}
 
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} als-col" data-als-col>
   {%- paginate collection.products by section.settings.products_per_page -%}
+    <div
+      class="als-col-discover page-width"
+      data-als-col-discover
+      data-currency="{{ cart.currency.iso_code }}"
+      data-symbol="{{ cart.currency.symbol | escape }}"
+      hidden
+    ></div>
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
@@ -183,6 +192,27 @@
             </ul>
 
             {%- if paginate.pages > 1 -%}
+              {%- assign als_shown = paginate.current_offset | plus: collection.products.size -%}
+              <div
+                class="als-col-more"
+                data-als-col-more
+                data-next="{% if paginate.next %}{{ paginate.next.url }}{% endif %}"
+                data-shown="{{ als_shown }}"
+                data-total="{{ paginate.items }}"
+                hidden
+              >
+                <p class="als-col-more__label">
+                  Showing <span data-als-shown>{{ als_shown }}</span> of {{ paginate.items }}
+                </p>
+                <div class="als-col-more__bar" aria-hidden="true">
+                  <span style="--p: {{ als_shown | times: 100 | divided_by: paginate.items }}%"></span>
+                </div>
+                {%- if paginate.next -%}
+                  <button type="button" class="als-col-more__btn" data-als-col-load>
+                    <span>Discover more</span>
+                  </button>
+                {%- endif -%}
+              </div>
               {% render 'pagination', paginate: paginate, anchor: '' %}
             {%- endif -%}
           </div>

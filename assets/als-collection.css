@@ -1,0 +1,678 @@
+/* ==========================================================================
+   AL SULTAN — Collection pages, Phase 5 · Stage 1
+   Editorial header, discovery chips, refined grid, progressive loading.
+   ========================================================================== */
+
+:root {
+  --alsc-burgundy: #4d1723;
+  --alsc-gold: #c8952a;
+  --alsc-gold-light: #e2bd6f;
+  --alsc-ivory: #faf8f3;
+  --alsc-ink: #2a1418;
+  --alsc-muted: #6f625f;
+  --alsc-hair: rgba(77, 23, 35, 0.12);
+  --alsc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --alsc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --alsc-serif: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  --alsc-sans: var(--als-font-body, 'Poppins', system-ui, sans-serif);
+}
+
+/* ── 1. Editorial header ───────────────────────────────────────────────── */
+
+.als-col-banner {
+  isolation: isolate;
+}
+
+.als-col-banner .collection-banner__bg-image {
+  transform: scale(calc(1.06 - var(--alsc-in, 1) * 0.06)) translate3d(0, calc(var(--alsc-scroll, 0) * 3rem), 0);
+  transform-origin: 50% 40%;
+  transition: transform 1.6s var(--alsc-ease);
+  will-change: transform;
+}
+
+/* Soft ivory fade into the page so the header and grid read as one */
+.als-col-banner::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(250, 248, 243, 0), var(--alsc-ivory));
+}
+
+.als-col-head {
+  z-index: 2 !important;
+}
+
+/* Legibility over photography: a soft ivory wash behind the header copy */
+.als-col-banner:not(.als-col-banner--plain)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(90% 75% at 50% 18%, rgba(250, 248, 243, 0.82), rgba(250, 248, 243, 0.45) 55%, transparent 80%);
+}
+
+@media screen and (max-width: 749px) {
+  .als-col-banner:not(.als-col-banner--plain) {
+    align-items: flex-start !important;
+  }
+
+  .als-col-banner:not(.als-col-banner--plain) .collection-banner__content {
+    padding-top: 3.2rem;
+  }
+}
+
+.als-col-head__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0 0 1.2rem;
+  font-family: var(--alsc-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--alsc-gold);
+}
+
+.als-col-head__eyebrow::before,
+.als-col-head__eyebrow::after {
+  content: '';
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.als-col-banner .als-col-head__title {
+  font-family: var(--alsc-serif) !important;
+  font-size: clamp(4rem, 12vw, 7.2rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.005em !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+
+.als-col-head__count {
+  margin: 1.2rem 0 0;
+  font-family: var(--alsc-sans);
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.als-col-banner .collection-banner__breadcrumbs {
+  font-family: var(--alsc-sans);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  margin-top: 1.4rem;
+}
+
+.als-col-banner .collection-banner__description {
+  font-family: var(--alsc-sans);
+  font-size: 1.4rem;
+  line-height: 1.7;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Collections without a banner image: a quiet ivory editorial header
+   instead of a large empty grey block. */
+.als-col-banner--plain {
+  min-height: 0 !important;
+  background:
+    radial-gradient(80% 120% at 50% 0%, rgba(200, 149, 42, 0.12), transparent 70%),
+    var(--alsc-ivory) !important;
+}
+
+.als-col-banner--plain .collection-banner__placeholder {
+  display: none;
+}
+
+.als-col-banner--plain .collection-banner__content {
+  padding: clamp(4.4rem, 12vw, 8rem) 2rem clamp(3.2rem, 8vw, 5.6rem);
+  color: var(--alsc-burgundy) !important;
+}
+
+.als-col-banner--plain .als-col-head__title {
+  color: var(--alsc-burgundy) !important;
+}
+
+/* Entrance */
+.als-col-ready .als-col-head > * {
+  animation: alsc-rise 0.9s var(--alsc-ease) both;
+}
+
+.als-col-ready .als-col-head > *:nth-child(2) { animation-delay: 0.08s; }
+.als-col-ready .als-col-head > *:nth-child(3) { animation-delay: 0.16s; }
+.als-col-ready .als-col-head > *:nth-child(4) { animation-delay: 0.22s; }
+.als-col-ready .als-col-head > *:nth-child(5) { animation-delay: 0.28s; }
+
+@keyframes alsc-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 2. Discovery chips (real collections + Shopify price filter) ──────── */
+
+.als-col-discover {
+  margin: 0 auto;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.als-col-discover__label {
+  margin: 0 0 1rem;
+  font-family: var(--alsc-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--alsc-muted);
+}
+
+.als-col-discover__rail {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0 calc(-1 * max(1.5rem, env(safe-area-inset-left, 0px)));
+  padding: 0.2rem max(1.5rem, env(safe-area-inset-left, 0px)) 1.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(1.5rem, env(safe-area-inset-left, 0px));
+  overscroll-behavior-x: contain;
+}
+
+.als-col-discover__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.als-col-discover__group {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.als-col-discover__group + .als-col-discover__group::before {
+  content: '';
+  width: 1px;
+  height: 2.4rem;
+  margin: 0 0.4rem;
+  background: var(--alsc-hair);
+}
+
+.als-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4rem;
+  padding: 0 1.6rem;
+  border: 1px solid var(--alsc-hair);
+  border-radius: 2rem;
+  background: #fffdf9;
+  color: var(--alsc-ink);
+  font-family: var(--alsc-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  scroll-snap-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.25s var(--alsc-ease),
+    border-color 0.25s var(--alsc-ease),
+    color 0.25s var(--alsc-ease),
+    transform 0.3s var(--alsc-spring);
+}
+
+.als-chip:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .als-chip:hover {
+    border-color: var(--alsc-gold);
+  }
+}
+
+.als-chip[aria-pressed='true'],
+.als-chip[aria-current='page'] {
+  background: var(--alsc-burgundy);
+  border-color: var(--alsc-burgundy);
+  color: #fff6e6;
+}
+
+.als-chip[aria-pressed='true']::after {
+  content: '×';
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.als-chip:focus-visible {
+  outline: 2px solid var(--alsc-gold);
+  outline-offset: 2px;
+}
+
+/* ── 3. Toolbar: filter & sort, sticky on mobile ───────────────────────── */
+
+@media screen and (max-width: 989px) {
+  .als-col .mobile-facets__wrapper {
+    position: sticky;
+    top: calc(var(--header-height, 6rem) + 0.4rem);
+    z-index: 4;
+  }
+
+  .als-col .facets-container {
+    position: static;
+  }
+}
+
+.als-col .mobile-facets__open {
+  min-height: 4.4rem;
+  padding: 0 1.8rem;
+  border: 1px solid var(--alsc-hair);
+  border-radius: 2.4rem;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0.8rem 2rem -1.4rem rgba(42, 20, 24, 0.5);
+  color: var(--alsc-burgundy);
+  font-family: var(--alsc-sans);
+  font-size: 1.25rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.als-col .mobile-facets__open .icon,
+.als-col .mobile-facets__open svg {
+  color: var(--alsc-gold);
+}
+
+.als-col .product-count__text,
+.als-col .product-count-vertical {
+  font-family: var(--alsc-sans);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--alsc-muted);
+}
+
+.als-col .facet-filters__sort,
+.als-col .facets__summary {
+  font-family: var(--alsc-sans);
+}
+
+/* Mobile filter drawer */
+.als-col .mobile-facets__inner {
+  background: var(--alsc-ivory);
+  box-shadow: -2rem 0 4rem -2rem rgba(42, 20, 24, 0.35);
+}
+
+.als-col .mobile-facets__header {
+  border-bottom: 1px solid var(--alsc-hair);
+}
+
+.als-col .mobile-facets__heading {
+  font-family: var(--alsc-serif);
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--alsc-burgundy);
+}
+
+.als-col .mobile-facets__summary,
+.als-col .mobile-facets__label {
+  font-family: var(--alsc-sans);
+  font-size: 1.4rem;
+  min-height: 4.8rem;
+}
+
+.als-col .mobile-facets__footer {
+  background: var(--alsc-ivory);
+  border-top: 1px solid var(--alsc-hair);
+  padding-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+}
+
+.als-col .mobile-facets__footer .button {
+  border-radius: 1.4rem;
+  min-height: 4.8rem;
+}
+
+.als-col .mobile-facets__footer .button:not(.button--secondary) {
+  background: var(--alsc-burgundy);
+}
+
+.als-col .active-facets__button-inner {
+  border-radius: 2rem;
+  border-color: var(--alsc-hair);
+  background: #fffdf9;
+  font-family: var(--alsc-sans);
+}
+
+/* ── 4. Product grid & cards ───────────────────────────────────────────── */
+
+/* Dawn sizes grid items from these variables, so set them rather than gap */
+.als-col #product-grid {
+  --grid-mobile-horizontal-spacing: 1.2rem;
+  --grid-desktop-horizontal-spacing: 2.4rem;
+  --grid-mobile-vertical-spacing: 2.4rem;
+  --grid-desktop-vertical-spacing: 3.6rem;
+}
+
+/* Fix the doubled ratio (shared card CSS adds padding-top:125% on top of
+   Dawn's padding-bottom) and pin the inner overlay so frames stay compact. */
+.als-col .product-card-wrapper .card__inner.ratio {
+  aspect-ratio: 1 / 1.14;
+  height: auto !important;
+}
+
+.als-col .product-card-wrapper .card__inner.ratio::before {
+  display: none !important;
+}
+
+.als-col .product-card-wrapper .card__inner > .card__content {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+.als-col .product-card-wrapper {
+  border-radius: 1.8rem;
+  background: transparent;
+}
+
+.als-col .product-card-wrapper .card__media {
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(70% 55% at 50% 58%, rgba(226, 189, 111, 0.16), transparent 70%),
+    linear-gradient(180deg, #fdfbf7, #f4ede1) !important;
+}
+
+/* Bottles: always fully visible, white photo backgrounds melt into the frame */
+.als-col .product-card-wrapper .card__media .media {
+  mix-blend-mode: multiply;
+}
+
+.als-col .product-card-wrapper .card__media img {
+  object-fit: contain !important;
+  padding: 8% 10% 10%;
+}
+
+/* Readable type: the shared card CSS sizes assume 16px rem; theme rem is 10px */
+.als-col .product-card-wrapper .card > .card__content .card__heading,
+.als-col .product-card-wrapper .card > .card__content .card__heading.h5 {
+  font-size: clamp(1.55rem, 4.2vw, 1.8rem) !important;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.als-col .product-card-wrapper .card > .card__content .caption-with-letter-spacing {
+  font-size: 1rem !important;
+  letter-spacing: 0.22em;
+}
+
+.als-col .product-card-wrapper .price__regular .price-item--regular,
+.als-col .product-card-wrapper .price__sale .price-item--sale {
+  font-family: var(--alsc-sans) !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  color: var(--alsc-burgundy) !important;
+}
+
+.als-col .product-card-wrapper .price__sale .price-item--regular {
+  font-size: 1.15rem !important;
+}
+
+.als-col .product-card-wrapper .card-information {
+  padding: 0.4rem 0 0.4rem;
+}
+
+.als-col .product-card-wrapper .card > .card__content .card__information {
+  padding-top: 1.2rem;
+}
+
+.als-col .product-card-wrapper .card__badge .badge {
+  border-radius: 2rem;
+  font-family: var(--alsc-sans);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+}
+
+.als-col .product-card-wrapper .card__inner > .card__content > .card__information::after {
+  font-size: 0.9rem;
+}
+
+/* Touch: a soft press instead of hover lift */
+@media (hover: none) {
+  .als-col .product-card-wrapper:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .als-col .product-card-wrapper:active .card__media {
+    transform: scale(0.98);
+  }
+
+  .als-col .product-card-wrapper .card__media {
+    transition: transform 0.25s var(--alsc-ease);
+  }
+}
+
+/* Grid entrance: rises once as cards first come into view */
+.als-col-motion #product-grid > .als-col-card {
+  opacity: 0;
+  transform: translate3d(0, 2.4rem, 0) scale(0.98);
+  transition:
+    opacity 0.7s var(--alsc-ease),
+    transform 0.9s var(--alsc-ease);
+  transition-delay: calc(var(--col, 0) * 80ms);
+}
+
+.als-col-motion #product-grid > .als-col-card.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dawn's own scroll-trigger animation would double up with ours */
+.als-col #product-grid > .grid__item.scroll-trigger {
+  animation: none !important;
+}
+
+/* ── 5. Loading, progress and empty states ─────────────────────────────── */
+
+.als-col .collection .loading-overlay {
+  background: rgba(250, 248, 243, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.als-col .collection.loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  height: 2px;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, var(--alsc-gold), transparent);
+  animation: alsc-thread 1s linear infinite;
+}
+
+.als-col .collection {
+  position: relative;
+}
+
+@keyframes alsc-thread {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+.als-col-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin: clamp(3.2rem, 8vw, 5.6rem) auto 0;
+  max-width: 32rem;
+  text-align: center;
+}
+
+.als-col-more__label {
+  margin: 0;
+  font-family: var(--alsc-sans);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--alsc-muted);
+}
+
+.als-col-more__bar {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--alsc-hair);
+  overflow: hidden;
+}
+
+.als-col-more__bar span {
+  display: block;
+  height: 100%;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, var(--alsc-gold-light), var(--alsc-gold));
+  transition: width 0.8s var(--alsc-ease);
+}
+
+.als-col-more__btn {
+  position: relative;
+  overflow: hidden;
+  min-height: 5rem;
+  min-width: 22rem;
+  margin-top: 0.8rem;
+  padding: 0 3.2rem;
+  border: 1px solid var(--alsc-burgundy);
+  border-radius: 2.6rem;
+  background: transparent;
+  color: var(--alsc-burgundy);
+  font-family: var(--alsc-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.3s var(--alsc-ease),
+    color 0.3s var(--alsc-ease),
+    transform 0.3s var(--alsc-spring);
+}
+
+@media (hover: hover) {
+  .als-col-more__btn:hover {
+    background: var(--alsc-burgundy);
+    color: #fff6e6;
+  }
+}
+
+.als-col-more__btn:active {
+  transform: scale(0.97);
+}
+
+.als-col-more__btn[aria-busy='true'] {
+  pointer-events: none;
+  color: transparent;
+}
+
+.als-col-more__btn[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(77, 23, 35, 0.2);
+  border-top-color: var(--alsc-burgundy);
+  animation: alsc-spin 0.8s linear infinite;
+}
+
+@keyframes alsc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* With progressive loading active, the numbered pagination stays in the
+   markup (search engines, no-JS) but is visually replaced. */
+.als-col-progressive .pagination-wrapper {
+  display: none;
+}
+
+.als-col .collection--empty .title-wrapper {
+  padding: clamp(4rem, 12vw, 8rem) 0;
+}
+
+.als-col .collection--empty .title {
+  font-family: var(--alsc-serif);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--alsc-burgundy);
+}
+
+.als-col .collection--empty .title::before {
+  content: '';
+  display: block;
+  width: 4.8rem;
+  height: 4.8rem;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 149, 42, 0.5);
+  background: radial-gradient(circle, rgba(200, 149, 42, 0.22), transparent 70%);
+}
+
+.als-col .collection--empty .title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  margin-top: 1.6rem;
+  padding: 0 2.4rem;
+  border-radius: 2.4rem;
+  background: var(--alsc-burgundy);
+  color: #fff6e6;
+  font-family: var(--alsc-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* ── 6. Reduced motion ─────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .als-col-banner .collection-banner__bg-image,
+  .als-col-ready .als-col-head > *,
+  .als-col-motion #product-grid > .als-col-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .als-col .collection.loading::before {
+    animation: none;
+    width: 100%;
+  }
+}
