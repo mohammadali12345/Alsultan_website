@@ -485,11 +485,243 @@ predictive-search[open] .alsb-search-start {
   border-color: var(--alsb-gold);
 }
 
-/* ── 3. Reduced motion ─────────────────────────────────────────────────── */
+/* ── 3. Cart drawer (Stage 3) — layered on cart-premium.css ────────────── */
+
+/* Chat widgets never float over the open cart */
+body:has(cart-drawer.active) #carthike-chat-button-container,
+body:has(cart-drawer.active) #carthike-share-button-container,
+body:has(cart-drawer.active) .wa-popup-container,
+body:has(cart-drawer.active) .whatsapp-widget-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+cart-drawer .drawer__heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--alsb-serif) !important;
+  font-size: clamp(2.6rem, 7vw, 3rem) !important;
+  font-weight: 500 !important;
+  color: var(--alsb-burgundy);
+}
+
+.alsb-cart-count {
+  font-family: var(--alsb-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--alsb-gold);
+}
+
+cart-drawer .cart-item__media,
+cart-drawer .cart-item__link {
+  border-radius: 1.4rem;
+}
+
+cart-drawer .cart-item__media {
+  background: linear-gradient(180deg, #fdfbf7, #f2eadc) !important;
+  border: 1px solid var(--alsb-hair) !important;
+  overflow: hidden;
+}
+
+cart-drawer .cart-item__link {
+  background: transparent !important;
+}
+
+cart-drawer .cart-item__image {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  padding: 0.6rem;
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+cart-drawer .cart-item__name {
+  font-family: var(--alsb-serif) !important;
+  font-size: 1.8rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--alsb-ink);
+  text-decoration: none;
+}
+
+cart-drawer .product-option {
+  font-family: var(--alsb-sans);
+  font-size: 1.15rem;
+  color: var(--alsb-muted);
+}
+
+cart-drawer .cart-item__totals .price,
+cart-drawer .cart-item__price-wrapper .price {
+  font-family: var(--alsb-sans);
+  font-weight: 600;
+  color: var(--alsb-burgundy);
+}
+
+/* Line updating: the line dims and a gold spinner shows; nothing waits on it */
+cart-drawer .cart-item .loading__spinner .spinner {
+  stroke: var(--alsb-gold);
+}
+
+cart-drawer .cart-item:has(.loading__spinner:not(.hidden)) .cart-item__details,
+cart-drawer .cart-item:has(.loading__spinner:not(.hidden)) .cart-item__media {
+  opacity: 0.55;
+  transition: opacity 0.2s var(--alsb-ease);
+}
+
+/* Removal: the line folds away while Shopify updates the cart */
+cart-drawer .cart-item.alsb-removing,
+cart-items .cart-item.alsb-removing {
+  opacity: 0;
+  transform: translate3d(2.4rem, 0, 0) scale(0.97);
+  transition:
+    opacity 0.32s var(--alsb-ease),
+    transform 0.4s var(--alsb-ease);
+  pointer-events: none;
+}
+
+/* Checkout CTA */
+cart-drawer .cart__checkout-button,
+.cart__footer .cart__checkout-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 5.6rem;
+  border-radius: 1.6rem !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 55%),
+    var(--alsb-burgundy) !important;
+  box-shadow:
+    0 1.4rem 2.8rem -1.8rem rgba(77, 23, 35, 0.85),
+    inset 0 0 0 1px rgba(226, 189, 111, 0.24);
+  font-family: var(--alsb-sans);
+  font-size: 1.35rem !important;
+  font-weight: 600;
+  letter-spacing: 0.16em !important;
+  gap: 1rem;
+  touch-action: manipulation;
+  transition: transform 0.3s var(--alsb-spring);
+}
+
+cart-drawer .cart__checkout-button::after,
+.cart__footer .cart__checkout-button::after {
+  box-shadow: none !important;
+  border-radius: inherit;
+}
+
+cart-drawer .cart__checkout-button::before,
+.cart__footer .cart__checkout-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 228, 170, 0.32), transparent);
+  transform: skewX(-18deg);
+  animation: alsb-cta-sheen 5.5s var(--alsb-ease) 1.2s infinite;
+  box-shadow: none !important;
+}
+
+@keyframes alsb-cta-sheen {
+  0%, 70% { left: -60%; }
+  100% { left: 130%; }
+}
+
+cart-drawer .cart__checkout-button:active,
+.cart__footer .cart__checkout-button:active {
+  transform: scale(0.98);
+}
+
+.alsb-lock {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  color: var(--alsb-gold-light);
+}
+
+/* Empty cart */
+cart-drawer .drawer__inner-empty .cart__empty-text {
+  font-family: var(--alsb-serif) !important;
+  font-size: clamp(2.8rem, 8vw, 3.4rem) !important;
+  font-weight: 500 !important;
+  color: var(--alsb-burgundy);
+}
+
+cart-drawer .drawer__inner-empty .cart__empty-text::before {
+  content: '';
+  display: block;
+  width: 5.6rem;
+  height: 5.6rem;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 149, 42, 0.5);
+  background:
+    radial-gradient(circle, rgba(200, 149, 42, 0.22), transparent 70%);
+}
+
+cart-drawer .drawer__inner-empty .button {
+  min-height: 5rem;
+  border-radius: 2.6rem;
+  background: var(--alsb-burgundy);
+  font-family: var(--alsb-sans);
+  letter-spacing: 0.12em;
+}
+
+cart-drawer .drawer__inner-empty .button::before,
+cart-drawer .drawer__inner-empty .button::after {
+  border-radius: inherit;
+  box-shadow: none !important;
+}
+
+.alsb-cart-explore {
+  margin-top: 2.4rem;
+}
+
+.alsb-cart-explore p {
+  margin: 0 0 1rem;
+  font-family: var(--alsb-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--alsb-gold);
+}
+
+.alsb-cart-explore div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.alsb-cart-explore a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.6rem;
+  border: 1px solid var(--alsb-hair);
+  border-radius: 2rem;
+  background: #fffdf9;
+  color: var(--alsb-ink);
+  font-family: var(--alsb-sans);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+/* ── 4. Reduced motion ─────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   #menu-drawer.als-editorial-drawer .alsb-reveal,
-  .predictive-search__list-item {
+  .predictive-search__list-item,
+  .cart-item.alsb-removing,
+  .cart__checkout-button::before {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

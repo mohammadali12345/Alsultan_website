@@ -157,9 +157,90 @@
     sync();
   }
 
+  /* ── 3. Cart drawer ────────────────────────────────────────────────── */
+
+  var LOCK_SVG =
+    '<svg class="alsb-lock" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><rect x="4" y="9" width="12" height="8.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 9V6.6a3.2 3.2 0 0 1 6.4 0V9" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  // Dawn re-renders the drawer's contents after every cart change, so these
+  // touches are re-applied whenever its markup is replaced.
+  function decorateCart(drawer) {
+    var heading = drawer.querySelector('.drawer__heading');
+    if (heading) {
+      var total = 0;
+      drawer.querySelectorAll('.cart-item .quantity__input').forEach(function (input) {
+        total += parseInt(input.value, 10) || 0;
+      });
+      var chip = heading.querySelector('.alsb-cart-count');
+      if (total > 0) {
+        if (!chip) {
+          chip = el('span', 'alsb-cart-count');
+          heading.appendChild(chip);
+        }
+        // Only write on change: rewriting text would retrigger the observer
+        var label = total + (total === 1 ? ' item' : ' items');
+        if (chip.textContent !== label) chip.textContent = label;
+      } else if (chip) {
+        chip.remove();
+      }
+    }
+
+    drawer.querySelectorAll('.cart__checkout-button').forEach(function (btn) {
+      if (btn.querySelector('.alsb-lock')) return;
+      btn.insertAdjacentHTML('afterbegin', LOCK_SVG);
+    });
+
+    var empty = drawer.querySelector('.drawer__inner-empty .cart-drawer__empty-content');
+    if (empty && !empty.querySelector('.alsb-cart-explore')) {
+      var data = menuData();
+      if (data && data.shop.length) {
+        var box = el('div', 'alsb-cart-explore');
+        box.appendChild(el('p', null, 'Explore the house'));
+        var row = el('div');
+        data.shop.slice(0, 6).forEach(function (l) {
+          var a = el('a', null, l.name);
+          a.href = l.href;
+          row.appendChild(a);
+        });
+        box.appendChild(row);
+        empty.appendChild(box);
+      }
+    }
+  }
+
+  function initCart() {
+    var drawer = document.querySelector('cart-drawer');
+    if (!drawer || drawer.dataset.alsbCart) return;
+    drawer.dataset.alsbCart = 'true';
+
+    decorateCart(drawer);
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () {
+        queued = false;
+        decorateCart(drawer);
+      }, 0);
+    }).observe(drawer, { childList: true, subtree: true });
+
+    // Removal feedback starts immediately; Shopify's update runs as normal.
+    document.addEventListener(
+      'click',
+      function (e) {
+        var remove = e.target.closest('cart-remove-button button, cart-remove-button');
+        if (!remove) return;
+        var line = remove.closest('.cart-item');
+        if (line && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) line.classList.add('alsb-removing');
+      },
+      true
+    );
+  }
+
   function boot() {
     initMenu();
     initSearch();
+    initCart();
   }
 
   if (document.readyState === 'loading') {
