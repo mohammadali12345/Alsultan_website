@@ -550,17 +550,19 @@
     }
 
     // Images open in this viewer instead of the stacked lightbox; video and 3D keep Dawn's modal.
+    // Dawn's toggle button collapses to 0×0 in this layout, so listen for a
+    // tap anywhere on an image slide (the bottle, the zoom icon or the toggle).
     root.addEventListener(
       'click',
       function (e) {
-        var toggle = e.target.closest('.product__media-toggle');
-        if (!toggle || !stage.contains(toggle)) return;
-        var slide = toggle.closest('.product__media-item');
+        var slide = e.target.closest('.product__media-item');
+        if (!slide || !stage.contains(slide)) return;
+        if (e.target.closest('.deferred-media, product-model, .product__xr-button')) return;
         var i = items.indexOf(slide);
         if (i < 0) return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        open(i, toggle);
+        open(i, slide.querySelector('.product__media-toggle') || slide);
       },
       true
     );
@@ -789,17 +791,109 @@
     return 'base';
   }
 
-  function splitNotes(text) {
-    return text
-      .replace(/\.$/, '')
-      .split(/\s*(?:,|;|\band\b|&|\/)\s*/i)
+  // Words that only appear in prose, never in a note name.
+  var PROSE_RE = /\b(this|that|which|was|were|is|are|it|its|you|your|creat\w*|gives?|adds?|while|opens?|blends?|scent|fragrance|perfume)\b/i;
+  // Adjectives are fine inside a labelled list ("Sweet Orange") but signal
+  // description rather than notes in free-running sentences.
+  var ADJ_RE = /\b(bright|fresh|sweet|warm|juicy|light|soft|rich|deep|smooth|sensual|lasting|elegant|vibrant|beautiful|perfect|delicate|intense)\b/i;
+
+  function splitNotes(text, strict) {
+    // Keep "Oriental Balm (Tolu Balm, Labdanum)" together: protect separators inside brackets.
+    var guarded = text.replace(/\([^)]*\)/g, function (group) {
+      return group.replace(/,/g, '\u0001').replace(/\band\b/gi, '\u0002');
+    });
+    var notes = guarded
+      .split(/\s*(?:,|;|\band\b|&|\/|\+)\s*/i)
       .map(function (n) {
-        return n.replace(/^(?:of|with)\s+/i, '').replace(/[.:]+$/, '').trim();
+        return n
+          .replace(/\u0001/g, ',')
+          .replace(/\u0002/g, 'and')
+          .replace(/^(?:of|with|notes? of)\s+/i, '')
+          .replace(/[.:!]+$/, '')
+          .trim();
       })
       .filter(function (n) {
-        return n && n.length < 40;
-      })
-      .slice(0, 12);
+        return n;
+      });
+    // A tier is only trusted when every item reads like a note name.
+    var clean = notes.every(function (n) {
+      return (
+        n.length <= 30 &&
+        n.split(/\s+/).length <= 4 &&
+        !/\d/.test(n) &&
+        !PROSE_RE.test(n) &&
+        (strict || !ADJ_RE.test(n))
+      );
+    });
+    return clean ? notes.slice(0, 12) : [];
+  }
+
+  var LABEL_RE = /\b(top|head|heart|middle|base)\s+notes?\s*(?::|–|—|-|\bare\b|\bis\b|\binclude\b|\binclude[sd]?\b)\s*|\b(top|head|opening|heart|middle|base)\s*:\s*/gi;
+
+  // Splits text at every tier label; each value runs to the next label,
+  // line break or sentence end. In strict mode the text must open with a label.
+  function extractTiers(text, strict) {
+    var tiers = { top: [], heart: [], base: [] };
+    var marks = [];
+    var m;
+    LABEL_RE.lastIndex = 0;
+    while ((m = LABEL_RE.exec(text))) {
+      marks.push({ key: tierKey(m[1] || m[2]), start: m.index, end: LABEL_RE.lastIndex, bare: !m[1] });
+    }
+    if (!marks.length) return tiers;
+    if (strict && text.slice(0, marks[0].start).trim()) return tiers;
+    // Bare "Base:" labels are trusted in a list item, or in prose that also
+    // uses a full "... notes" label.
+    var hasFull = marks.some(function (mk) {
+      return !mk.bare;
+    });
+    var rejected = false;
+    marks.forEach(function (mk, i) {
+      if (mk.bare && !strict && !hasFull) return;
+      var value = text.slice(mk.end, i + 1 < marks.length ? marks[i + 1].start : text.length);
+      value = value.split(/\n|\.(?:\s|$)/)[0].trim();
+      if (!value) return;
+      var notes = splitNotes(value, strict);
+      if (notes.length) tiers[mk.key] = tiers[mk.key].concat(notes);
+      else rejected = true;
+    });
+    // All or nothing: a tier that reads like prose means the whole parse is
+    // untrustworthy, so show the fallback rather than a partial pyramid.
+    return rejected ? { top: [], heart: [], base: [] } : tiers;
+  }
+
+  // "<p><strong>Top Notes</strong></p><ul><li>Peach</li>…</ul>" layouts
+  function extractHeadingLists(desc) {
+    var tiers = { top: [], heart: [], base: [] };
+    var used = [];
+    var ok = true;
+    desc.querySelectorAll('p, h3, h4, h5, h6').forEach(function (head) {
+      var m = head.textContent.trim().match(/^(top|head|heart|middle|base)\s+notes?\s*:?$/i);
+      var list = head.nextElementSibling;
+      if (!m || !list || !/^(UL|OL)$/.test(list.tagName)) return;
+      var notes = [];
+      Array.prototype.forEach.call(list.children, function (li) {
+        var n = splitNotes(li.textContent.replace(/\s+/g, ' ').trim(), true);
+        if (n.length) notes = notes.concat(n);
+        else ok = false;
+      });
+      tiers[tierKey(m[1])] = tiers[tierKey(m[1])].concat(notes);
+      used.push(head, list);
+    });
+    if (!ok) return { tiers: { top: [], heart: [], base: [] }, used: [] };
+    return { tiers: tiers, used: used };
+  }
+
+  function textWithBreaks(node) {
+    var clone = node.cloneNode(true);
+    clone.querySelectorAll('br').forEach(function (br) {
+      br.replaceWith('\n');
+    });
+    return clone.textContent.replace(/[ \t ]+/g, ' ').trim();
+  }
+
+  function countTiers(t) {
+    return t.top.length + t.heart.length + t.base.length;
   }
 
   function markMovedList(list) {
@@ -820,19 +914,30 @@
     var profile = {};
     if (!desc) return { tiers: tiers, profile: profile, found: false };
 
-    var tierRe = /^\s*(top|head|opening|heart|middle|base)\s+notes?\s*(?:[:\-–—]|are|is)\s*(.+)$/i;
     var profRe = /^\s*([A-Za-z ]{3,24}?)\s*:\s*(.+)$/;
 
+    var headed = extractHeadingLists(desc);
+    if (countTiers(headed.tiers)) {
+      tiers = headed.tiers;
+      headed.used.forEach(function (n) {
+        n.setAttribute('data-als-moved', '');
+      });
+      var first = headed.used[0] && headed.used[0].previousElementSibling;
+      if (first && /^fragrance notes:?$/i.test(first.textContent.trim())) first.setAttribute('data-als-moved', '');
+    }
+
     desc.querySelectorAll('li, p').forEach(function (el) {
-      if (el.querySelector('li, p')) return;
-      var text = el.textContent.replace(/\s+/g, ' ').trim();
-      var m = text.match(tierRe);
-      if (m) {
-        tiers[tierKey(m[1])] = tiers[tierKey(m[1])].concat(splitNotes(m[2]));
+      if (el.querySelector('li, p') || el.hasAttribute('data-als-moved') || el.closest('[data-als-moved]')) return;
+      var found = extractTiers(textWithBreaks(el), true);
+      if (countTiers(found)) {
+        ['top', 'heart', 'base'].forEach(function (k) {
+          tiers[k] = tiers[k].concat(found[k]);
+        });
         el.setAttribute('data-als-moved', '');
         if (el.tagName === 'LI') markMovedList(el.parentNode);
         return;
       }
+      var text = el.textContent.replace(/\s+/g, ' ').trim();
       if (el.tagName !== 'LI') return;
       var p = text.match(profRe);
       if (!p) return;
@@ -852,20 +957,22 @@
       }
     });
 
-    var found = tiers.top.length + tiers.heart.length + tiers.base.length > 0;
+    var found = countTiers(tiers) > 0;
 
     // Sentence form: "Top note is X; middle note is Y; base notes are Z."
+    // Requires the word "notes" and rejects any tier that reads like prose.
     if (!found) {
-      var all = desc.textContent.replace(/\s+/g, ' ');
-      [
-        ['top', /top notes? (?:is|are|:)\s*([^;.]+)/i],
-        ['heart', /(?:middle|heart) notes? (?:is|are|:)\s*([^;.]+)/i],
-        ['base', /base notes? (?:is|are|:)\s*([^;.]+)/i],
-      ].forEach(function (pair) {
-        var m = all.match(pair[1]);
-        if (m) tiers[pair[0]] = splitNotes(m[1]);
+      tiers = extractTiers(textWithBreaks(desc), false);
+      found = countTiers(tiers) > 0;
+    }
+
+    // A single tier is not a pyramid; leave such copy in the story.
+    if (['top', 'heart', 'base'].filter(function (k) { return tiers[k].length; }).length < 2) {
+      desc.querySelectorAll('[data-als-moved]').forEach(function (n) {
+        n.removeAttribute('data-als-moved');
       });
-      found = tiers.top.length + tiers.heart.length + tiers.base.length > 0;
+      tiers = { top: [], heart: [], base: [] };
+      found = false;
     }
 
     // If profile items were pulled but no notes were, keep the profile list visible in the story
@@ -996,7 +1103,7 @@
     }
   }
 
-  function buildFallback(mount, family, productTitle) {
+  function buildFallback(mount, family, productTitle, notesInStory) {
     mount.innerHTML = '';
     mount.classList.add('als-scent--fallback');
     var head = el('div', 'als-scent__head');
@@ -1008,7 +1115,9 @@
       el(
         'p',
         'als-scent__lead',
-        'The full note breakdown for this fragrance isn’t listed yet. Our team can describe its character and help you choose.'
+        notesInStory
+          ? 'Discover its notes in the story below — or ask our team to describe its character and help you choose.'
+          : 'The full note breakdown for this fragrance isn’t listed yet. Our team can describe its character and help you choose.'
       )
     );
     var a = el('a', 'als-scent__cta');
@@ -1044,7 +1153,7 @@
           n.removeAttribute('data-als-moved');
         });
       }
-      buildFallback(mount, family, productTitle);
+      buildFallback(mount, family, productTitle, !!desc && /\bnotes?\b/i.test(desc.textContent));
     } else {
       return;
     }
@@ -1168,11 +1277,34 @@
     }
 
     var pendingFrom = null;
+    var lastTapped = btn;
+    if (sticky) {
+      // pointerdown precedes the click that product-premium-motion.js forwards to the form
+      sticky.addEventListener('pointerdown', function () {
+        lastTapped = sticky;
+      });
+    }
+    btn.addEventListener('pointerdown', function () {
+      lastTapped = btn;
+    });
     form.addEventListener(
       'submit',
       function () {
         var active = stage && stage.querySelector('.product__media-item.is-active img');
-        pendingFrom = active ? { src: active.currentSrc || active.src, rect: active.getBoundingClientRect() } : null;
+        if (!active) {
+          pendingFrom = null;
+          return;
+        }
+        var rect = active.getBoundingClientRect();
+        var cy = rect.top + rect.height / 2;
+        // If the bottle itself is off screen, launch from the button that was tapped.
+        if (cy < 0 || cy > window.innerHeight) {
+          var b = (lastTapped || btn).getBoundingClientRect();
+          var s = Math.min(110, b.height * 2);
+          rect = { left: b.left + b.width / 2 - s / 2, top: b.top + b.height / 2 - s / 2, width: s, height: s, bottom: b.bottom };
+        }
+        pendingFrom = { src: active.currentSrc || active.src, rect: rect };
+        lastTapped = btn;
       },
       true
     );
@@ -1234,6 +1366,12 @@
       if (a.bottom < 0 || a.top > vh || !a.width) {
         var size = 120;
         a = { left: window.innerWidth / 2 - size / 2, top: vh - 220, width: size, height: size };
+      } else if (a.width > 150) {
+        // Launch a smaller bottle from the gallery's centre so it doesn't swamp the drawer.
+        var cx = a.left + a.width / 2;
+        var cy = a.top + a.height / 2;
+        var h = a.height * (150 / a.width);
+        a = { left: cx - 75, top: cy - h / 2, width: 150, height: h };
       }
       var ghost = document.createElement('img');
       ghost.className = 'als-ghost';
@@ -1255,12 +1393,18 @@
         ],
         { duration: 760, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' }
       );
-      anim.onfinish = anim.oncancel = function () {
+      var landed = false;
+      var land = function () {
+        if (landed) return;
+        landed = true;
         ghost.remove();
         target.classList.remove('als-cart-landed');
         void target.offsetWidth;
         target.classList.add('als-cart-landed');
       };
+      anim.onfinish = anim.oncancel = land;
+      // Never leave a ghost behind if the tab stops rendering mid-flight.
+      setTimeout(land, 1200);
     }
 
     requestAnimationFrame(wait);
@@ -1284,6 +1428,15 @@
       track.setAttribute('aria-label', 'Recommended products');
       cards.forEach(function (c) {
         c.classList.add('is-visible');
+      });
+
+      // The card's stretched title link doesn't reach over the image in this
+      // card style, so a tap on the bottle follows the card's own link.
+      track.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.target.closest('a, button, input, select, label, quick-add-modal')) return;
+        var card = e.target.closest('.product-premium-related__card-item');
+        var link = card && card.querySelector('.card__heading a[href]');
+        if (link) window.location.href = link.href;
       });
 
       var nav = el('div', 'als-discover__nav');
@@ -1341,13 +1494,15 @@
       depth();
 
       if (!REDUCED && 'IntersectionObserver' in window) {
+        // Trigger on the track's top edge entering the lower viewport, so
+        // the entrance never depends on how tall the rail is.
         var io = new IntersectionObserver(
           function (entries) {
             if (!entries[0].isIntersecting) return;
             section.classList.add('is-discover-in');
             io.disconnect();
           },
-          { threshold: 0.15 }
+          { rootMargin: '0px 0px -12% 0px' }
         );
         io.observe(track);
       } else {
@@ -1357,6 +1512,57 @@
 
     setup();
     new MutationObserver(setup).observe(recs, { childList: true, subtree: true });
+
+    // Dawn fetches recommendations once; if that request fails the section
+    // stays empty. Retry a single time after it has been in view.
+    if ('IntersectionObserver' in window) {
+      var retry = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        retry.disconnect();
+        setTimeout(function () {
+          if (!recs.innerHTML.trim() && typeof recs.loadRecommendations === 'function' && recs.dataset.productId) {
+            recs.loadRecommendations(recs.dataset.productId);
+          }
+        }, 2500);
+      });
+      retry.observe(recs);
+    }
+  }
+
+  /* ── 9. Chat widgets yield to purchase controls ──────────────────────── */
+
+  // Carthike / WhatsApp float at z-index 1e6. Whenever one sits over a buy
+  // control, fade it and let taps through so Add to Cart always works.
+  var WIDGET_SEL =
+    '#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container';
+
+  function initWidgetYield(root, sectionId) {
+    var targets = [
+      root.querySelector('#ProductSubmitButton-' + sectionId),
+      root.querySelector('.product-premium__actions .shopify-payment-button'),
+      root.querySelector('.product-premium__actions .product-form__quantity'),
+      root.querySelector('[data-premium-sticky-atc]'),
+    ].filter(Boolean);
+    if (!targets.length) return;
+
+    function overlaps(a, b) {
+      return a.width && b.width && !(a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right);
+    }
+
+    onScrollFrame(function () {
+      var widgets = document.querySelectorAll(WIDGET_SEL);
+      var hit = false;
+      for (var i = 0; i < widgets.length && !hit; i++) {
+        var w = widgets[i].getBoundingClientRect();
+        for (var j = 0; j < targets.length; j++) {
+          if (overlaps(w, targets[j].getBoundingClientRect())) {
+            hit = true;
+            break;
+          }
+        }
+      }
+      document.body.classList.toggle('als-widgets-yield', hit);
+    });
   }
 
   /* ── Boot ─────────────────────────────────────────────────────────────── */
@@ -1379,6 +1585,7 @@
     initScent(root);
     initStory(root);
     initAtc(root, stage, sectionId);
+    initWidgetYield(root, sectionId);
   }
 
   function boot() {

@@ -134,6 +134,10 @@
   }
 }
 
+.product-premium__media-stage .media-type-image .product__media {
+  cursor: zoom-in;
+}
+
 .product-premium__media-stage .product__media-icon--lightbox {
   border-radius: 50%;
   background: rgba(255, 253, 249, 0.86);
@@ -403,6 +407,9 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  /* Blend on the slide (its outermost transformed layer) so the photo's
+     white background melts into the viewer instead of showing a box. */
+  mix-blend-mode: multiply;
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -410,7 +417,6 @@
   max-width: 94vw;
   max-height: calc(100% - 2rem);
   object-fit: contain;
-  mix-blend-mode: multiply;
   transform-origin: 0 0;
   user-select: none;
   -webkit-user-drag: none;
@@ -846,7 +852,6 @@ html.als-viewer-lock body {
   pointer-events: none;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 1.2rem 1.8rem rgba(42, 20, 24, 0.28));
   will-change: transform, opacity;
 }
 
@@ -1455,14 +1460,64 @@ html.als-viewer-lock body {
   }
 }
 
+/* Chat widgets step aside while they cover a buy control (see als-pdp.js) */
+body:has(.product-premium) #carthike-chat-button-container,
+body:has(.product-premium) #carthike-share-button-container,
+body:has(.product-premium) .wa-popup-container,
+body:has(.product-premium) .whatsapp-widget-container {
+  transition: opacity 0.25s ease !important;
+}
+
+body.als-widgets-yield #carthike-chat-button-container,
+body.als-widgets-yield #carthike-share-button-container,
+body.als-widgets-yield .wa-popup-container,
+body.als-widgets-yield .whatsapp-widget-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.als-widgets-yield #carthike-chat-button-container *,
+body.als-widgets-yield #carthike-share-button-container *,
+body.als-widgets-yield .wa-popup-container *,
+body.als-widgets-yield .whatsapp-widget-container * {
+  pointer-events: none !important;
+}
+
 /* ── 10. Discover your next scent ──────────────────────────────────────── */
+
+.product-premium-related.als-discover {
+  overflow-x: clip;
+}
 
 .product-premium-related.als-discover .product-premium-related__header {
   text-align: center;
 }
 
+/* Squarer frame so small bottle photos don't float in empty space. The
+   inner content layer is relative in this card style and was stretching
+   the frame to ~240%; pin it as an overlay instead. */
+.als-discover .card__inner.ratio {
+  aspect-ratio: 1 / 1.12;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.als-discover .card__inner.ratio::before {
+  display: none !important;
+}
+
+.als-discover .card__inner > .card__content {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+.als-discover .card__media {
+  cursor: pointer;
+}
+
 .als-discover .als-discover__track {
   display: flex !important;
+  flex-wrap: nowrap !important;
   gap: 1.6rem !important;
   margin: 0 !important;
   padding: 1.2rem max(2rem, env(safe-area-inset-left, 0px)) 3.2rem !important;
@@ -1479,7 +1534,7 @@ html.als-viewer-lock body {
 }
 
 .als-discover .als-discover__track > .grid__item {
-  flex: 0 0 min(66vw, 26rem) !important;
+  flex: 0 0 min(58vw, 24rem) !important;
   width: auto !important;
   max-width: none !important;
   scroll-snap-align: start;

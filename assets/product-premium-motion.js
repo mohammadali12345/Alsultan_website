@@ -432,20 +432,29 @@
 
       syncStickyState();
 
-      var visibilityObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            var show = !entry.isIntersecting;
-            stickyBar.classList.toggle('is-visible', show);
-            stickyBar.classList.toggle('is-hiding', entry.isIntersecting && stickyBar.classList.contains('is-visible'));
-            stickyBar.hidden = entry.isIntersecting;
-            document.body.classList.toggle('product-premium-sticky-active', show);
-          });
-        },
-        { threshold: 0, rootMargin: '0px 0px -80px 0px' }
-      );
-
-      visibilityObserver.observe(purchaseAnchor);
+      // Show only once the purchase panel has scrolled fully above the
+      // viewport — never while it is still below the fold on a short screen.
+      // A scroll check (not IntersectionObserver) so fast flings or jumps that
+      // skip the "visible" state still update the bar.
+      var stickyShown = null;
+      var stickyQueued = false;
+      function updateSticky() {
+        stickyQueued = false;
+        var show = purchaseAnchor.getBoundingClientRect().bottom <= 0;
+        if (show === stickyShown) return;
+        stickyShown = show;
+        stickyBar.classList.toggle('is-visible', show);
+        stickyBar.hidden = !show;
+        document.body.classList.toggle('product-premium-sticky-active', show);
+      }
+      function requestSticky() {
+        if (stickyQueued) return;
+        stickyQueued = true;
+        window.requestAnimationFrame(updateSticky);
+      }
+      window.addEventListener('scroll', requestSticky, { passive: true });
+      window.addEventListener('resize', requestSticky);
+      updateSticky();
 
       stickyAtc.addEventListener('click', function () {
         if (!mainAtc.disabled) mainAtc.click();
