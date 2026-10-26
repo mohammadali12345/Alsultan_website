@@ -168,6 +168,13 @@
 
 /* ── 2. Discovery chips (real collections + Shopify price filter) ──────── */
 
+/* Phase 6: the rail is built by script after load; its box is reserved from the first paint
+   (label + one chip row, the same at every width) so the grid below never jumps. */
+.als-col-discover:empty:not([hidden]) {
+  display: block; /* base.css hides empty divs */
+  min-height: 9rem;
+}
+
 .als-col-discover {
   margin: 0 auto;
   padding-top: 0.4rem;

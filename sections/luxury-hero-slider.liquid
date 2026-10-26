@@ -3,23 +3,25 @@
 
 {%- liquid
   assign first_block = section.blocks.first
-  assign second_block = section.blocks[1]
   if first_block.settings.image_desktop != blank
     assign preload_desktop = first_block.settings.image_desktop
     assign preload_mobile = first_block.settings.image_mobile | default: first_block.settings.image_desktop
   endif
-  if second_block.settings.image_desktop != blank
-    assign preload_desktop_2 = second_block.settings.image_desktop
-    assign preload_mobile_2 = second_block.settings.image_mobile | default: second_block.settings.image_desktop
-  endif
 -%}
 
+{%- comment -%}
+  Phase 6: only the first slide is preloaded, at high priority, with srcsets that mirror the
+  <picture> below exactly so the browser reuses the preloaded file instead of fetching a second size.
+  Later slides load at low priority from their own <img> tags.
+{%- endcomment -%}
 {%- if preload_desktop -%}
   <link
     rel="preload"
     as="image"
+    fetchpriority="high"
     href="{{ preload_desktop | image_url: width: 1920 }}"
     imagesrcset="
+      {{ preload_desktop | image_url: width: 750 }} 750w,
       {{ preload_desktop | image_url: width: 1100 }} 1100w,
       {{ preload_desktop | image_url: width: 1500 }} 1500w,
       {{ preload_desktop | image_url: width: 1920 }} 1920w
@@ -30,28 +32,15 @@
   <link
     rel="preload"
     as="image"
+    fetchpriority="high"
     href="{{ preload_mobile | image_url: width: 1000 }}"
     imagesrcset="
+      {{ preload_mobile | image_url: width: 375 }} 375w,
       {{ preload_mobile | image_url: width: 550 }} 550w,
       {{ preload_mobile | image_url: width: 750 }} 750w,
       {{ preload_mobile | image_url: width: 1000 }} 1000w
     "
     imagesizes="100vw"
-    media="(max-width: 749px)"
-  >
-{%- endif -%}
-
-{%- if preload_desktop_2 -%}
-  <link
-    rel="preload"
-    as="image"
-    href="{{ preload_desktop_2 | image_url: width: 1920 }}"
-    media="(min-width: 750px)"
-  >
-  <link
-    rel="preload"
-    as="image"
-    href="{{ preload_mobile_2 | image_url: width: 1000 }}"
     media="(max-width: 749px)"
   >
 {%- endif -%}
@@ -114,8 +103,6 @@
                     endif
                     if forloop.first
                       assign img_fetchpriority = 'high'
-                    elsif forloop.index == 2
-                      assign img_fetchpriority = 'auto'
                     else
                       assign img_fetchpriority = 'low'
                     endif
@@ -141,8 +128,6 @@
                     endif
                     if forloop.first
                       assign img_fetchpriority = 'high'
-                    elsif forloop.index == 2
-                      assign img_fetchpriority = 'auto'
                     else
                       assign img_fetchpriority = 'low'
                     endif
@@ -257,10 +242,12 @@
               class="luxury-hero__pagination-item{% if forloop.first %} is-active{% endif %}"
               data-index="{{ forloop.index0 }}"
               role="tab"
-              aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
               aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
             >
+              {%- comment -%} The name is built from the visible number so speech and screen match. {%- endcomment -%}
+              <span class="visually-hidden">Slide </span>
               <span class="luxury-hero__pagination-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="visually-hidden"> of {{ section.blocks.size }}</span>
               <span class="luxury-hero__pagination-bar" aria-hidden="true">
                 <span class="luxury-hero__pagination-progress"></span>
               </span>

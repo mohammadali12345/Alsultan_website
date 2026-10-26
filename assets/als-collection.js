@@ -84,7 +84,10 @@
     });
 
     var ranges = max > 0 ? priceRanges(max) : [];
-    if (!ranges.length && !links.length) return;
+    if (!ranges.length && !links.length) {
+      mount.hidden = true;
+      return;
+    }
     mount.dataset.alsBuilt = 'true';
 
     mount.appendChild(el('p', 'als-col-discover__label', 'Refine your search'));

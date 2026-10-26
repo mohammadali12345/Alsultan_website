@@ -151,8 +151,14 @@
       return;
     }
 
+    // Phase 6: only a photo that is still downloading is held back for the soft-light reveal;
+    // one that is already on screen is never hidden again.
+    var heroImg = mediaStage.querySelector('.product__media-item.is-active img');
+    if (heroImg && !(heroImg.complete && heroImg.naturalWidth > 0)) mediaStage.classList.add('is-media-pending');
+
     whenHeroImageReady(mediaStage, function () {
       heroMotion.parallaxEl = getActiveParallaxEl(mediaStage);
+      mediaStage.classList.remove('is-media-pending');
       runHeroEntrance(mediaStage);
       requestHeroMotion();
     });

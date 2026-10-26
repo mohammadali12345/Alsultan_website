@@ -17,9 +17,7 @@
   endif
 -%}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+{%- comment -%} Phase 6: font weights load once from layout/theme.liquid {%- endcomment -%}
 
 {{ 'section-testimonials-slider.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'section-testimonials-slider.js' | asset_url }}" defer="defer"></script>

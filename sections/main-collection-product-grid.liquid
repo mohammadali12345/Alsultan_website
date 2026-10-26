@@ -2,6 +2,8 @@
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'als-collection.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Phase 6: loaded before the sort form so it never draws unstyled first. {%- endcomment -%}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'als-collection.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
@@ -45,7 +47,7 @@
       data-als-col-discover
       data-currency="{{ cart.currency.iso_code }}"
       data-symbol="{{ cart.currency.symbol | escape }}"
-      hidden
+      {% if collection.filters.size == 0 %}hidden{% endif %}
     ></div>
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -107,7 +109,6 @@
     {%- endif -%}
 
     <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
-      {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
       {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
         <aside

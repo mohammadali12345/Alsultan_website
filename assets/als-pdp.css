@@ -85,7 +85,7 @@
 }
 
 /* Premium load reveal: the bottle develops out of soft light. */
-.product-premium.is-motion-enhanced .product-premium__media-stage:not(.is-media-ready) .product__media-item.is-active img {
+.product-premium.is-motion-enhanced .product-premium__media-stage.is-media-pending:not(.is-media-ready) .product__media-item.is-active img {
   opacity: 0;
   filter: blur(10px) saturate(0.6);
   transform: scale(0.96);
@@ -469,7 +469,8 @@ html.als-viewer-lock body {
   gap: 1.2rem;
   font-size: 1.1rem;
   letter-spacing: 0.24em;
-  color: var(--pdp-gold);
+  /* Phase 6: antique gold reads at 4.6:1 on the ivory stage; the brand gold was 2.4:1 at 11px. */
+  color: #95681e;
 }
 
 .product-premium__purchase .product-premium__vendor::before {

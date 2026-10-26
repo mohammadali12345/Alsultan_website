@@ -1,6 +1,4 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+{%- comment -%} Phase 6: font weights load once from layout/theme.liquid {%- endcomment -%}
 
 {{ 'section-collection-gateway.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'section-collection-gateway.js' | asset_url }}" defer="defer"></script>
@@ -114,7 +112,7 @@
       <div class="cg__rail-mask">
         <div class="cg__rail-viewport" tabindex="0" aria-label="{{ section.settings.rail_label | default: 'Featured products from selected collection' | escape }}">
           <div class="cg__rail-stage" data-rail-stage>
-            <div class="cg__rail-track" data-rail-track role="list"></div>
+            <div class="cg__rail-track" data-rail-track></div>
           </div>
         </div>
       </div>
@@ -135,7 +133,7 @@
     <template id="cg-products-{{ section.id }}-{{ forloop.index0 }}">
       {%- if collection != blank and collection.products_count > 0 -%}
         {%- for product in collection.products limit: section.settings.products_to_show -%}
-          <a href="{{ product.url }}" class="cg__product{% if hide_product_price %} cg__product--no-price{% endif %}" role="listitem">
+          <a href="{{ product.url }}" class="cg__product{% if hide_product_price %} cg__product--no-price{% endif %}">
             <div class="cg__product-media">
               <div class="cg__product-media-inner">
               {%- if product.featured_image -%}
@@ -152,7 +150,7 @@
                     {%- if featured_image.width >= 750 -%}{{ featured_image | image_url: width: 750 }} 750w,{%- endif -%}
                     {%- if featured_image.width >= 800 -%}{{ featured_image | image_url: width: 800 }} 800w{%- endif -%}
                   "
-                  sizes="(min-width: 990px) calc((min(100vw, 1360px) - 84px) / 4), 72vw"
+                  sizes="(min-width: 990px) calc((min(100vw, 1360px) - 84px) / 4), 54vw"
                   width="{{ cg_img_width }}"
                   height="{{ cg_img_height }}"
                   alt="{{ featured_image.alt | default: product.title | escape }}"

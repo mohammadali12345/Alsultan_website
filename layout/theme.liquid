@@ -15,10 +15,8 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
-    <!-- Al Sultan brand fonts | Phase 1 Design System -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <!-- Al Sultan brand fonts | Phase 1 Design System (self-hosted since Phase 6) -->
+    {% render 'als-fonts' %}
 
     <title>
       {{ page_title }}
@@ -29,6 +27,11 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% elsif request.page_type == 'collection' and collection %}
+      {%- comment -%} Phase 6: collections without their own SEO description get a factual one. {%- endcomment -%}
+      <meta name="description" content="Shop {{ collection.title | escape }} at {{ shop.name | escape }}: {{ collection.all_products_count }} products.">
+    {% elsif shop.description != blank %}
+      <meta name="description" content="{{ shop.description | escape }}">
     {% endif %}
 
     {% render 'meta-tags' %}
@@ -52,6 +55,7 @@
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
       assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+      assign body_font_semibold = settings.type_body_font | font_modify: 'weight', '600'
     %}
 
     {% style %}
@@ -59,6 +63,7 @@
       {{ body_font_bold | font_face: font_display: 'swap' }}
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {{ body_font_semibold | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
 
       {% for scheme in settings.color_schemes -%}
@@ -241,10 +246,13 @@
         height: 100%;
       }
 
+      /* Phase 6: a flex column lets <main> take the spare height however many header-group
+         sections there are. The old "auto auto 1fr auto" grid gave that row to the header once
+         an extra header-group section was added, so the header filled the screen while the
+         page streamed in and then collapsed, shifting everything. */
       body {
-        display: grid;
-        grid-template-rows: auto auto 1fr auto;
-        grid-template-columns: 100%;
+        display: flex;
+        flex-direction: column;
         min-height: 100%;
         margin: 0;
         font-size: 1.5rem;
@@ -253,6 +261,10 @@
         font-family: var(--font-body-family);
         font-style: var(--font-body-style);
         font-weight: var(--font-body-weight);
+      }
+
+      body > #MainContent {
+        flex: 1 0 auto;
       }
 
       @media screen and (min-width: 750px) {
@@ -321,8 +333,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
 
 
-  ttq.load('D3NPMN3C77U1STIOIQ30');
-  ttq.page();
+  // Phase 6: the pixel library starts once the page has loaded so it never competes with the
+  // hero image; calls made before then are queued by the ttq stub above and replayed.
+  var start = function () { ttq.load('D3NPMN3C77U1STIOIQ30'); ttq.page(); };
+  if (d.readyState === 'complete') { setTimeout(start, 0); }
+  else { w.addEventListener('load', function () { setTimeout(start, 0); }, { once: true }); }
 }(window, document, 'ttq');
 </script>
   </head>

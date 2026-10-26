@@ -69,7 +69,8 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--was-gold);
+  /* Phase 6: antique gold keeps the accent but reaches 4.6:1 on ivory at 11px (was 2.4:1). */
+  color: #95681e;
 }
 
 .why-al-sultan__heading {
