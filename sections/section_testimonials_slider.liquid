@@ -78,7 +78,7 @@
           <span class="ts__panel-progress-total" data-panel-progress-total>{{ block_count | prepend: '0' | slice: -2, 2 }}</span>
         </div>
 
-        <button type="button" class="ts__panel-next-hint" data-panel-next-hint aria-label="Show next customer story">
+        <button type="button" class="ts__panel-next-hint" data-panel-next-hint aria-label="Next story">
           <span class="ts__panel-next-label">NEXT STORY</span>
           <span class="ts__panel-next-meta" data-panel-next-meta>
             {%- if block_count > 0 -%}
@@ -90,11 +90,11 @@
         </button>
 
         <div class="ts__panel-nav">
-          <button type="button" class="ts__panel-prev" data-panel-prev aria-label="Show previous customer story">
+          <button type="button" class="ts__panel-prev" data-panel-prev aria-label="Previous story">
             <span class="ts__panel-prev-arrow" aria-hidden="true">←</span>
             <span>PREVIOUS</span>
           </button>
-          <button type="button" class="ts__panel-next" data-panel-next aria-label="Show next customer story">
+          <button type="button" class="ts__panel-next" data-panel-next aria-label="Next story">
             <span class="ts__panel-next-label-desktop">NEXT</span>
             <span class="ts__panel-next-label-mobile">NEXT STORY</span>
             <span class="ts__panel-next-arrow" aria-hidden="true">→</span>
@@ -228,7 +228,7 @@
                 /
                 <span data-counter-total>{{ block_count | prepend: '0' | slice: -2, 2 }}</span>
               </span>
-              <button type="button" class="ts__next-btn" aria-label="Show next customer story">
+              <button type="button" class="ts__next-btn" aria-label="Next story">
                 <span>NEXT STORY</span>
                 <span class="ts__next-arrow" aria-hidden="true">→</span>
               </button>

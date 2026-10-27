@@ -116,9 +116,14 @@
               </div>
             {%- endif -%}
 
-            <h3 class="custom-feature-item__title">
-              {{ block.settings.title | escape }}
-            </h3>
+            {%- comment -%} Phase 9: no empty heading when a block has no title; the div keeps the spacing. {%- endcomment -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="custom-feature-item__title">
+                {{ block.settings.title | escape }}
+              </h3>
+            {%- else -%}
+              <div class="custom-feature-item__title" aria-hidden="true"></div>
+            {%- endif -%}
 
             <p class="custom-feature-item__text">
               {{ block.settings.text | escape }}
