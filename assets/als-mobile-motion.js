@@ -319,8 +319,12 @@
         if (!enabled) return;
         var vh = window.innerHeight;
         var reach = vh * 0.34;
+        // Phase 7: all reads before any write, so a scroll frame lays out once.
+        var rects = groups.map(function (g) {
+          return g.getBoundingClientRect();
+        });
         for (var i = 0; i < groups.length; i++) {
-          var r = groups[i].getBoundingClientRect();
+          var r = rects[i];
           var t = clamp((r.top + r.height / 2 - vh * 0.5) / reach, -1.6, 1.6);
           var peak = smoothstep(clamp(1 - Math.abs(t), 0, 1));
           var prog = clamp((1.2 - t) / 2.4, 0, 1);
@@ -412,9 +416,15 @@
           track.style.setProperty('--als-ticker-dur', dur.toFixed(1) + 's');
         }
       }
-      pace();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(pace);
-      window.addEventListener('resize', pace, { passive: true });
+      // Phase 7: a ResizeObserver reports the group's width after layout (first frame, font
+      // swap, rotation) without forcing a synchronous layout during start-up.
+      if (window.ResizeObserver && group) {
+        new ResizeObserver(pace).observe(group);
+      } else {
+        pace();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(pace);
+        window.addEventListener('resize', pace, { passive: true });
+      }
 
       function hold() { ticker.classList.add('is-held'); }
       function letGo() { ticker.classList.remove('is-held'); }
@@ -713,11 +723,12 @@
           var enter = enterProgress(sRect, 0.8);
           var exit = clamp(-sRect.top / Math.max(sRect.height, 1), 0, 1);
           var centre = clamp((sRect.top + sRect.height / 2 - vh / 2) / vh, -1, 1);
-          viewport.style.setProperty('--ig-exit', exit.toFixed(3));
 
           var list = widget.querySelectorAll('.gfa-carousel__slide');
           var rects = [];
           for (var i = 0; i < list.length; i++) rects.push(list[i].getBoundingClientRect());
+          // Phase 7: written after the reads above so each frame restyles once.
+          viewport.style.setProperty('--ig-exit', exit.toFixed(3));
           var mid = vRect.left + vRect.width / 2;
           for (var j = 0; j < list.length; j++) {
             var r = rects[j];

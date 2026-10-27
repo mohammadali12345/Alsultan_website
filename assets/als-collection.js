@@ -190,10 +190,16 @@
         { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
       );
     }
-    cards.forEach(function (c) {
-      // Cards already on screen at load appear immediately (no blank flash)
+    // Cards already on screen at load appear immediately (no blank flash). Phase 7: all
+    // positions are read first, then classes written, so this costs one layout, not one per card.
+    var motion = document.documentElement.classList.contains('als-col-motion');
+    var vh = window.innerHeight;
+    var onScreen = cards.map(function (c) {
       var r = c.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0 && !document.documentElement.classList.contains('als-col-motion')) {
+      return r.top < vh && r.bottom > 0;
+    });
+    cards.forEach(function (c, i) {
+      if (onScreen[i] && !motion) {
         c.classList.add('is-in');
       } else {
         cardObserver.observe(c);

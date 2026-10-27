@@ -11,9 +11,13 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
+    {%- comment -%}
+      Phase 7: theme fonts are served from the store's own domain (/cdn/fonts), so the old
+      fonts.shopifycdn.com preconnect was never used. The app embeds' render-blocking
+      stylesheets and scripts come from cdn.shopify.com; opening that connection early lets
+      them arrive sooner.
+    {%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
 
     <!-- Al Sultan brand fonts | Phase 1 Design System (self-hosted since Phase 6) -->
     {% render 'als-fonts' %}

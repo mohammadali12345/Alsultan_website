@@ -32,7 +32,7 @@
     function tick() {
       rafPending = false;
       var scrollY = window.scrollY;
-      if (scrollY > heroH) return;
+      if (!heroH || scrollY > heroH) return;
 
       // Fractional pixel paralax — image moves slower than page
       hero.style.setProperty('--als-hero-img-y', (scrollY * 0.28).toFixed(1) + 'px');
@@ -50,8 +50,16 @@
       }
     }
 
-    measure();
-    window.addEventListener('resize', measure, { passive: true });
+    // Phase 7: the height arrives from a ResizeObserver after the browser's own layout,
+    // instead of a synchronous read during start-up.
+    if (window.ResizeObserver) {
+      new ResizeObserver(function (entries) {
+        heroH = entries[0].target.offsetHeight;
+      }).observe(hero);
+    } else {
+      measure();
+      window.addEventListener('resize', measure, { passive: true });
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
@@ -86,10 +94,17 @@
     var vh = window.innerHeight;
     var columns = vw >= 990 ? 4 : vw >= 750 ? 3 : 2;
 
-    document.querySelectorAll('.product-card-wrapper').forEach(function (card, i) {
-      var col = i % columns;
+    // Phase 7: read every card's position before writing any class or style, so the page is
+    // laid out once instead of once per card (on collections that was ~30 forced layouts).
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card-wrapper'));
+    var visible = cards.map(function (card) {
       var rect = card.getBoundingClientRect();
-      var inViewport = rect.top < vh && rect.bottom > 0;
+      return rect.top < vh && rect.bottom > 0;
+    });
+
+    cards.forEach(function (card, i) {
+      var col = i % columns;
+      var inViewport = visible[i];
 
       card.classList.add('als-card-init');
 
@@ -294,10 +309,14 @@
     function tick() {
       rafPending = false;
       if (!panels || !panels.length) return;
-      var scrollY = window.scrollY;
+      // Phase 7: measure every panel first, then write; interleaving the two forced a fresh
+      // layout per panel on every scroll frame.
+      var rects = panels.map(function (panel) {
+        return panel.getBoundingClientRect();
+      });
 
-      panels.forEach(function (panel) {
-        var rect = panel.getBoundingClientRect();
+      panels.forEach(function (panel, i) {
+        var rect = rects[i];
         // Only process panels near the viewport (±200px)
         if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
 

@@ -22,9 +22,13 @@
   display: none;
 }
 
-/* ── Custom liquid ticker wrapper ── */
-.section:has(.sultan-ticker) .section-padding,
-.section:has(.sultan-ticker) [class*='-padding'] {
+/* ── Custom liquid ticker wrapper ──
+   Phase 7: matched through the ticker's own parent. The old form,
+   `.section:has(.sultan-ticker) [class*='-padding']`, put every element with a class into
+   Chrome's :has() invalidation set, so routine class changes anywhere on the page restyled
+   ~1,000 elements at a time (about 40% of all style work during load). */
+.section-padding:has(> .sultan-ticker),
+[class*='-padding']:has(> .sultan-ticker) {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
