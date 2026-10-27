@@ -399,6 +399,23 @@
         ticker.appendChild(el);
       });
 
+      // Constant reading speed whatever the number of messages: one loop is one
+      // group's width at ~40px/s (the speed the ribbon had with two messages).
+      var track = ticker.querySelector('.sultan-ticker__track');
+      var group = ticker.querySelector('.sultan-ticker__group');
+      var lastDur = 0;
+      function pace() {
+        if (!track || !group) return;
+        var dur = group.getBoundingClientRect().width / 40;
+        if (dur > 0 && Math.abs(dur - lastDur) > lastDur * 0.05) {
+          lastDur = dur;
+          track.style.setProperty('--als-ticker-dur', dur.toFixed(1) + 's');
+        }
+      }
+      pace();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(pace);
+      window.addEventListener('resize', pace, { passive: true });
+
       function hold() { ticker.classList.add('is-held'); }
       function letGo() { ticker.classList.remove('is-held'); }
       ticker.addEventListener('pointerdown', hold);

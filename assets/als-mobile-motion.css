@@ -255,7 +255,7 @@
 
 .als-ticker .sultan-ticker__track {
   animation:
-    sultanTickerScroll 40s linear infinite,
+    sultanTickerScroll var(--als-ticker-dur, 40s) linear infinite,
     alsTickerIn 1.4s var(--als-mm-ease-out) both;
 }
 
@@ -270,6 +270,16 @@
 .als-ticker .als-ticker__promo {
   color: #ecc77d;
   font-weight: 600;
+}
+
+/* Linked messages (Refill Pair) read like the rest of the ribbon. */
+.als-ticker a.sultan-ticker__item {
+  text-decoration: none;
+}
+
+.als-ticker a.sultan-ticker__item:focus-visible {
+  outline: 1px solid rgba(236, 199, 125, 0.8);
+  outline-offset: -0.4rem;
 }
 
 /* Separators become the house diamond, breathing slowly. */
@@ -346,7 +356,7 @@
 
 @media screen and (max-width: 749px) {
   .als-ticker .sultan-ticker__track {
-    animation-duration: 32s, 1.4s;
+    animation-duration: var(--als-ticker-dur, 32s), 1.4s;
   }
 
   .als-ticker__sheen {

@@ -42,6 +42,10 @@
 
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} als-col" data-als-col>
   {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- comment -%} Refill Pair offer: every refill (Oud included) is in Refill Bottles. {%- endcomment -%}
+    {%- if collection.handle == 'refill-bottles' or collection.handle == 'oud-perfume-refill' -%}
+      {%- render 'als-refill-offer', variant: 'banner' -%}
+    {%- endif -%}
     <div
       class="als-col-discover page-width"
       data-als-col-discover

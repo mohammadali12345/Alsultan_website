@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Refill Pair offer — collection ribbon card + product-page note
+   Burgundy / gold / ivory from design-tokens.css. Motion is transform/opacity
+   only, runs once, and is off for reduced-motion users.
+   ========================================================================== */
+
+.als-offer {
+  --ao-burgundy: var(--als-burgundy, #4d1723);
+  --ao-burgundy-deep: #3a0f19;
+  --ao-gold: var(--als-gold, #c8952a);
+  --ao-gold-light: #ecc77d;
+  --ao-ivory: var(--als-ivory, #faf8f3);
+  --ao-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The house diamond, as in the announcement ribbon. */
+.als-offer__mark {
+  flex: 0 0 auto;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: linear-gradient(135deg, #f3dca6, var(--ao-gold));
+  box-shadow: 0 0 0.8rem rgba(236, 199, 125, 0.5);
+  transform: rotate(45deg);
+}
+
+/* ── Collection ribbon card ─────────────────────────────────────────────── */
+
+.als-offer--banner {
+  margin-top: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.als-offer--banner .als-offer__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  overflow: hidden;
+  padding: 2rem 2.2rem;
+  border-radius: 1.6rem;
+  color: var(--ao-ivory);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(236, 199, 125, 0.14), transparent 55%),
+    linear-gradient(135deg, var(--ao-burgundy) 0%, var(--ao-burgundy-deep) 100%);
+  box-shadow: 0 1.2rem 3rem -1.8rem rgba(58, 15, 25, 0.55);
+  isolation: isolate;
+  animation: als-offer-rise 0.9s var(--ao-ease) both;
+}
+
+/* Gold hairline set just inside the edge */
+.als-offer--banner .als-offer__card::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid rgba(236, 199, 125, 0.32);
+  border-radius: 1.2rem;
+  pointer-events: none;
+}
+
+.als-offer--banner .als-offer__mark {
+  width: 1rem;
+  height: 1rem;
+}
+
+.als-offer__body {
+  min-width: 0;
+}
+
+.als-offer__eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ao-gold-light);
+}
+
+.als-offer__title {
+  margin: 0;
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.2rem, 5.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: var(--ao-ivory);
+  text-wrap: balance;
+}
+
+.als-offer__title em {
+  font-style: italic;
+  color: var(--ao-gold-light);
+}
+
+.als-offer__note {
+  margin: 0.6rem 0 0;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgba(250, 240, 226, 0.82);
+}
+
+/* A single band of light passes once on arrival. */
+.als-offer__sheen {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 226, 160, 0.16) 50%, transparent 100%);
+  transform: translate3d(-120%, 0, 0);
+  animation: als-offer-sheen 2.4s var(--ao-ease) 0.5s both;
+}
+
+@media screen and (min-width: 750px) {
+  .als-offer--banner {
+    margin-top: 3.2rem;
+  }
+
+  .als-offer--banner .als-offer__card {
+    gap: 2.4rem;
+    padding: 2.6rem 3.6rem;
+  }
+
+  .als-offer__note {
+    font-size: 1.4rem;
+  }
+}
+
+/* ── Product-page note ──────────────────────────────────────────────────── */
+
+.als-offer--note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin: 1.4rem 0 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--als-border-gold, rgba(200, 149, 42, 0.35));
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(250, 243, 228, 0.9), rgba(250, 248, 243, 0.6));
+  animation: als-offer-rise 0.7s var(--ao-ease) 0.2s both;
+}
+
+.als-offer--note .als-offer__mark {
+  margin-top: 0.5rem;
+}
+
+.als-offer__text {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.als-offer__text strong {
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ao-burgundy);
+}
+
+.als-offer__text span {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--als-text-muted, #7a6065);
+}
+
+@keyframes als-offer-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.2rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes als-offer-sheen {
+  to {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .als-offer--banner .als-offer__card,
+  .als-offer--note {
+    animation: none;
+  }
+
+  .als-offer__sheen {
+    display: none;
+  }
+}

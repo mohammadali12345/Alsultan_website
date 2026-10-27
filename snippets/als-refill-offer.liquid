@@ -1,0 +1,32 @@
+{%- comment -%}
+  Refill Pair offer message (automatic discount "Refill Pair – Save $2").
+  The discount itself lives in Shopify; this only tells shoppers about it, and never shows
+  fixed pair prices because Oud and a few other refills are priced differently.
+
+  Usage:
+  {% render 'als-refill-offer', variant: 'banner' %}  – Refill collections
+  {% render 'als-refill-offer', variant: 'note' %}    – refill product pages
+{%- endcomment -%}
+{{ 'als-refill-offer.css' | asset_url | stylesheet_tag }}
+
+{%- if variant == 'banner' -%}
+  <aside class="als-offer als-offer--banner page-width" aria-label="Refill pair offer">
+    <div class="als-offer__card">
+      <span class="als-offer__mark" aria-hidden="true"></span>
+      <div class="als-offer__body">
+        <p class="als-offer__eyebrow">The Refill Pair</p>
+        <p class="als-offer__title">Buy any 2 refill bottles <em>&amp; save $2</em></p>
+        <p class="als-offer__note">Mix any size, any fragrance. $2 off every pair, applied automatically in your cart.</p>
+      </div>
+      <span class="als-offer__sheen" aria-hidden="true"></span>
+    </div>
+  </aside>
+{%- else -%}
+  <div class="als-offer als-offer--note">
+    <span class="als-offer__mark" aria-hidden="true"></span>
+    <p class="als-offer__text">
+      <strong>Buy any 2 refill bottles &amp; save $2</strong>
+      <span>Mix any size, any fragrance &middot; applied automatically in your cart</span>
+    </p>
+  </div>
+{%- endif -%}

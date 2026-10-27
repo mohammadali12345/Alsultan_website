@@ -151,6 +151,22 @@
                     </p>
                   {%- endif -%}
                 </div>
+                {%- comment -%}
+                  Refill Pair offer note. Kept outside #price-… so variant changes, which
+                  replace that element, leave it in place.
+                {%- endcomment -%}
+                {%- liquid
+                  assign als_is_refill = false
+                  for als_collection in product.collections
+                    if als_collection.handle == 'refill-bottles'
+                      assign als_is_refill = true
+                      break
+                    endif
+                  endfor
+                -%}
+                {%- if als_is_refill -%}
+                  {%- render 'als-refill-offer', variant: 'note' -%}
+                {%- endif -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
