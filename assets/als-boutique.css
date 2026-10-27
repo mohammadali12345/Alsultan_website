@@ -1008,3 +1008,38 @@ cart-drawer .drawer__inner-empty .button::after {
     background-size: 100% 100%;
   }
 }
+
+/* ── Phase 8: comfortable tap areas, no visual change ──────────────────────
+   These text-style controls are 16–19px tall. An invisible layer gives each one a 44px-tall
+   touch target (WCAG 2.5.5) without moving anything. */
+.luxury-hero__pagination-item,
+.cg__view-all,
+.vss__cta,
+.pc__view-all,
+.ts__panel-next,
+.ts__next-btn {
+  position: relative;
+}
+
+.luxury-hero__pagination-item::before,
+.cg__view-all::before,
+.vss__cta::before,
+.pc__view-all::before,
+.ts__panel-next::before,
+.ts__next-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+}
+
+/* Phase 8: a long footer link (the contact e-mail) could not wrap inside its narrow tablet
+   column and pushed the page 40px wider than the screen at 750–989px. */
+.footer-block__details-content .list-menu__item {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
