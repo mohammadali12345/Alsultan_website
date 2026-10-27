@@ -27,6 +27,7 @@
 | Date | Phase | Commit | Backup theme | Files |
 |---|---|---|---|---|
 | 2026-10-27 | 7 | b62522f | 166671122530 | 5 (see `phase-7-performance.md`) |
+| 2026-10-28 | 7.2, 8, 9 | 2f3e960, fc6db10, 51054f6 | 166679248994 | 10 (see `deploy-2026-10-28-phases-7.2-9.md`) |
 
 ## Phase checklist
 - [x] Phase 7: deployed and verified (`phase-7-performance.md`)
@@ -38,21 +39,18 @@
 - [x] Phase 9.1: audit and proposals P1–P6 (`phase-9.1-conversion-flow.md`)
 - [x] Phase 10: final pass (`phase-10-final-report.md`)
 
-## Deploy queue: tested on dev, NOT on live
-All of it is blocked by Shopify's 20-theme limit: no slot for a fresh backup theme. Once the owner deletes old unpublished themes, deploy everything in one step (live currently equals `b62522f` for all 10 files):
+## Deploy queue
+Empty. Phases 7.2–9 were deployed on 2026-10-28; live equals `51054f6` for all 15 Phase 7–9 files.
+Rollback for the latest deploy: publish backup 166679248994, or push the `b62522f` versions of the 10 files.
 
-```
-bash docs/tools/deploy.sh p72-p9 b62522f 51054f6 assets/als-boutique.css assets/als-boutique.js assets/als-pdp.css assets/section-main-product-premium.css assets/base.css sections/header.liquid layout/theme.liquid assets/als-collection.js sections/custom-store-features.liquid sections/section_testimonials_slider.liquid
-```
-
-Then run the live regression suite (see `phase-7-performance.md`), push to GitHub, and log the backup ID here.
-Rollback: publish the backup theme, or push the `b62522f` versions of the 10 files.
+## Theme slots
+18 themes, including the development theme. 3 redundant backups were deleted with owner approval (`theme-audit-2026-10-28.md`).
 
 ## Owner actions waiting
-1. Delete old unpublished themes (list in `phase-7.2-mobile-performance.md`) to unblock deploys.
-2. Fix the footer e-mail `@gmail.con` → `.com`.
-3. Decide on the Phase 7.1 pixel and app items, and proposals P1–P6 in `phase-9.1-conversion-flow.md`.
-4. Re-upload the mobile hero image at ≥1290 px wide.
+1. Delivery wording (Lebanon only vs worldwide) and "Security Payments" → "Secure payments" (`deploy-2026-10-28-phases-7.2-9.md`, section 5).
+2. Footer e-mail menu item links to `/collections/victorias-secret`; change it to a `mailto:` link.
+3. Re-upload the mobile hero slides at 1290 × 1720 (sources are 750 × 1000).
+4. Phase 7.1 pixel and app decisions, and proposals P1–P6 (`phase-9.1-conversion-flow.md`).
 
 ## Next exact action
-If a theme slot is free: run the deploy command above, then the live regression suite. Otherwise: wait for owner decisions.
+Wait for the owner's decisions above.
