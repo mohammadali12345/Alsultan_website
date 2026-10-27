@@ -277,10 +277,38 @@
     );
   }
 
+  /* Overlay state on <html> (Phase 7.2): chat widgets hide while search, menu or cart is open.
+     Mirrored here so the CSS needs no body:has(), which made every node a tracking script added
+     to <body> restyle the whole page. MutationObserver callbacks run before the next frame, so
+     the widgets hide in the same frame as before. */
+  var overlayObserver = null;
+
+  function syncOverlays() {
+    var root = document.documentElement;
+    root.classList.toggle('als-ov-search', !!document.querySelector('details-modal.header__search details[open]'));
+    root.classList.toggle('als-ov-menu', !!document.querySelector('header-drawer details[open]'));
+    root.classList.toggle('als-ov-cart', !!document.querySelector('cart-drawer.active'));
+  }
+
+  function watchOverlays() {
+    if (!overlayObserver) overlayObserver = new MutationObserver(syncOverlays);
+    document.querySelectorAll('details-modal.header__search, header-drawer, cart-drawer').forEach(function (node) {
+      if (node.dataset.alsOverlay) return;
+      node.dataset.alsOverlay = 'true';
+      if (node.tagName === 'CART-DRAWER') {
+        overlayObserver.observe(node, { attributes: true, attributeFilter: ['class'] });
+      } else {
+        overlayObserver.observe(node, { attributes: true, attributeFilter: ['open'], subtree: true });
+      }
+    });
+    syncOverlays();
+  }
+
   function boot() {
     initMenu();
     initSearch();
     initCart();
+    watchOverlays();
   }
 
   if (document.readyState === 'loading') {

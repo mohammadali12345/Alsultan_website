@@ -1224,10 +1224,10 @@ body.product-premium-sticky-active {
 /* On PDP: raise third-party chat widgets (Carthike, WhatsApp) above the main ATC and sticky bar
    so they never intercept taps intended for the primary purchase CTA. */
 @media screen and (max-width: 480px) {
-  body:has(.product-premium) #carthike-chat-button-container,
-  body:has(.product-premium) #carthike-share-button-container,
-  body:has(.product-premium) .wa-popup-container,
-  body:has(.product-premium) .whatsapp-widget-container {
+  html.als-pdp-page body #carthike-chat-button-container,
+  html.als-pdp-page body #carthike-share-button-container,
+  html.als-pdp-page body .wa-popup-container,
+  html.als-pdp-page body .whatsapp-widget-container {
     bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }

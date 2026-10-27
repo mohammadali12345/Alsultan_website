@@ -39,6 +39,17 @@
       header-drawer {
         display: none;
       }
+
+      /* Phase 7.2: was `body:has(.section-header .header:not(.drawer-menu)) ...` in base.css */
+      body .utility-bar .page-width {
+        padding-left: 5rem;
+        padding-right: 5rem;
+      }
+    }
+  {%- else -%}
+    /* Phase 7.2: was `body:has(.section-header .drawer-menu) ...` in base.css */
+    body .announcement-bar-section .page-width {
+      max-width: 100%;
     }
   {%- endif -%}
 

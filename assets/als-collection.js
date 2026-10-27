@@ -167,12 +167,25 @@
   }
 
   function prepareCards(grid, cards) {
+    // Phase 7.2: every read (column count, card positions) happens before the first write, so the
+    // page is styled once here instead of twice. On the first pass `als-col-card` has no visual
+    // effect yet (`als-col-motion` is added afterwards), so positions are the same either way.
     var cols = columns(grid);
+    var observe = !REDUCED && 'IntersectionObserver' in window;
+    var motion = document.documentElement.classList.contains('als-col-motion');
+    var vh = window.innerHeight;
+    var onScreen =
+      observe && !motion
+        ? cards.map(function (c) {
+            var r = c.getBoundingClientRect();
+            return r.top < vh && r.bottom > 0;
+          })
+        : [];
     cards.forEach(function (card, i) {
       card.classList.add('als-col-card');
       card.style.setProperty('--col', i % cols);
     });
-    if (REDUCED || !('IntersectionObserver' in window)) {
+    if (!observe) {
       cards.forEach(function (c) {
         c.classList.add('is-in');
       });
@@ -190,14 +203,7 @@
         { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
       );
     }
-    // Cards already on screen at load appear immediately (no blank flash). Phase 7: all
-    // positions are read first, then classes written, so this costs one layout, not one per card.
-    var motion = document.documentElement.classList.contains('als-col-motion');
-    var vh = window.innerHeight;
-    var onScreen = cards.map(function (c) {
-      var r = c.getBoundingClientRect();
-      return r.top < vh && r.bottom > 0;
-    });
+    // Cards already on screen at load appear immediately (no blank flash).
     cards.forEach(function (c, i) {
       if (onScreen[i] && !motion) {
         c.classList.add('is-in');

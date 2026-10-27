@@ -1461,11 +1461,12 @@ html.als-viewer-lock body {
   }
 }
 
-/* Chat widgets step aside while they cover a buy control (see als-pdp.js) */
-body:has(.product-premium) #carthike-chat-button-container,
-body:has(.product-premium) #carthike-share-button-container,
-body:has(.product-premium) .wa-popup-container,
-body:has(.product-premium) .whatsapp-widget-container {
+/* Chat widgets step aside while they cover a buy control (see als-pdp.js).
+   Phase 7.2: `als-pdp-page` is set on <html> for product pages in theme.liquid (was body:has). */
+html.als-pdp-page body #carthike-chat-button-container,
+html.als-pdp-page body #carthike-share-button-container,
+html.als-pdp-page body .wa-popup-container,
+html.als-pdp-page body .whatsapp-widget-container {
   transition: opacity 0.25s ease !important;
 }
 

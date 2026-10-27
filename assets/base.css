@@ -82,9 +82,8 @@
   padding: 0 1.5rem;
 }
 
-body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
-  max-width: 100%;
-}
+/* Phase 7.2: the drawer-menu / non-drawer announcement-bar rules that used body:has() now
+   live in sections/header.liquid, which knows the menu type directly. */
 
 .page-width.drawer-menu {
   max-width: 100%;
@@ -2209,11 +2208,6 @@ input[type='checkbox'] {
 }
 
 @media screen and (min-width: 990px) {
-  body:has(.section-header .header:not(.drawer-menu)) .utility-bar .page-width {
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
   .announcement-bar-slider {
     width: 60%;
   }

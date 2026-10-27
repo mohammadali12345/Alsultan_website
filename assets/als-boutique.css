@@ -360,9 +360,11 @@ predictive-search[loading]::after {
   padding-bottom: max(1.2rem, env(safe-area-inset-bottom, 0px));
 }
 
-/* Chat widgets sit at z-index 1e6 and would cover open search or menu */
-body:has(details-modal.header__search details[open]) :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container),
-body:has(header-drawer details[open]) :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container) {
+/* Chat widgets sit at z-index 1e6 and would cover open search or menu.
+   Phase 7.2: the open state is mirrored onto <html> by als-boutique.js (watchOverlays). A
+   `body:has()` rule made every node a tracking script added to <body> restyle the page. */
+html.als-ov-search body :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container),
+html.als-ov-menu body :is(#carthike-chat-button-container, #carthike-share-button-container, .wa-popup-container, .whatsapp-widget-container) {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -545,10 +547,10 @@ predictive-search[open] .alsb-search-start {
 /* ── 3. Cart drawer (Stage 3) — layered on cart-premium.css ────────────── */
 
 /* Chat widgets never float over the open cart */
-body:has(cart-drawer.active) #carthike-chat-button-container,
-body:has(cart-drawer.active) #carthike-share-button-container,
-body:has(cart-drawer.active) .wa-popup-container,
-body:has(cart-drawer.active) .whatsapp-widget-container {
+html.als-ov-cart body #carthike-chat-button-container,
+html.als-ov-cart body #carthike-share-button-container,
+html.als-ov-cart body .wa-popup-container,
+html.als-ov-cart body .whatsapp-widget-container {
   opacity: 0 !important;
   pointer-events: none !important;
 }
