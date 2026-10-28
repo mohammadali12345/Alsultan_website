@@ -1,0 +1,633 @@
+{
+  "_note": "Internal supplier catalogue moved out of the storefront bundle (was shipped to every visitor in assets/perfume-builder.js). Source: perfume-builder.js @ 1156904. availability values were placeholders (all \"available\"), not live stock.",
+  "items": [
+    {
+      "id": "inv-01",
+      "supplierNumber": "FR1155698",
+      "supplierName": "BERGAMOT",
+      "normalizedName": "Bergamot",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-02",
+      "supplierNumber": "FR1155699",
+      "supplierName": "BLACKCURRANT",
+      "normalizedName": "Blackcurrant",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "fruity",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-03",
+      "supplierNumber": "FR1155700",
+      "supplierName": "LEMON",
+      "normalizedName": "Lemon",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-04",
+      "supplierNumber": "FR1155701",
+      "supplierName": "PEACH BLOSSOM",
+      "normalizedName": "Peach Blossom",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "fruity"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-05",
+      "supplierNumber": "FR1155703",
+      "supplierName": "ROSE WARDIA",
+      "normalizedName": "Rose Wardia",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "rose"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-06",
+      "supplierNumber": "FR1155704",
+      "supplierName": "WHITE TEA",
+      "normalizedName": "White Tea",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "fresh",
+        "tea"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-07",
+      "supplierNumber": "FR1155705",
+      "supplierName": "MANDARINE",
+      "normalizedName": "Mandarin",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-08",
+      "supplierNumber": "FR1155706",
+      "supplierName": "LOTUS BLOSSOM",
+      "normalizedName": "Lotus Blossom",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-09",
+      "supplierNumber": "FR-20940",
+      "supplierName": "ROSEWOOD",
+      "normalizedName": "Rosewood",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "woody"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-10",
+      "supplierNumber": "FR1156258",
+      "supplierName": "GERANIUM",
+      "normalizedName": "Geranium",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "green"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-11",
+      "supplierNumber": "ES-386",
+      "supplierName": "YLANG YLANG",
+      "normalizedName": "Ylang Ylang",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-12",
+      "supplierNumber": "FR1156259",
+      "supplierName": "GREEN TEA",
+      "normalizedName": "Green Tea",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "fresh",
+        "tea"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-13",
+      "supplierNumber": "FR-3456",
+      "supplierName": "ORANGE",
+      "normalizedName": "Orange",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-14",
+      "supplierNumber": "FR1156260",
+      "supplierName": "GINGER",
+      "normalizedName": "Ginger",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "spice"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-15",
+      "supplierNumber": "FR1156261",
+      "supplierName": "CINNAMON",
+      "normalizedName": "Cinnamon",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "spice",
+        "warm"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-16",
+      "supplierNumber": "FR1156262",
+      "supplierName": "ORANGE BLOSSOM",
+      "normalizedName": "Orange Blossom",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-17",
+      "supplierNumber": "FR1156263",
+      "supplierName": "CHERRY BLOSSOM",
+      "normalizedName": "Cherry Blossom",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-18",
+      "supplierNumber": "FR1156264",
+      "supplierName": "BLACK MUSK",
+      "normalizedName": "Black Musk",
+      "type": "base",
+      "availability": "available",
+      "tags": [
+        "musk",
+        "base"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-19",
+      "supplierNumber": "FR1156265",
+      "supplierName": "SANDALWOOD BASE",
+      "normalizedName": "Sandalwood Base",
+      "type": "base",
+      "availability": "available",
+      "tags": [
+        "woody",
+        "base"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-20",
+      "supplierNumber": "FR1156266",
+      "supplierName": "MUSK BASE",
+      "normalizedName": "Musk Base",
+      "type": "base",
+      "availability": "available",
+      "tags": [
+        "musk",
+        "base"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-21",
+      "supplierNumber": "FR1156267",
+      "supplierName": "AMBER BASE",
+      "normalizedName": "Amber Base",
+      "type": "base",
+      "availability": "available",
+      "tags": [
+        "amber",
+        "base"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-22",
+      "supplierNumber": "FR1156268",
+      "supplierName": "FRAISE (STRAWBERRY)",
+      "normalizedName": "Strawberry",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "fruity"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-23",
+      "supplierNumber": "ES-397",
+      "supplierName": "JASMINE BL",
+      "normalizedName": "Jasmine",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-24",
+      "supplierNumber": "R00532",
+      "supplierName": "ISO E SUPER",
+      "normalizedName": "Iso E Super",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "woody",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-25",
+      "supplierNumber": "ES-267",
+      "supplierName": "LAVENDER OIL REC",
+      "normalizedName": "Lavender",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "fresh",
+        "aromatic"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-26",
+      "supplierNumber": "FR 3003",
+      "supplierName": "DPM",
+      "normalizedName": "DPM",
+      "type": "solvent",
+      "availability": "available",
+      "tags": [
+        "solvent",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-27",
+      "supplierNumber": "",
+      "supplierName": "LEMON GRASSE",
+      "normalizedName": "Lemongrass",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "green"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-28",
+      "supplierNumber": "",
+      "supplierName": "TANGERINE",
+      "normalizedName": "Tangerine",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-29",
+      "supplierNumber": "",
+      "supplierName": "HEDIONE",
+      "normalizedName": "Hedione",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-30",
+      "supplierNumber": "",
+      "supplierName": "CHAMOMILE",
+      "normalizedName": "Chamomile",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "soft"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-31",
+      "supplierNumber": "",
+      "supplierName": "LIME ESS. OIL REC",
+      "normalizedName": "Lime",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "citrus",
+        "top"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-32",
+      "supplierNumber": "",
+      "supplierName": "CALONE",
+      "normalizedName": "Calone",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "aquatic",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-33",
+      "supplierNumber": "",
+      "supplierName": "CEDARWOOD OIL REC",
+      "normalizedName": "Cedarwood",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "woody"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-34",
+      "supplierNumber": "",
+      "supplierName": "GALAXOLIDE",
+      "normalizedName": "Galaxolide",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "musk",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-35",
+      "supplierNumber": "",
+      "supplierName": "ETHYL VANILLIN",
+      "normalizedName": "Ethyl Vanillin",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "gourmand",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-36",
+      "supplierNumber": "",
+      "supplierName": "ALPHA DAMASCONE",
+      "normalizedName": "Alpha Damascone",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "fruity",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-37",
+      "supplierNumber": "",
+      "supplierName": "ROSE OIL",
+      "normalizedName": "Rose Oil",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "floral",
+        "rose"
+      ],
+      "customerFacing": true
+    },
+    {
+      "id": "inv-38",
+      "supplierNumber": "",
+      "supplierName": "AMBROXAN",
+      "normalizedName": "Ambroxan",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "amber",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-39",
+      "supplierNumber": "",
+      "supplierName": "CADE OIL BL",
+      "normalizedName": "Cade Oil",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "smoky",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-40",
+      "supplierNumber": "",
+      "supplierName": "CASHMERAN",
+      "normalizedName": "Cashmeran",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "musky",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-41",
+      "supplierNumber": "",
+      "supplierName": "CALONE 10%",
+      "normalizedName": "Calone 10%",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "aquatic",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-42",
+      "supplierNumber": "",
+      "supplierName": "CEDRAMBER",
+      "normalizedName": "Cedramber",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "woody",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-43",
+      "supplierNumber": "",
+      "supplierName": "COUMARIN",
+      "normalizedName": "Coumarin",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "gourmand",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-44",
+      "supplierNumber": "",
+      "supplierName": "ETHYL MALTOL",
+      "normalizedName": "Ethyl Maltol",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "gourmand",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-45",
+      "supplierNumber": "",
+      "supplierName": "HABANOLIDE FIRMENICH",
+      "normalizedName": "Habanolide",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "musk",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-46",
+      "supplierNumber": "",
+      "supplierName": "DI HYDRO MYRCENOL DHM",
+      "normalizedName": "Dihydro Myrcenol",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "fresh",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-47",
+      "supplierNumber": "",
+      "supplierName": "HELVETOLIDE",
+      "normalizedName": "Helvetolide",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "musk",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-48",
+      "supplierNumber": "",
+      "supplierName": "NORLIMBANOL",
+      "normalizedName": "Norlimbanol",
+      "type": "aroma-chemical",
+      "availability": "available",
+      "tags": [
+        "woody",
+        "internal"
+      ],
+      "customerFacing": false
+    },
+    {
+      "id": "inv-49",
+      "supplierNumber": "",
+      "supplierName": "SANTAL OIL R",
+      "normalizedName": "Santal Oil",
+      "type": "essential-oil",
+      "availability": "available",
+      "tags": [
+        "woody",
+        "sandalwood"
+      ],
+      "customerFacing": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{% render 'perfume-builder',
+  builder_id: section.id,
+  eyebrow: section.settings.eyebrow,
+  heading: section.settings.heading,
+  body: section.settings.body,
+  cta_label: section.settings.cta_label,
+  cta_microcopy: section.settings.cta_microcopy,
+  desktop_image: section.settings.desktop_image,
+  mobile_image: section.settings.mobile_image,
+  padding_desktop: section.settings.padding_desktop,
+  padding_mobile: section.settings.padding_mobile
+%}
+
+{% schema %}
+{
+  "name": "Perfume Builder",
+  "tag": "section",
+  "class": "section-perfume-builder",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Intro hero"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "AL SULTAN SIGNATURE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Create a Fragrance That Is Entirely Yours."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Your scent should feel as personal as your signature. Tell us what you love, shape your fragrance profile and create a perfume made around you."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Primary CTA",
+      "default": "BEGIN YOUR CREATION"
+    },
+    {
+      "type": "text",
+      "id": "cta_microcopy",
+      "label": "CTA microcopy",
+      "default": "Takes only a few minutes."
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop hero image",
+      "info": "Recommended 1920 × 1100"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile hero image",
+      "info": "Recommended 1000 × 1350. Separate art — not a crop of desktop."
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop outer padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile outer padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Perfume Builder"
+    }
+  ]
+}
+{% endschema %}

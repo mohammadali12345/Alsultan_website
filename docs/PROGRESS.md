@@ -52,5 +52,12 @@ Rollback for the latest deploy: publish backup 166679248994, or push the `b62522
 3. Re-upload the mobile hero slides at 1290 × 1720 (sources are 750 × 1000).
 4. Phase 7.1 pixel and app decisions, and proposals P1–P6 (`phase-9.1-conversion-flow.md`).
 
+## Perfume builder (branch `feat/perfume-builder-atelier`, 2026-10-28)
+- Built and tested on the **dev theme only** (166458294370). Nothing published live. Ordering is in preview mode.
+- Docs, recommendation rules and owner decisions: `docs/perfume-builder/README.md`.
+- Dev files pushed: `assets/perfume-builder.js`, `assets/perfume-builder-notes.js`, `assets/perfume-builder.css`, `assets/perfume-builder-bottle.webp`, `snippets/perfume-builder.liquid`.
+- Review media (not committed): `review-media/perfume-builder-2026-10-28/`.
+- Gate: Stage A review → owner approval (Stage B) → only then live backup, conflict check, deploy, live regression (Stage C).
+
 ## Next exact action
-Wait for the owner's decisions above.
+Wait for Stage A review of the perfume builder, and for the owner's decisions above.

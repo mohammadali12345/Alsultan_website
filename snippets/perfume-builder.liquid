@@ -1,0 +1,181 @@
+{%- comment -%}
+  Shared Create Your Perfume builder markup.
+  Used by section-perfume-builder (custom page template) and TEMP local Default-page override.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+{{ 'perfume-builder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'perfume-builder-notes.js' | asset_url }}" defer></script>
+<script src="{{ 'perfume-builder.js' | asset_url }}" defer></script>
+{%- assign pb_bottle = 'perfume-builder-bottle.webp' | asset_url -%}
+
+{%- liquid
+  assign pb_id = builder_id | default: 'perfume-builder'
+  assign pb_eyebrow = eyebrow | default: 'AL SULTAN SIGNATURE'
+  assign pb_heading = heading | default: 'Create a Fragrance That Is Entirely Yours.'
+  assign pb_body = body | default: 'Your scent should feel as personal as your signature. Tell us what you love, shape your fragrance profile and create a perfume made around you.'
+  assign pb_cta = cta_label | default: 'BEGIN YOUR CREATION'
+  assign pb_micro = cta_microcopy | default: 'Takes only a few minutes.'
+  assign pad_d = padding_desktop | default: 0
+  assign pad_m = padding_mobile | default: 0
+  assign hero_alt = pb_heading
+-%}
+
+<section
+  id="PerfumeBuilder-{{ pb_id }}"
+  class="perfume-builder"
+  style="--pb-pad-d: {{ pad_d }}px; --pb-pad-m: {{ pad_m }}px;"
+  data-perfume-builder
+  data-section-id="{{ pb_id }}"
+  data-pb-bottle="{{ pb_bottle }}"
+>
+  <p class="visually-hidden" aria-live="polite" data-pb-announce></p>
+  <div class="pb-intro" data-pb-intro>
+    <div class="pb-intro__inner page-width">
+      <div class="pb-intro__content">
+        {%- if pb_eyebrow != blank -%}
+          <p class="pb-intro__eyebrow">{{ pb_eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if pb_heading != blank -%}
+          <h1 class="pb-intro__heading">{{ pb_heading | escape }}</h1>
+        {%- endif -%}
+
+        {%- if pb_body != blank -%}
+          <p class="pb-intro__body">{{ pb_body | escape }}</p>
+        {%- endif -%}
+
+        <div class="pb-intro__actions">
+          <button type="button" class="pb-intro__cta" data-pb-start>
+            {{ pb_cta | escape }}
+            <span class="pb-intro__cta-arrow" aria-hidden="true">→</span>
+          </button>
+          {%- if pb_micro != blank -%}
+            <p class="pb-intro__micro">{{ pb_micro | escape }}</p>
+          {%- endif -%}
+          <p class="pb-intro__resume" data-pb-resume hidden>
+            <button type="button" class="pb-intro__resume-btn" data-pb-resume-btn>Continue your unfinished creation</button>
+          </p>
+        </div>
+      </div>
+
+      <div class="pb-intro__visual">
+        <picture class="pb-intro__picture">
+          {%- if mobile_image != blank -%}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ mobile_image | image_url: width: 1000 }} 1000w, {{ mobile_image | image_url: width: 750 }} 750w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {%- if desktop_image != blank -%}
+            {{
+              desktop_image
+              | image_url: width: 1920
+              | image_tag:
+                class: 'pb-intro__image',
+                loading: 'eager',
+                widths: '800,1200,1600,1920',
+                sizes: '(min-width: 990px) 48vw, 100vw',
+                alt: hero_alt
+            }}
+          {%- elsif mobile_image != blank -%}
+            {{
+              mobile_image
+              | image_url: width: 1350
+              | image_tag:
+                class: 'pb-intro__image',
+                loading: 'eager',
+                widths: '600,1000,1350',
+                sizes: '100vw',
+                alt: hero_alt
+            }}
+          {%- else -%}
+            <div class="pb-intro__fallback">
+              <div class="pb-scene pb-scene--intro" aria-hidden="true">
+                <span class="pb-scene__light pb-scene__light--a"></span>
+                <span class="pb-scene__light pb-scene__light--b"></span>
+                <span class="pb-scene__floor"></span>
+                <img class="pb-scene__bottle" src="{{ pb_bottle }}" alt="" width="265" height="532" fetchpriority="high">
+                <img class="pb-scene__reflection" src="{{ pb_bottle }}" alt="" width="265" height="532">
+              </div>
+              <p class="pb-intro__caption">The Al Sultan atelier bottle · ribbed glass, gold cap</p>
+            </div>
+          {%- endif -%}
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb-shell" data-pb-shell hidden>
+    <div class="pb-shell__inner page-width" data-pb-shell-top>
+      {%- comment -%} Desktop: Shipment-System connected journey (6 stages) {%- endcomment -%}
+      <nav class="pb-journey" data-pb-journey aria-label="Fragrance creation journey">
+        <ol class="pb-journey__list">
+          <li class="pb-journey__item" data-journey="you"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">You</span></button></li>
+          <li class="pb-journey__item" data-journey="style"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">Your Style</span></button></li>
+          <li class="pb-journey__item" data-journey="scent"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">Your Scent</span></button></li>
+          <li class="pb-journey__item" data-journey="intensity"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">Intensity</span></button></li>
+          <li class="pb-journey__item" data-journey="personalize"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">Personalize</span></button></li>
+          <li class="pb-journey__item" data-journey="perfume"><button type="button" class="pb-journey__btn" disabled><span class="pb-journey__dot"><span class="pb-journey__dot-core"></span></span><span class="pb-journey__label">Your Perfume</span></button></li>
+        </ol>
+        <div class="pb-journey__path" aria-hidden="true">
+          <div class="pb-journey__path-fill" data-pb-path-fill></div>
+          <div class="pb-journey__path-energy" data-pb-path-energy></div>
+        </div>
+      </nav>
+
+      {%- comment -%} Mobile: compact progress — 03 / 06 + stage label {%- endcomment -%}
+      <div class="pb-mobile-progress" data-pb-mobile-progress aria-label="Creation progress">
+        <div class="pb-mobile-progress__row">
+          <span class="pb-mobile-progress__count" data-pb-mobile-count>01 / 06</span>
+          <span class="pb-mobile-progress__label" data-pb-mobile-label>You</span>
+        </div>
+        <div class="pb-mobile-progress__track" aria-hidden="true">
+          <div class="pb-mobile-progress__fill" data-pb-mobile-fill></div>
+        </div>
+      </div>
+
+      <div class="pb-workspace">
+        {%- comment -%} Atelier stage: the real bottle, lit by the chosen style {%- endcomment -%}
+        <aside class="pb-stage" data-pb-stage aria-label="Your creation">
+          <div class="pb-scene pb-scene--stage" aria-hidden="true">
+            <span class="pb-scene__light pb-scene__light--a"></span>
+            <span class="pb-scene__light pb-scene__light--b"></span>
+            <span class="pb-scene__floor"></span>
+            <img class="pb-scene__bottle" src="{{ pb_bottle }}" alt="" width="265" height="532" loading="lazy" decoding="async">
+            <img class="pb-scene__reflection" src="{{ pb_bottle }}" alt="" width="265" height="532" loading="lazy" decoding="async">
+          </div>
+          <div class="pb-stage__meta">
+            <p class="pb-stage__kicker" data-pb-stage-style>Your creation</p>
+            <p class="pb-stage__character" data-pb-character>Awaiting your first choice</p>
+            <ul class="pb-stage__notes" data-pb-stage-notes hidden></ul>
+            <button type="button" class="pb-stage__toggle" data-pb-profile-toggle aria-expanded="false" aria-controls="PerfumeBuilderProfile-{{ pb_id }}" hidden>
+              Scent personality <span class="pb-stage__chev" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="pb-stage__profile" id="PerfumeBuilderProfile-{{ pb_id }}" data-pb-profile></div>
+        </aside>
+
+        <div class="pb-main">
+          <div class="pb-step" data-pb-step-panel></div>
+
+          <div class="pb-actions" data-pb-actions>
+            <p class="pb-actions__hint" id="PerfumeBuilderHint-{{ pb_id }}" data-pb-hint aria-live="polite"></p>
+            <div class="pb-actions__row">
+              <button type="button" class="pb-actions__back" data-pb-back>
+                <span aria-hidden="true">←</span> Back
+              </button>
+              <button type="button" class="pb-actions__continue" data-pb-continue aria-describedby="PerfumeBuilderHint-{{ pb_id }}" disabled>
+                <span data-pb-continue-label>Continue</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

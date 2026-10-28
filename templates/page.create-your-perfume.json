@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "perfume_builder": {
+      "type": "section-perfume-builder",
+      "settings": {
+        "eyebrow": "AL SULTAN SIGNATURE",
+        "heading": "Create a Fragrance That Is Entirely Yours.",
+        "body": "Your scent should feel as personal as your signature. Tell us what you love, shape your fragrance profile and create a perfume made around you.",
+        "cta_label": "BEGIN YOUR CREATION",
+        "cta_microcopy": "Takes only a few minutes.",
+        "padding_desktop": 0,
+        "padding_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "perfume_builder"
+  ]
+}
