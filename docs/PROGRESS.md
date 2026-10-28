@@ -104,7 +104,7 @@ Rollback for the latest deploy: publish backup 166679248994, or push the `b62522
    - `node docs/perfume-builder/tests/engine-test.js`
    - `PW=<playwright module> CHROME=<chrome.exe> node docs/perfume-builder/tests/flow-test.js`
    - Playwright and Chromium 1243 are under `%LOCALAPPDATA%/ms-playwright`.
-4. Re-record if needed with `demo-video.js`, then convert to MP4 with Windows Media Foundation (PowerShell `MediaTranscoder`; the recipe is in the session notes). Record mobile at 390×844 and upscale while converting.
+4. Re-record if needed with `demo-video.js`, then convert to MP4 with `docs/perfume-builder/tools/to-mp4.ps1 -In x.webm -Out x.mp4 -Width W -Height H` (Windows Media Foundation, H.264). Record mobile at 390×844 and upscale while converting.
 5. Rebuild the bottle layers with `python docs/perfume-builder/tools/bottle-layers.py <photo> <out>`, then convert to WebP.
 6. **Stage C (only after the user explicitly approves publication):**
    - Make a verified live backup and run the conflict check with `docs/tools/deploy.sh`.
