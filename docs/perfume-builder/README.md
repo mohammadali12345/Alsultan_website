@@ -1,4 +1,4 @@
-# Create Your Own Perfume builder
+# Create Your Own Perfume builder (V2: guided atelier)
 
 Status (2026-10-28): **development theme only (166458294370). Not on the live theme.** Ordering is in **preview mode**: no product, price, cart or checkout connection exists.
 
@@ -9,112 +9,159 @@ https://al-sultancosmetics.com/pages/about-us?view=create-your-perfume&preview_t
 
 | File | Role |
 |---|---|
-| `snippets/perfume-builder.liquid` | Markup: intro, journey, atelier stage, step panel, action dock. Loads the builder CSS/JS, so they load only on pages that render this snippet. |
-| `sections/section-perfume-builder.liquid` | Section wrapper with theme-editor settings (unchanged). |
-| `templates/page.create-your-perfume.json` | Page template containing the section (unchanged). |
-| `assets/perfume-builder-notes.js` | **Reviewable metadata layer**: notes, families, harmony table, styles, pairings. |
-| `assets/perfume-builder.js` | Engine, state, validation, history and refresh, rendering. |
-| `assets/perfume-builder.css` | Styles; mood colours come from CSS variables set by the JS. |
-| `assets/perfume-builder-bottle.webp` | Transparent cutout made from the owner's photo of the real bottle (265 × 532, 83 KB). |
-| `docs/perfume-builder/raw-inventory.json` | Internal supplier catalogue (49 materials). **Not deployed**; see "Audit" below. |
+| `snippets/perfume-builder.liquid` | Markup: intro scene, progress, stage (scene + identity), step panel, action dock. Loads the builder CSS/JS/images, so they load only where this snippet renders. |
+| `sections/section-perfume-builder.liquid` | Section wrapper with theme-editor settings (V2 default copy). |
+| `templates/page.create-your-perfume.json` | Page template containing the section (V2 copy). |
+| `assets/perfume-builder-notes.js` | **Reviewable metadata layer**: notes, families, harmony, styles (with scene palettes and plain wording), family tones, recipient tie-breaker, pairings. |
+| `assets/perfume-builder.js` | Engine, state, validation, history and refresh, scene, rendering. |
+| `assets/perfume-builder.css` | Styles. Scene colours are registered custom properties (`@property`), so lighting changes interpolate smoothly. |
+| `assets/perfume-builder-glass.webp` | Real bottle glass, cap and base (from the owner's photo), with the liquid cavity cleared. 68 KB. |
+| `assets/perfume-builder-relief.webp` | The real rib highlights and shadows inside the cavity, drawn over the liquid. 34 KB. |
+| `assets/perfume-builder-liquid.webp` | Alpha mask for the liquid (cavity plus a faint tint in the thick base). 8 KB. |
+| `assets/perfume-builder-bottle.webp` | V1 full glass cutout. Kept as the fallback for browsers without CSS masks. |
+| `docs/perfume-builder/tools/bottle-layers.py` | Rebuilds all bottle layers from the source photo. |
+| `docs/perfume-builder/raw-inventory.json` | Internal supplier catalogue (49 materials). **Not deployed.** |
 
-## Audit of the existing builder (before this work)
+## The customer journey (V2)
 
-The existing builder (commits e63636e and 4cb4996, plus uncommitted snippet, section and template files) was structurally sound: 6 steps, state, validation, transitions and a mobile/desktop progress UI. It was **extended, not rebuilt**.
+The six steps remain internally, but each screen asks for one thing:
 
-Verified counts (from the code, not the brief):
+1. **For** — three choices. A tap moves on automatically.
+2. **Personality** — 8 cards with a short name ("Woody") and a colour swatch.
+   - A tap relights the bottle scene (1.1 s) and shows a one-line story.
+   - The page scrolls the lit bottle into view, then moves on to notes after about 2 s.
+   - Tapping another card during that time changes the choice and restarts the timer.
+3. **Notes** — "Let's build your woody fragrance".
+   - **Recommended for you**: the 4 strongest suggestions, each with a reason.
+   - **Your notes**: a 3-slot tray; tap a filled slot to remove it.
+   - **Explore more notes**: all 29 notes in three groups, collapsed by default.
+   - Each pick sends a light sweep through the glass and a ripple on the stone, shifts the light accent to that note's family colour, and updates the suggestions and the "Your fragrance is becoming…" words.
+4. **Intensity** — Soft / Balanced / Intense as a radio group (arrow keys work), with one rule-based "Suggested" badge. It changes the liquid depth and light strength.
+5. **Name** — optional. It updates the name card and the engraving on the stone plinth live.
+6. **Reveal** — the liquid fills the bottle, the light rises, and the summary shows:
+   - name, identity words and a one-sentence description;
+   - the notes with family icons, and intensity;
+   - an optional scent-profile disclosure;
+   - "Change" links for each answer;
+   - the creation reference;
+   - ordering disabled, with a preview note.
 
-- **49** raw materials in `RAW_INVENTORY`.
-- **31** of them flagged customer-facing, which map to **29** customer notes (Rose = 2 materials, Sandalwood = 2).
-- **18** hidden materials (aroma chemicals, solvent, Cade oil).
-- 23 of the 49 have no supplier number. Every `availability` was the placeholder `"available"`. This is not real stock data.
+Keyboard users are never auto-advanced: a click with `detail === 0` (Enter or Space) only selects. Focus moves to each new step's heading. With *reduce motion*, every animation and transition is effectively instant, but the journey works the same.
 
-| Area | Before | Now |
-|---|---|---|
-| Pricing | None (comment: "Do not invent pricing") | None. Still a commercial decision. |
-| Formula ID | Random `AS-XXXXX` on click, never stored | Deterministic **creation reference** (same choices → same code); not stored anywhere |
-| Cart / line items | `createPerfume()` returned `phase-3-pending` | Preview mode. `getLineItemProperties()` shows the shape a future cart call would send; it is not called. |
-| Supplier data | **Shipped to every visitor's browser** (supplier numbers, hidden aroma chemicals) | Removed from the storefront; kept in `docs/` only |
-| Recommendations | Style lists + pairing tables, no reasons; non-recommended notes muted to low contrast | Scored rules with a visible reason on every suggestion; no muting |
-| Bottle | CSS-drawn placeholder bottle (not the real product) | Cutout of the real bottle photograph |
-| Mobile action bar | `position: fixed` was broken: the shell's entrance animation left a transform that trapped it, so the bar scrolled with the page | Fixed. It is now a floating dock above the chat widget. |
-| Back / refresh | Browser Back left the page; refresh lost everything | Browser Back/Forward walk the steps; refresh restores step and answers (session storage) |
-| Dead code | Unused 3-stage pyramid CSS (~230 lines) and fake-bottle CSS | Removed (CSS 44 KB → about 50 KB including all new features) |
+Only one personality can be chosen in V2. The engine still supports two, and saved V1 sessions with two styles keep them.
+
+## The bottle scene: how it is made, and what is real
+
+Source: the owner's photo `WhatsApp Image 2026-10-24 at 1.48.29 PM.jpeg` (960 × 1280). The bottle is not redrawn. `bottle-layers.py` produces:
+
+1. **Glass layer.** A difference matte of the real photo against an inpainted background plate gives true semi-transparent glass with the photo's own reflections. The cap is fully opaque.
+2. **Relief layer.** The real rib pattern inside the cavity (bright and dark detail from the photo), drawn over the liquid so the ribs stay crisp.
+3. **Liquid mask.** The cavity shape traced from the photo: walls, the shoulder and the visible inner floor. It also adds a faint tint in the thick base, where real glass refracts the colour above it.
+
+CSS then builds the set around the bottle:
+
+- an arched plaster niche;
+- a soft diagonal light;
+- a stone plinth with a contact shadow and a skewed cast shadow;
+- the liquid's coloured light pooling on the stone;
+- a floor reflection;
+- the engraved name.
+
+All colours come from the chosen personality's `scene` palette.
+
+**Honest limits**
+
+- **The liquid is illustrative.** The photographed bottle is empty, and the colour follows the chosen style, not the real formula. Both the intro and the reveal say "Liquid colour is illustrative."
+- **The set is a CSS composition.** It is not a photographed set and is not presented as product photography.
+- **Source resolution.** The phone photo is sharp at the sizes used (about 380 px wide on desktop), but not for full-screen zoom. A studio photo of the bottle, empty and on a plain background, would let us rebuild the layers at a higher resolution with `bottle-layers.py`.
+- **Reference image.** The amber-glass reference image mentioned in the V2 brief was not received, so the art direction followed its written description.
 
 ## Recommendation logic
 
-Everything is deterministic: the same answers always give the same suggestions, in the same order. Rules live in `Engine.scoreNote()` in `perfume-builder.js`; the data lives in `perfume-builder-notes.js`.
+Deterministic: the same answers always give the same suggestions in the same order. Rules live in `Engine.scoreNote()`; data lives in `perfume-builder-notes.js`.
 
 For every note the customer has **not** chosen:
 
-| Points | Rule | Reason shown to the customer |
+| Points | Rule | Reason shown |
 |---|---|---|
-| +3 | The note is in a chosen style's `notes` list (each style counts) | "Defines Floral & Elegant" |
-| +2 | Classic pairing with a chosen note (`PAIRINGS`, either direction) | "Classic pairing with Bergamot" |
-| +1 | Otherwise, its family harmonises (level 2 in `FAMILY_HARMONY`) with a chosen note's different family | "Woody harmonises with Bergamot" |
-| +1 | The blend has notes but none in this note's tier (opening, heart or base) | "Gives your blend a lasting base" |
+| +3 | In the chosen style's `notes` list | "Suits your woody style" |
+| +2 | Classic pairing with a chosen note (`PAIRINGS`, either direction) | "Pairs beautifully with Bergamot" |
+| +1 | Otherwise, its family harmonises (level 2) with a chosen note's different family | "Blends well with Bergamot" |
+| +1 | The blend has notes, but none in this note's tier | "Adds depth and a warm finish" / "Adds a bright opening" / "Adds a heart to your blend" |
+| +0.5 | Recipient affinity (`RECIPIENT_AFFINITY`): For Her → floral, white floral, fruity; For Him → woody, aromatic, spice; For Everyone → none | *never shown* |
 
-- **Recommended** = score ≥ 3. Recommended notes show first in their tier with a gold border and their top reason.
-- **"Suggested for your blend"** = the 4 highest scores. Ties keep catalogue order. Each suggestion shows up to 2 reasons.
-- Chosen notes are never scored, re-ordered or removed.
-- **Changing an earlier answer never removes a note.** If a note was chosen under a different style and no longer defines a current style, the builder says so ("Bergamot was chosen with your earlier style. It stays in your blend…").
+- **Recommended** = score ≥ 3. The recipient bonus only breaks ties: it can never make a note recommended on its own, and it is never shown as a reason.
+- Ties keep catalogue order. Chosen notes are never scored, reordered or removed.
+- **Changing an earlier answer never removes a note.** Notes chosen under a previous style stay, with a short explanation.
 
-Advisory hints (never block Continue):
+Advisory hints (one at a time; never block):
 
-- 2+ notes and no base note → suggest woods, musk or amber for longevity.
-- 3 notes all in one tier → suggest mixing tiers.
-- Two notes from families with no harmony and no pairing → "Bold contrast… our perfumer will balance it."
+- No base note yet → "a base note… gives your fragrance depth".
+- All three notes in one tier → suggest mixing tiers.
+- Two notes from families with no harmony and no pairing → "bold contrast… our perfumer will balance it".
 
-Intensity suggestion (a badge only, never auto-selected), from the chosen notes' average `strength`:
+There are no longevity or concentration claims; the tests check this.
+
+Intensity suggestion, from the chosen notes' average strength:
 
 - ≥ 2.3 → Balanced ("naturally rich").
-- ≤ 1.3 with mostly fresh notes → Intense ("fresh notes fade sooner").
-- Otherwise → Balanced ("versatile").
+- ≤ 1.3 with fresh notes → Intense ("more noticeable").
+- Otherwise → Balanced.
 
-### Scent personality (the six bars)
+### Identity and description
 
-`profile` per note = `[fresh, sweet, warm, floral, woody, strength]`, each 0–3.
+- **Identity words**: the two strongest of fresh, sweet, warm, floral and woody, plus the style's own word ("Refined"). Choosing Intense makes the third word "Bold".
+- **Description**: built from the notes by tier, e.g. "A woody, warm fragrance that opens with Bergamot, reveals Jasmine at its heart and settles on Sandalwood."
+- **Scent profile** (six bars, optional): the V1 calculation, unchanged. Tier-weighted note profiles make up 75 % and the style prior 25 %; intensity is 60 % the chosen level plus 40 % the notes' strength.
 
-- Notes are averaged with tier weights: opening 1, heart 1.15, base 1.3.
-- With notes and styles chosen: 75 % notes + 25 % style profile. With only styles: the style profile.
-- Intensity = 60 % chosen level (Soft 0.25 / Balanced 0.55 / Intense 0.9) + 40 % notes' strength.
-- All values are shown 0–100. The headline ("Floral · Warm") is the two highest of the first five.
+### Scene lighting
 
-### Mood lighting
+`Engine.scene()` takes the style's `scene` palette:
 
-Each style has `mood: { light, tint, ink }`. The first chosen style sets the stage tint and main light; the second style sets the secondary light. Intensity sets the light's strength (`--pb-glow`). Colour changes animate over 0.9 s. With *reduce motion* on, there are no transitions or breathing animation.
+- wall, light, liquid, liquid glow and accent colours;
+- liquid opacity and beam strength.
 
-The bottle is a semi-transparent cutout, so the coloured light genuinely shows through the glass. The bottle itself is never recoloured.
+It then makes two adjustments:
+
+- The accent becomes the **last added note's family tone**.
+- Liquid opacity and beam strength scale with intensity, capped at 1.
 
 ## Adding a note
 
-1. Add the material to the internal catalogue (`docs/perfume-builder/raw-inventory.json`) if it is new, and note its `inv-NN` id.
-2. In `assets/perfume-builder-notes.js` add one line to `NOTES`:
+1. If the material is new, add it to `docs/perfume-builder/raw-inventory.json` and note its `inv-NN` id.
+2. In `assets/perfume-builder-notes.js`, add one line to `NOTES`:
    ```js
    { id: 'oud', label: 'Oud', detail: 'Deep · resinous · regal', tier: 'base', family: 'woody',
      profile: [0, 0, 3, 0, 3, 3], sourceInventoryIds: ['inv-50'] },
    ```
-   - `id`: lowercase-hyphen, unique, never renamed later (saved creations reference it).
+   - `id`: lowercase-hyphen, unique, never renamed later.
    - `tier`: `top`, `heart` or `base`.
-   - `family`: a key of `FAMILIES`. Add a new family there and in `FAMILY_HARMONY` if needed.
+   - `family`: a key of `FAMILIES`. A new family also needs entries in `FAMILY_HARMONY`, `FAMILY_TONES` and an icon in `GLYPHS` (perfume-builder.js).
    - `profile`: `[fresh, sweet, warm, floral, woody, strength]`, 0–3 each.
-3. Optional: add the id to any style's `notes` list and to `PAIRINGS` (opening → heart, heart → base).
-4. Run `node docs/perfume-builder/tests/engine-test.js` (it checks that every referenced id exists and every profile is valid), then push the file to the **development** theme only.
+3. Optional: add the id to a style's `notes` list and to `PAIRINGS`.
+4. Run `node docs/perfume-builder/tests/engine-test.js`, then push to the **development** theme only.
 
-To remove a note from sale: delete its line. Saved sessions that contain it drop it silently on load (only on load, since it no longer exists). Removing other references to it is up to the editor.
+## Tests
+
+- `docs/perfume-builder/tests/engine-test.js` (22 tests, no browser).
+- `docs/perfume-builder/tests/flow-test.js` (22 browser tests against the dev preview). Set `PW` to the Playwright module and `CHROME` to a Chromium executable.
+- `docs/perfume-builder/tests/demo-video.js` records the demo walkthroughs.
 
 ## Decisions still needed from the owner (commercial and manufacturing)
 
-1. **Product and price.** Which Shopify product or variant is sold, and its price(s). Does price vary by intensity or bottle size?
-2. **Bottle.** Size (ml) of the ribbed gold-cap bottle; is it the only bottle? (`DATA.ordering` and the copy say "Bottle size… being finalised".)
-3. **Fulfilment.** Who composes each order from the 3 notes and the internal materials, lead time, and delivery area (Lebanon only?).
-4. **Formula.** The builder collects a *profile*. The perfumer must define how notes and intensity map to real quantities, including the 18 hidden materials.
-5. **Labels.** Is personalised naming offered? Character rules (Arabic is accepted now), length (18) and label print method. The tag is labelled "Label preview" and is not a print proof.
-6. **Note metadata review.** The tier, family and profile values are editorial descriptions; the perfumer should confirm them.
-7. **Page.** Create the page "Create your own perfume" (handle `create-your-own-perfume`, which the homepage CTA already links to) and assign template `page.create-your-perfume` once the template is live. Then delete the TEMP block in `sections/main-page.liquid` (not part of this work).
-8. **Better photography (optional).** The cutout is made from a 960 × 1280 phone photo, so it is sharp at the sizes used (up to about 380 px wide) but not for full-screen zoom. A studio shot on plain white or black would allow a larger hero.
-9. **Chat widget.** The WhatsApp chat app covers the bottom-right corner on mobile. The builder's action dock now sits above it; nothing in the app was changed.
+1. **Product and price.** Which variant is sold, and its price(s). Does price vary by intensity or size?
+2. **Bottle size** (ml) of the ribbed gold-cap bottle.
+3. **Fulfilment.** Who composes each order, lead time, delivery area.
+4. **Formula.** How notes and intensity map to real quantities, including the 18 hidden materials.
+5. **Personalised labels.** V2 says only that "Your name appears on your creation"; label printing is "to be confirmed by Al Sultan". The plinth engraving is part of the scene, not a promise.
+6. **Note metadata review** by the perfumer: tiers, families, profiles, style lists and the recipient affinities.
+7. **Liquid colours.** If the real perfumes have a known colour, the style palettes can match it.
+8. **Page.** Create the page (handle `create-your-own-perfume`) and assign the template once it is live. Remove the TEMP block in `sections/main-page.liquid` (not part of this work).
+9. **Photography (optional).** A studio photo of the empty bottle for a sharper scene.
+10. **Chat widgets.** The WhatsApp button and "Share" tab overlap the edges on small phones. The builder's dock sits above them; the apps were not changed.
 
 ## Turning ordering on (later, only with approval)
 
-Set `DATA.ordering.enabled = true` only after decisions 1–4. Then implement `OrderHooks.createPerfume()` to POST `/cart/add.js` with the confirmed variant id and `properties: OrderHooks.getLineItemProperties()`. Properties starting with `_` are hidden from the customer at checkout.
+1. Make decisions 1–4.
+2. Set `DATA.ordering.enabled = true`.
+3. Implement `OrderHooks.createPerfume()` to POST `/cart/add.js` with the confirmed variant id and `properties: OrderHooks.getLineItemProperties()`.

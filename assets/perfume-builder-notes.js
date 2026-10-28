@@ -76,34 +76,77 @@
     { id: 'cedarwood', label: 'Cedarwood', detail: 'Dry · woody · refined', tier: 'base', family: 'woody', profile: [0, 0, 1, 0, 3, 2], sourceInventoryIds: ['inv-33'] }
   ];
 
-  /* Fragrance styles: label, the notes that define them, a profile prior
-     (used before any note is chosen) and the stage lighting mood. */
+  /* Fragrance personalities.
+     short/word/story: plain customer wording. notes: the notes that define the style.
+     profile: prior used before any note is chosen. mood: page tint and text ink.
+     scene: colours for the bottle scene (wall, light, liquid). The liquid colour is illustrative. */
   var STYLES = [
-    { id: 'fresh-clean', label: 'Fresh & Clean', detail: 'Crisp · airy · effortless',
+    { id: 'fresh-clean', label: 'Fresh & Clean', short: 'Fresh', word: 'Airy', detail: 'Crisp · airy · effortless',
+      story: 'Bright citrus and clean tea. Light, crisp and easy to wear every day.',
       notes: ['bergamot', 'lemon', 'mandarin', 'white-tea', 'green-tea', 'lemongrass', 'tangerine', 'lime', 'lavender'],
-      profile: [3, 0, 0, 1, 1, 1], mood: { light: '#a9cfc2', tint: '#eef5f1', ink: '#2f5a4e' } },
-    { id: 'sweet-addictive', label: 'Sweet & Addictive', detail: 'Warm · delicious · comforting',
+      profile: [3, 0, 0, 1, 1, 1], mood: { light: '#a9cfc2', tint: '#f3f6f2', ink: '#2f5a4e' },
+      scene: { wall: '#eef0ea', wallDeep: '#d3d8cf', light: '#fffbe8', liquid: '#ecd48a', liquidDeep: '#b8963f', liquidGlow: '#fff1bf', accent: '#bcd9c9', liquidAlpha: 0.55, beam: 0.7 } },
+    { id: 'sweet-addictive', label: 'Sweet & Addictive', short: 'Sweet', word: 'Comforting', detail: 'Warm · delicious · comforting',
+      story: 'Ripe fruit, soft petals and warm amber. Cosy, delicious and hard to forget.',
       notes: ['strawberry', 'peach-blossom', 'rose', 'jasmine', 'amber', 'sandalwood'],
-      profile: [0, 3, 2, 1, 1, 2], mood: { light: '#e7aa9c', tint: '#fbefeb', ink: '#7a3a2e' } },
-    { id: 'dark-mysterious', label: 'Dark & Mysterious', detail: 'Deep · smoky · captivating',
+      profile: [0, 3, 2, 1, 1, 2], mood: { light: '#e7aa9c', tint: '#fbf1ee', ink: '#7a3a2e' },
+      scene: { wall: '#f1ddd3', wallDeep: '#cfa996', light: '#ffd9b8', liquid: '#d98a4a', liquidDeep: '#8a4518', liquidGlow: '#ffc58f', accent: '#e7aa9c', liquidAlpha: 0.88, beam: 0.65 } },
+    { id: 'dark-mysterious', label: 'Dark & Mysterious', short: 'Dark', word: 'Mysterious', detail: 'Deep · smoky · captivating',
+      story: 'Deep musk, dark woods and amber. Intriguing and unforgettable after dark.',
       notes: ['black-musk', 'amber', 'sandalwood', 'cedarwood', 'rosewood', 'cinnamon'],
-      profile: [0, 1, 3, 0, 3, 3], mood: { light: '#7b2a3a', tint: '#efe5e4', ink: '#4d1723' } },
-    { id: 'warm-seductive', label: 'Warm & Seductive', detail: 'Amber · spice · sensual woods',
+      profile: [0, 1, 3, 0, 3, 3], mood: { light: '#7b2a3a', tint: '#f3ecea', ink: '#4d1723' },
+      scene: { wall: '#2b1a1d', wallDeep: '#100709', light: '#c98a4b', liquid: '#7e2f0e', liquidDeep: '#2e0d03', liquidGlow: '#e08a3c', accent: '#7b2a3a', liquidAlpha: 0.95, beam: 0.7 } },
+    { id: 'warm-seductive', label: 'Warm & Seductive', short: 'Warm', word: 'Sensual', detail: 'Amber · spice · sensual woods',
+      story: 'Glowing amber, soft spice and sensual woods. Rich, warm and magnetic.',
       notes: ['amber', 'cinnamon', 'sandalwood', 'rose', 'jasmine', 'black-musk', 'ginger'],
-      profile: [0, 2, 3, 1, 2, 3], mood: { light: '#d7a24a', tint: '#f8eedb', ink: '#6b4710' } },
-    { id: 'floral-elegant', label: 'Floral & Elegant', detail: 'Soft florals · graceful · polished',
+      profile: [0, 2, 3, 1, 2, 3], mood: { light: '#d7a24a', tint: '#f9f1e3', ink: '#6b4710' },
+      scene: { wall: '#5b1f29', wallDeep: '#2a0c12', light: '#f2b95e', liquid: '#b65d12', liquidDeep: '#5c1f06', liquidGlow: '#ffb547', accent: '#c8952a', liquidAlpha: 0.94, beam: 0.85 } },
+    { id: 'floral-elegant', label: 'Floral & Elegant', short: 'Floral', word: 'Elegant', detail: 'Soft florals · graceful · polished',
+      story: 'Rose, jasmine and delicate blossoms. Graceful, romantic and refined.',
       notes: ['rose', 'jasmine', 'orange-blossom', 'ylang-ylang', 'lotus-blossom', 'cherry-blossom', 'geranium', 'peach-blossom'],
-      profile: [1, 1, 0, 3, 0, 2], mood: { light: '#e3a9b9', tint: '#fbeff2', ink: '#7a2f45' } },
-    { id: 'fruity-playful', label: 'Fruity & Playful', detail: 'Juicy · bright · energetic',
+      profile: [1, 1, 0, 3, 0, 2], mood: { light: '#e3a9b9', tint: '#fbf2f3', ink: '#7a2f45' },
+      scene: { wall: '#f3e3df', wallDeep: '#d9bdb7', light: '#ffe4dc', liquid: '#e8b48a', liquidDeep: '#a86a46', liquidGlow: '#ffdcb8', accent: '#e7aebb', liquidAlpha: 0.78, beam: 0.6 } },
+    { id: 'fruity-playful', label: 'Fruity & Playful', short: 'Fruity', word: 'Playful', detail: 'Juicy · bright · energetic',
+      story: 'Juicy berries and sunny citrus. Bright, cheerful and full of energy.',
       notes: ['strawberry', 'blackcurrant', 'peach-blossom', 'mandarin', 'orange', 'lemon', 'tangerine'],
-      profile: [2, 3, 0, 1, 0, 1], mood: { light: '#f0ad7e', tint: '#fcf0e6', ink: '#7c3f14' } },
-    { id: 'woody-refined', label: 'Woody & Refined', detail: 'Dry woods · smooth · sophisticated',
+      profile: [2, 3, 0, 1, 0, 1], mood: { light: '#f0ad7e', tint: '#fcf3ea', ink: '#7c3f14' },
+      scene: { wall: '#f6e6d6', wallDeep: '#dcbc9c', light: '#ffe2b0', liquid: '#efa35a', liquidDeep: '#a85a1c', liquidGlow: '#ffd08a', accent: '#f0ad7e', liquidAlpha: 0.82, beam: 0.7 } },
+    { id: 'woody-refined', label: 'Woody & Refined', short: 'Woody', word: 'Refined', detail: 'Dry woods · smooth · sophisticated',
+      story: 'Smooth sandalwood, dry cedar and warm amber. Quiet, refined confidence.',
       notes: ['sandalwood', 'cedarwood', 'rosewood', 'amber', 'black-musk', 'geranium'],
-      profile: [0, 0, 2, 0, 3, 2], mood: { light: '#a8825e', tint: '#f3ece4', ink: '#553a22' } },
-    { id: 'musky-intimate', label: 'Musky & Intimate', detail: 'Clean musk · powder · skin-like',
+      profile: [0, 0, 2, 0, 3, 2], mood: { light: '#a8825e', tint: '#f5efe8', ink: '#553a22' },
+      scene: { wall: '#4a3426', wallDeep: '#22160f', light: '#f0b264', liquid: '#a5520f', liquidDeep: '#4a1d04', liquidGlow: '#f6a744', accent: '#d58a3a', liquidAlpha: 0.92, beam: 0.85 } },
+    { id: 'musky-intimate', label: 'Musky & Intimate', short: 'Musky', word: 'Intimate', detail: 'Clean musk · powder · skin-like',
+      story: 'Soft musk and creamy woods. Close and comforting, like your own skin, only better.',
       notes: ['musk', 'black-musk', 'sandalwood', 'rose', 'jasmine', 'white-tea'],
-      profile: [1, 1, 2, 1, 1, 1], mood: { light: '#d6bfa6', tint: '#f7f1ea', ink: '#5d4632' } }
+      profile: [1, 1, 2, 1, 1, 1], mood: { light: '#d6bfa6', tint: '#f8f3ed', ink: '#5d4632' },
+      scene: { wall: '#ece2d6', wallDeep: '#c9b5a0', light: '#ffe8cc', liquid: '#e2c08f', liquidDeep: '#9c7448', liquidGlow: '#fff0d4', accent: '#d6bfa6', liquidAlpha: 0.72, beam: 0.6 } }
   ];
+
+  /* Neutral scene before a style is chosen */
+  var DEFAULT_SCENE = { wall: '#ece4d8', wallDeep: '#cdbfae', light: '#ffe2a8', liquid: '#c27a26', liquidDeep: '#6e3a0e', liquidGlow: '#ffcb6b', accent: '#c8952a', liquidAlpha: 0.9, beam: 0.6 };
+
+  /* Family colour (light accent when a note is added) and a plain-language label */
+  var FAMILY_TONES = {
+    citrus: { tone: '#f2d36b', plain: 'Fresh citrus' },
+    fruity: { tone: '#f09a7a', plain: 'Juicy fruit' },
+    tea: { tone: '#b9d3a8', plain: 'Clean tea' },
+    aromatic: { tone: '#a9c4b0', plain: 'Fresh herbs' },
+    floral: { tone: '#efb3c2', plain: 'Soft flowers' },
+    'white-floral': { tone: '#f6e0b8', plain: 'Rich blossoms' },
+    spice: { tone: '#e0894a', plain: 'Warm spice' },
+    woody: { tone: '#c48a52', plain: 'Smooth woods' },
+    musk: { tone: '#dcc6b0', plain: 'Soft musk' },
+    amber: { tone: '#e3a03c', plain: 'Glowing amber' }
+  };
+
+  /* Recipient: a small tie-breaker only (+0.5). It is never enough on its own to recommend
+     a note and is never shown as a reason. Unisex has no effect. */
+  var RECIPIENT_AFFINITY = {
+    her: ['floral', 'white-floral', 'fruity'],
+    him: ['woody', 'aromatic', 'spice'],
+    unisex: []
+  };
 
   /* Direct note-to-note pairings (classic accords). Opening → heart, heart → base. */
   var PAIRINGS = {
@@ -139,6 +182,9 @@
     familyHarmony: FAMILY_HARMONY,
     notes: NOTES,
     styles: STYLES,
+    defaultScene: DEFAULT_SCENE,
+    familyTones: FAMILY_TONES,
+    recipientAffinity: RECIPIENT_AFFINITY,
     pairings: PAIRINGS
   };
 })();

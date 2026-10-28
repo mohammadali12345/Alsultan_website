@@ -3,11 +3,11 @@
     "perfume_builder": {
       "type": "section-perfume-builder",
       "settings": {
-        "eyebrow": "AL SULTAN SIGNATURE",
-        "heading": "Create a Fragrance That Is Entirely Yours.",
-        "body": "Your scent should feel as personal as your signature. Tell us what you love, shape your fragrance profile and create a perfume made around you.",
-        "cta_label": "BEGIN YOUR CREATION",
-        "cta_microcopy": "Takes only a few minutes.",
+        "eyebrow": "AL SULTAN ATELIER",
+        "heading": "Create Your Signature Scent",
+        "body": "Discover the notes you love. We'll help you create a fragrance that's uniquely yours.",
+        "cta_label": "Create My Perfume",
+        "cta_microcopy": "About two minutes · Preview only, nothing is charged",
         "padding_desktop": 0,
         "padding_mobile": 0
       }
