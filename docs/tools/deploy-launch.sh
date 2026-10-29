@@ -2,7 +2,7 @@
 # Safe live deploy that also handles NEW files and a homepage template merged from live.
 # usage: deploy-launch.sh <label> <commit> <merged-json-file> file1 file2 ...
 #   - every target must be committed at <commit> (working tree equal to it)
-#   - a target that does not exist on live must be new (conflict = it already exists with other content)
+#   - a target that exists on live must equal BASE_COMMIT (what we last deployed); otherwise it is a conflict
 #   - <merged-json-file> (e.g. templates/index.json) must equal live's current copy plus our additions:
 #     every section/order entry on live must be unchanged in our version (no owner edit lost),
 #     except sections we own, listed in OWN_SECTIONS=a,b
@@ -30,8 +30,10 @@ assert all(ours['sections'].get(k) == v for k, v in live['sections'].items() if 
 assert [k for k in ours['order'] if k in live['sections']] == live['order'], 'order changed'
 PY
   elif [ -f bk-$LABEL/$f ]; then
-    git -C $R show $COMMIT:$f | diff -q --strip-trailing-cr - bk-$LABEL/$f >/dev/null || { echo "ABORT: $f already exists on live with other content"; exit 1; }
-    echo "note: $f already on live and identical"
+    # an existing live file must equal what we last deployed (BASE_COMMIT) or already equal the new version
+    if git -C $R show ${BASE_COMMIT:-$COMMIT}:$f 2>/dev/null | diff -q --strip-trailing-cr - bk-$LABEL/$f >/dev/null; then echo "base ok: $f"
+    elif git -C $R show $COMMIT:$f | diff -q --strip-trailing-cr - bk-$LABEL/$f >/dev/null; then echo "note: $f already on live and identical"
+    else echo "ABORT: $f on live differs from ${BASE_COMMIT:-$COMMIT} (conflict)"; exit 1; fi
   fi
 done
 echo "conflict check: passed"
