@@ -101,7 +101,7 @@ Live verification (no preview parameter):
 Open items as of 2026-10-29:
 1. **Order details:** confirm on the first real order that the properties appear in the order admin for fulfilment. The staff New Order email is unchanged, by owner decision.
 
-V2 scene restore with the ribbed bottle (2026-10-29, dev theme only, waiting for the user's review):
+V2 scene restore with the ribbed bottle (2026-10-29), **deployed live after the user's approval**:
 - **What happened:** `7c8bef0` replaced the whole V2 scene markup with a white photo card. The V2 CSS was still in place, but the JS and snippet no longer rendered: arch, plinth, plaque, shadows, caustic, ripple, reflection, liquid, relief, glass and sweep.
 - **The fix:**
   - The V2 `Scene.html`, `pulse` and asset wiring are back, along with the reveal caption. The photo-card CSS is removed.
@@ -110,11 +110,27 @@ V2 scene restore with the ribbed bottle (2026-10-29, dev theme only, waiting for
 - **Unchanged:** the direct start on step 1, the page header with the price, ordering, and the homepage CTA (still the photo).
 - **Tests on dev:** flow 23/23 (V2 layers present, no photo card), engine 22/22, cart 17/17.
 - **Review media:** `review-media/perfume-builder-v2-ribbed-2026-10-29/`, with screenshots and MP4s showing 4 personalities, the note sweep, intensity, the engraved name and the reveal.
-- **To deploy after approval:**
+- **Deployed files:**
   - `assets/perfume-builder.js`, `assets/perfume-builder.css`, `snippets/perfume-builder.liquid`
   - the 4 `perfume-builder-ribbed-*.webp`
-  - Live currently equals `7c8bef0` for these files, so use BASE_COMMIT=7c8bef0.
-  - The library is at 20/20, so a slot must be freed with owner approval first.
+
+Live deploy of the V2 restore (2026-10-29, commit `96e608a`):
+- **Backup:** 166740721762, verified identical to live (445 files).
+- **Theme deleted:** 166589235298 "AlSultan BACKUP Live 2026-10-25 pre-phase4", with owner approval, to free the slot.
+- **Conflict check:** passed (live equalled `7c8bef0`). Only the 7 files changed, each identical to the commit.
+
+Live verification:
+- **Scene on the public page:** served from `t/21`. All V2 layers load, the lighting changes for 4 personalities, the sweep and ripple fire, the name is engraved, the reveal fill plays, there are no errors and no overflow (390 and 1440).
+- **`cart-test.js live`:** mobile 8/8. The desktop cart checks hit Shopify's bot check again; the desktop checkout handoff still passed.
+- **Desktop in the in-app browser, on the live theme:**
+  - the homepage CTA opens step 1 with the V2 scene and no photo card;
+  - the full journey works;
+  - the cart line is variant 50793173123170 at $35.00 with matching properties;
+  - checkout opens at $40.00 ($35 + $5 shipping);
+  - the cart was emptied.
+- **Regression:** home, collections, a product page, the perfume product, cart and search all return 200 on the live theme. The homepage CTA is unchanged.
+
+Rollback: publish 166740721762, or push the `7c8bef0` versions of the 3 code files.
 
 ## Next exact action
-Wait for the user's review of the restored V2 scene on dev. Do not deploy before approval.
+Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.
