@@ -46,23 +46,33 @@
           }}
         </div>
       {%- else -%}
-        <div class="cyp-cta__stage" role="presentation">
-          <span class="cyp-cta__stage-glow"></span>
-          <span class="cyp-cta__stage-ring cyp-cta__stage-ring--outer"></span>
-          <span class="cyp-cta__stage-ring cyp-cta__stage-ring--inner"></span>
-          <span class="cyp-cta__bottle">
-            <span class="cyp-cta__bottle-cap"></span>
-            <span class="cyp-cta__bottle-neck"></span>
-            <span class="cyp-cta__bottle-body"></span>
-            <span class="cyp-cta__bottle-shine"></span>
-          </span>
-          <span class="cyp-cta__stage-label">SIGNATURE</span>
+        <div class="cyp-cta__frame">
+          <picture>
+            <source media="(min-width: 990px)" srcset="{{ 'perfume-builder-cta-desktop.webp' | asset_url }}" width="900" height="822">
+            <img
+              src="{{ 'perfume-builder-cta-landscape.webp' | asset_url }}"
+              class="cyp-cta__image"
+              width="900"
+              height="650"
+              loading="lazy"
+              decoding="async"
+              alt="The Al Sultan ribbed glass perfume bottle with gold cap in the atelier"
+            >
+          </picture>
         </div>
       {%- endif -%}
     </div>
 
     {%- if section.settings.body != blank -%}
       <p class="cyp-cta__body">{{ section.settings.body | escape }}</p>
+    {%- endif -%}
+
+    {%- assign cyp_product = section.settings.product -%}
+    {%- if cyp_product != blank and cyp_product.selected_or_first_available_variant.available -%}
+      <p class="cyp-cta__price">
+        {{- section.settings.size_label | default: '50ml' | escape }} <span aria-hidden="true">—</span><span class="visually-hidden">,</span>
+        {{ cyp_product.selected_or_first_available_variant.price | money | strip_html -}}
+      </p>
     {%- endif -%}
 
     {%- if section.settings.cta_label != blank -%}
@@ -84,25 +94,25 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "AL SULTAN SIGNATURE"
+      "default": "AL SULTAN ATELIER"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Create Your Own Perfume"
+      "default": "Create Your Signature Scent"
     },
     {
       "type": "textarea",
       "id": "body",
       "label": "Body",
-      "default": "A fragrance made around you. Choose your scent profile, intensity and finishing touches to create something uniquely yours."
+      "default": "Discover the notes you love. We'll help you create a fragrance that's uniquely yours."
     },
     {
       "type": "text",
       "id": "cta_label",
       "label": "CTA label",
-      "default": "CREATE YOUR SCENT"
+      "default": "Create My Perfume"
     },
     {
       "type": "url",
@@ -113,7 +123,19 @@
       "type": "image_picker",
       "id": "image",
       "label": "Visual image",
-      "info": "Optional. If empty, a refined CSS perfume stage is shown."
+      "info": "Optional. If empty, the Al Sultan atelier bottle scene is shown."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Perfume product",
+      "info": "Shows the bottle size and the product's Shopify price above the button."
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Bottle size label",
+      "default": "50ml"
     },
     {
       "type": "range",

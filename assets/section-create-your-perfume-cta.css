@@ -215,176 +215,35 @@
   }
 }
 
-/* CSS-only perfume stage */
-.cyp-cta__stage {
-  position: relative;
-  display: grid;
-  place-items: center;
+.cyp-cta__frame picture {
+  display: block;
   width: 100%;
-  aspect-ratio: 5 / 3.2;
-  max-height: 20rem;
-  border-radius: 12px;
-  border: 1px solid rgba(71, 27, 35, 0.12);
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 58%, rgba(214, 152, 48, 0.18), transparent 70%),
-    linear-gradient(165deg, #fffdf9 0%, #f3eee6 48%, #ebe4d8 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 253, 249, 0.9),
-    0 14px 36px rgba(71, 27, 35, 0.07);
-  overflow: hidden;
+  height: 100%;
 }
 
-@media screen and (min-width: 990px) {
-  .cyp-cta__stage {
-    aspect-ratio: 4 / 5;
-    max-height: none;
-    min-height: 42rem;
-  }
-}
-
-.cyp-cta__stage-glow {
-  position: absolute;
-  width: 55%;
-  height: 40%;
-  bottom: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(214, 152, 48, 0.28), transparent 70%);
-  filter: blur(8px);
-  pointer-events: none;
-}
-
-.cyp-cta__stage-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(71, 27, 35, 0.12);
-  pointer-events: none;
-}
-
-.cyp-cta__stage-ring--outer {
-  width: min(72%, 28rem);
-  aspect-ratio: 1;
-  border-color: rgba(184, 149, 108, 0.35);
-}
-
-.cyp-cta__stage-ring--inner {
-  width: min(48%, 18rem);
-  aspect-ratio: 1;
-  border-color: rgba(71, 27, 35, 0.1);
-}
-
-.cyp-cta__bottle {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 5.2rem;
-  transform: translateY(-4%);
-  transition: transform 0.55s var(--cyp-ease);
-}
-
-@media screen and (min-width: 990px) {
-  .cyp-cta__bottle {
-    width: 7.2rem;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cyp-cta__stage:hover .cyp-cta__bottle {
-    transform: translateY(-8%);
-  }
-}
-
-.cyp-cta__bottle-cap {
-  width: 38%;
-  height: 0.85rem;
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, #6a3a42, var(--cyp-burgundy));
-  box-shadow: 0 1px 2px rgba(71, 27, 35, 0.25);
-}
-
-.cyp-cta__bottle-neck {
-  width: 22%;
-  height: 1.45rem;
-  background:
-    linear-gradient(90deg, rgba(255, 253, 249, 0.35), transparent 40%, transparent 60%, rgba(71, 27, 35, 0.08)),
-    linear-gradient(180deg, #f7f1e8, #e8dfd2);
-  border-left: 1px solid rgba(71, 27, 35, 0.12);
-  border-right: 1px solid rgba(71, 27, 35, 0.12);
-}
-
-.cyp-cta__bottle-body {
-  position: relative;
-  width: 100%;
-  height: 9.5rem;
-  margin-top: -1px;
-  border-radius: 0.55rem 0.55rem 1.4rem 1.4rem;
-  background:
-    linear-gradient(105deg, rgba(255, 253, 249, 0.45) 0%, transparent 28%, transparent 72%, rgba(71, 27, 35, 0.08) 100%),
-    linear-gradient(180deg, #f4ebe0 0%, #e5d5c4 42%, #c4a484 100%);
-  border: 1px solid rgba(71, 27, 35, 0.14);
-  box-shadow: 0 10px 24px rgba(71, 27, 35, 0.16);
-  overflow: hidden;
-}
-
-@media screen and (min-width: 990px) {
-  .cyp-cta__bottle-body {
-    height: 14.5rem;
-  }
-}
-
-.cyp-cta__bottle-body::after {
-  content: '';
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 28%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 152, 48, 0.7), transparent);
-}
-
-.cyp-cta__bottle-shine {
-  position: absolute;
-  top: 2.4rem;
-  left: 18%;
-  width: 18%;
-  height: 55%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 253, 249, 0.55), rgba(255, 253, 249, 0));
-  pointer-events: none;
-  z-index: 2;
-}
-
-.cyp-cta__stage-label {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-heading-family, 'Poppins', sans-serif);
-  font-size: 0.9rem;
+.cyp-cta__price {
+  order: 5;
+  margin: 0 0 1.2rem;
+  font-family: var(--cyp-serif);
+  font-size: 2.2rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(71, 27, 35, 0.45);
+  letter-spacing: 0.04em;
+  color: var(--cyp-burgundy);
 }
 
 @media screen and (min-width: 990px) {
-  .cyp-cta__stage-label {
-    bottom: 2rem;
-    font-size: 1.05rem;
-  }
-}
-
-@keyframes cypReveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+  .cyp-cta__inner {
+    grid-template-rows: auto auto auto auto auto;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .cyp-cta__price {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 1.8rem 0 0;
+  }
+
+  .cyp-cta__button {
+    grid-row: 5;
   }
 }
 

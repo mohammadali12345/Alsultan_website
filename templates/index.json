@@ -703,13 +703,15 @@
       "type": "section-create-your-perfume-cta",
       "name": "Create Your Perfume CTA",
       "settings": {
-        "eyebrow": "AL SULTAN SIGNATURE",
-        "heading": "Create Your Own Perfume",
-        "body": "A fragrance made around you. Choose your scent profile, intensity and finishing touches to create something uniquely yours.",
-        "cta_label": "CREATE YOUR SCENT",
+        "eyebrow": "AL SULTAN ATELIER",
+        "heading": "Create Your Signature Scent",
+        "body": "Discover the notes you love. We'll help you create a fragrance that's uniquely yours.",
+        "cta_label": "Create My Perfume",
         "cta_url": "/pages/create-your-own-perfume",
         "padding_desktop": 88,
-        "padding_mobile": 48
+        "padding_mobile": 48,
+        "product": "create-your-own-perfume-50ml",
+        "size_label": "50ml"
       }
     }
   },
