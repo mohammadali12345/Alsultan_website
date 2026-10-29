@@ -617,18 +617,23 @@
      SCENE — real bottle photo layers + CSS lighting
      ============================================================ */
   var Scene = {
-    assets: { photo: '', photoSmall: '' },
+    assets: { glass: '', relief: '', fallback: '' },
 
     html: function (cls) {
       var a = this.assets;
+      var bottleLayers =
+        '<span class="pb-bottle__liquid"></span>' +
+        '<img class="pb-bottle__relief" src="' + escapeHtml(a.relief) + '" alt="" width="389" height="820" decoding="async">' +
+        '<img class="pb-bottle__glass" src="' + escapeHtml(a.glass) + '" alt="" width="389" height="820" decoding="async">';
       return (
-        '<div class="pb-scene pb-scene--photo ' + (cls || '') + '" aria-hidden="true">' +
-        '<span class="pb-scene__glow"></span><span class="pb-scene__beam"></span>' +
-        '<span class="pb-photo" data-pb-bottle>' +
-        '<img class="pb-photo__img" src="' + escapeHtml(a.photo) + '" srcset="' + escapeHtml(a.photoSmall) + ' 600w, ' + escapeHtml(a.photo) + ' 1000w"' +
-        ' sizes="(min-width: 990px) 34vw, 45vw" alt="" width="1000" height="1000" decoding="async">' +
-        '<span class="pb-photo__sheen"></span></span>' +
-        '<span class="pb-scene__plaque" data-pb-plaque></span>' +
+        '<div class="pb-scene ' + (cls || '') + '" aria-hidden="true">' +
+        '<span class="pb-scene__arch"></span><span class="pb-scene__glow"></span><span class="pb-scene__beam"></span>' +
+        '<span class="pb-scene__plinth"><span class="pb-scene__plaque" data-pb-plaque></span></span>' +
+        '<span class="pb-scene__shadow"></span><span class="pb-scene__cast"></span><span class="pb-scene__caustic"></span><span class="pb-scene__ripple"></span>' +
+        '<span class="pb-bottle__reflection">' + bottleLayers + '</span>' +
+        '<span class="pb-bottle" data-pb-bottle>' + bottleLayers +
+        '<img class="pb-bottle__fallback" src="' + escapeHtml(a.fallback) + '" alt="" width="389" height="820" loading="lazy" decoding="async">' +
+        '<span class="pb-bottle__sheen"></span></span>' +
         '</div>'
       );
     },
@@ -665,10 +670,10 @@
       });
     },
 
-    /* A short light sweep across the bottle photo when a note is added. */
+    /* A short light sweep through the glass and a ripple on the stone. */
     pulse: function (root) {
       if (prefersReducedMotion()) return;
-      root.querySelectorAll('.pb-stage [data-pb-bottle]').forEach(function (el) {
+      root.querySelectorAll('.pb-stage [data-pb-bottle], .pb-stage .pb-scene__ripple').forEach(function (el) {
         el.classList.remove('is-pulse');
         void el.offsetWidth;
         el.classList.add('is-pulse');
@@ -703,8 +708,9 @@
       DATA.ordering.price = root.getAttribute('data-pb-price') || '';
       DATA.ordering.size = root.getAttribute('data-pb-size') || '50ml';
       Scene.assets = {
-        photo: root.getAttribute('data-pb-photo') || '',
-        photoSmall: root.getAttribute('data-pb-photo-small') || root.getAttribute('data-pb-photo') || ''
+        glass: root.getAttribute('data-pb-glass') || '',
+        relief: root.getAttribute('data-pb-relief') || '',
+        fallback: root.getAttribute('data-pb-bottle') || ''
       };
       var stageScene = root.querySelector('[data-pb-stage-scene]');
       if (stageScene && !stageScene.firstChild) stageScene.innerHTML = Scene.html('pb-scene--stage');
@@ -976,7 +982,7 @@
       var profileOpen = state.profileOpen;
       return (
         '<div class="pb-reveal">' +
-        '<div class="pb-reveal__visual">' + Scene.html('pb-scene--reveal') + '</div>' +
+        '<div class="pb-reveal__visual">' + Scene.html('pb-scene--reveal') + '<p class="pb-reveal__caption">Liquid colour is illustrative.</p></div>' +
         '<div class="pb-reveal__card">' +
         '<p class="pb-reveal__kicker">Your signature scent</p>' +
         '<h2 class="pb-reveal__title" tabindex="-1" data-pb-focus>' + escapeHtml(title) + '</h2>' +

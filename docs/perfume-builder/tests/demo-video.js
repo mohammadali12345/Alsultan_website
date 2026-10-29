@@ -41,7 +41,11 @@ const CURSOR = `
   await wait(3000);                                   // opening scene
   await tap('[data-pb-option="her"]', 1800);          // auto-advances to personality
   if (mobile) await scrollBy(260, 1000);
-  await tap('[data-pb-option="fresh-clean"]', 800);   // light, airy scene
+  /* browse personalities without auto-advancing (same as keyboard selection) so each lighting change is visible */
+  const look = async (id) => { await glide(`[data-pb-option="${id}"]`, 250); await p.evaluate((id) => document.querySelector(`[data-pb-option="${id}"]`).click(), id); await wait(1900); };
+  await look('fresh-clean');                          // light, airy scene
+  await look('floral-elegant');                       // soft blush light
+  await look('dark-mysterious');                      // deep, dark scene
   await tap('[data-pb-option="woody-refined"]', 900); // change of mind: amber woods
   await wait(2600);                                   // story, then automatic matching notes
   await wait(1800);

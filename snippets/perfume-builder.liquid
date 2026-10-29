@@ -13,8 +13,10 @@
 <script src="{{ 'perfume-builder.js' | asset_url }}" defer></script>
 
 {%- liquid
-  assign pb_photo = 'perfume-builder-photo-1000.webp' | asset_url
-  assign pb_photo_small = 'perfume-builder-photo-600.webp' | asset_url
+  assign pb_glass = 'perfume-builder-ribbed-glass.webp' | asset_url
+  assign pb_relief = 'perfume-builder-ribbed-relief.webp' | asset_url
+  assign pb_liquid = 'perfume-builder-ribbed-liquid.webp' | asset_url
+  assign pb_bottle = 'perfume-builder-ribbed-bottle.webp' | asset_url
   assign pb_id = builder_id | default: 'perfume-builder'
   assign pb_eyebrow = eyebrow | default: 'AL SULTAN ATELIER'
   assign pb_heading = heading | default: 'Create Your Signature Scent'
@@ -35,16 +37,17 @@
   endif
 -%}
 
-<link rel="preload" as="image" href="{{ pb_photo }}" imagesrcset="{{ pb_photo_small }} 600w, {{ pb_photo }} 1000w" imagesizes="(min-width: 990px) 34vw, 45vw" fetchpriority="high">
+<link rel="preload" as="image" href="{{ pb_glass }}" fetchpriority="high">
 
 <section
   id="PerfumeBuilder-{{ pb_id }}"
   class="perfume-builder"
-  style="--pb-pad-d: {{ pad_d }}px; --pb-pad-m: {{ pad_m }}px;"
+  style="--pb-pad-d: {{ pad_d }}px; --pb-pad-m: {{ pad_m }}px; --pb-liquid-mask: url('{{ pb_liquid }}'); --pb-glass-mask: url('{{ pb_bottle }}');"
   data-perfume-builder
   data-section-id="{{ pb_id }}"
-  data-pb-photo="{{ pb_photo }}"
-  data-pb-photo-small="{{ pb_photo_small }}"
+  data-pb-glass="{{ pb_glass }}"
+  data-pb-relief="{{ pb_relief }}"
+  data-pb-bottle="{{ pb_bottle }}"
   data-pb-size="{{ pb_size | escape }}"
   {%- if pb_variant_id != blank %} data-pb-variant="{{ pb_variant_id }}" data-pb-price="{{ pb_price | escape }}"{% endif %}
 >

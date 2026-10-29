@@ -101,5 +101,20 @@ Live verification (no preview parameter):
 Open items as of 2026-10-29:
 1. **Order details:** confirm on the first real order that the properties appear in the order admin for fulfilment. The staff New Order email is unchanged, by owner decision.
 
+V2 scene restore with the ribbed bottle (2026-10-29, dev theme only, waiting for the user's review):
+- **What happened:** `7c8bef0` replaced the whole V2 scene markup with a white photo card. The V2 CSS was still in place, but the JS and snippet no longer rendered: arch, plinth, plaque, shadows, caustic, ripple, reflection, liquid, relief, glass and sweep.
+- **The fix:**
+  - The V2 `Scene.html`, `pulse` and asset wiring are back, along with the reveal caption. The photo-card CSS is removed.
+  - The bottle is rebuilt as V2 layers from the owner's photo with `docs/perfume-builder/tools/ribbed-bottle-layers.py`: `assets/perfume-builder-ribbed-{glass,relief,liquid,bottle}.webp`, 389×820.
+  - Bottle proportions and the meniscus line now match the new bottle. The sweep mask uses the full bottle silhouette.
+- **Unchanged:** the direct start on step 1, the page header with the price, ordering, and the homepage CTA (still the photo).
+- **Tests on dev:** flow 23/23 (V2 layers present, no photo card), engine 22/22, cart 17/17.
+- **Review media:** `review-media/perfume-builder-v2-ribbed-2026-10-29/`, with screenshots and MP4s showing 4 personalities, the note sweep, intensity, the engraved name and the reveal.
+- **To deploy after approval:**
+  - `assets/perfume-builder.js`, `assets/perfume-builder.css`, `snippets/perfume-builder.liquid`
+  - the 4 `perfume-builder-ribbed-*.webp`
+  - Live currently equals `7c8bef0` for these files, so use BASE_COMMIT=7c8bef0.
+  - The library is at 20/20, so a slot must be freed with owner approval first.
+
 ## Next exact action
-Perfume builder is live with the owner's photo. No pending deploy. Free a theme slot (owner approval) before any future deploy.
+Wait for the user's review of the restored V2 scene on dev. Do not deploy before approval.

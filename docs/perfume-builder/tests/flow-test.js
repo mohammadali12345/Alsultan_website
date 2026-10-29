@@ -31,21 +31,24 @@ async function test(name, fn) {
     assert.strictEqual(await p.$$eval('link[rel="stylesheet"][href*="perfume-builder"]', (e) => e.length), 1);
   });
 
-  await test('opens directly on step 1 with the bottle photo and the first choices in view (390×844)', async () => {
+  await test('opens directly on step 1 with the V2 bottle scene and the first choices in view (390×844)', async () => {
     assert(!(await p.$('[data-pb-intro], [data-pb-start]')), 'no separate introduction');
     assert.strictEqual(await step(), 'you');
-    const src = await p.$eval('.pb-stage .pb-photo__img', (e) => e.currentSrc);
-    assert(/perfume-builder-photo-(600|1000)\.webp/.test(src), src);
+    const src = await p.$eval('.pb-stage .pb-bottle__glass', (e) => e.currentSrc);
+    assert(/perfume-builder-ribbed-glass\.webp/.test(src), src);
     const r = await p.$eval('[data-pb-option="her"]', (e) => e.getBoundingClientRect().top);
     assert(r < 844, 'first choice top ' + r);
   });
 
-  await test('bottle photo is shown whole (not cropped) and smaller than its card', async () => {
-    const m = await p.$eval('.pb-stage .pb-photo', (card) => {
-      const img = card.querySelector('img'); const c = card.getBoundingClientRect(); const i = img.getBoundingClientRect();
-      return { fit: getComputedStyle(img).objectFit, ratio: i.height / c.height, inside: i.top >= c.top && i.bottom <= c.bottom && i.left >= c.left && i.right <= c.right };
-    });
-    assert.strictEqual(m.fit, 'contain'); assert(m.inside); assert(m.ratio < 0.9, JSON.stringify(m));
+  await test('scene keeps every V2 layer (arch, plinth, plaque, shadows, reflection, liquid, relief, glass, sweep) and no photo card', async () => {
+    for (const c of ['arch', 'glow', 'beam', 'plinth', 'plaque', 'shadow', 'cast', 'caustic', 'ripple']) assert(await p.$('.pb-stage .pb-scene__' + c), c);
+    for (const c of ['liquid', 'relief', 'glass', 'sheen']) assert(await p.$('.pb-stage .pb-bottle .pb-bottle__' + c), c);
+    assert(await p.$('.pb-stage .pb-bottle__reflection .pb-bottle__liquid'));
+    assert(!(await p.$('.pb-photo, .pb-scene--photo')), 'no white photo card');
+    const m = await p.$eval('.pb-stage .pb-bottle__liquid', (e) => getComputedStyle(e).maskImage || getComputedStyle(e).webkitMaskImage);
+    assert(/perfume-builder-ribbed-liquid\.webp/.test(m), m);
+    const loaded = await p.$$eval('.pb-stage .pb-bottle img:not(.pb-bottle__fallback)', (e) => e.every((i) => i.complete && i.naturalWidth === 389));
+    assert(loaded, 'bottle layers loaded');
   });
 
   await test('recipient: a tap auto-advances to personality', async () => {
@@ -173,6 +176,8 @@ async function test(name, fn) {
     assert.strictEqual(await step(), 'perfume');
     const s = await state();
     assert.strictEqual((await p.textContent('.pb-reveal__title')).trim(), 'NOOR 01');
+    assert.match(await p.textContent('.pb-reveal__caption'), /illustrative/);
+    assert(await p.$('.pb-scene--reveal .pb-bottle .pb-bottle__liquid'), 'reveal fill layer');
     const shownNotes = await p.$$eval('.pb-reveal__note', (e) => e.map((x) => x.textContent).sort());
     const expectedNotes = await p.evaluate((ids) => ids.map((id) => window.AlSultanPerfumeNotes.notes.find((n) => n.id === id).label).sort(), s.notes);
     assert.deepStrictEqual(shownNotes, expectedNotes);
