@@ -1,16 +1,18 @@
 {%- comment -%}
   Shows the perfume customization (line-item properties) in Shopify's STAFF "New order" email.
-  Shopify Admin → Settings → Notifications → Staff notifications → New order → Edit code.
-  Paste this right after the line-item SKU block, i.e. after:
-      {% if line.sku != blank %}
-        <span class="order-list__item-variant">SKU: {{ line.sku }}</span>
-      {% endif %}
-  inside the main {% for line in subtotal_line_items %} loop. Click "Send test email" first, then Save.
-  Properties whose name starts with "_" are skipped (none are used by the perfume builder).
+  Where: Shopify Admin > Settings > Notifications > Staff notifications > New order > Edit code.
+  Paste the block below directly AFTER EACH of the 4 places that read:
+        {% if line.sku != blank %}
+          <span class="order-list__item-variant">SKU: {{ line.sku }}</span>
+        {% endif %}
+  (search for "SKU: {{ line.sku }}"; paste after the {% endif %} that follows it).
+  Properties starting with "_" are skipped. Nothing else in the email changes.
 {%- endcomment -%}
-{% for property in line.properties %}
-  {% assign property_first_char = property.first | slice: 0 %}
-  {% if property.last != blank and property_first_char != '_' %}
-    <span class="order-list__item-variant">{{ property.first }}: {{ property.last }}</span><br/>
-  {% endif %}
-{% endfor %}
+
+        {% comment %} Perfume builder: customization details {% endcomment %}
+        {% for property in line.properties %}
+          {% assign property_first_char = property.first | slice: 0 %}
+          {% if property.last != blank and property_first_char != '_' %}
+            <br/><span class="order-list__item-variant">{{ property.first }}: {{ property.last }}</span>
+          {% endif %}
+        {% endfor %}
