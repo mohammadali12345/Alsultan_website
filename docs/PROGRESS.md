@@ -60,13 +60,14 @@ Rollback for the latest deploy: publish backup 166679248994, or push the `b62522
 | Product | Create Your Own Perfume 50ml, id 10356815495266, handle `create-your-own-perfume-50ml` |
 | Variant | 50793173123170, $35.00, the only variant |
 | Live theme | 143709175906 |
-| Backups | 166728859746 (before launch), 166730465378 (before the CTA fix). The store is now at 20/20 theme slots, so delete an old backup before the next deploy (owner approval needed). |
-| Commits | `c3b86f4` launch, `e1e1a46` homepage CTA V2, `5bcf302` deploy script (branch `feat/perfume-builder-atelier`) |
+| Backups | 166728859746 (before launch), 166730465378 (before the CTA fix), **166739312738 (before the photo fix, verified identical to live, 443 files)**. Theme 166520291426 "AlSultan BACKUP 2026-10-22" was deleted with owner approval to free the slot (0 unique files per `theme-audit-2026-10-28.md`). The library is at 20/20 again: free a slot (owner approval) before the next deploy. |
+| Commits | `c3b86f4` launch, `e1e1a46` homepage CTA V2, `5bcf302` deploy script, `7c8bef0` owner's bottle photo + open directly on step 1 (branch `feat/perfume-builder-atelier`) |
 | Deploy tool | `docs/tools/deploy-launch.sh` (new files, homepage merge, BASE_COMMIT and OWN_SECTIONS checks) |
 
 Live files:
 - `assets/perfume-builder{.js,-notes.js,.css}`
-- `assets/perfume-builder-{glass,relief,liquid,bottle,cta-landscape,cta-desktop}.webp`
+- `assets/perfume-builder-photo-{1000,600}.webp` (owner's "Ribbed Amber Perfume Bottle" photo; used by the builder and the homepage CTA)
+- `assets/perfume-builder-{glass,relief,liquid,bottle,cta-landscape,cta-desktop}.webp` (still on live, no longer referenced since `7c8bef0`)
 - `snippets/perfume-builder.liquid`
 - `sections/section-perfume-builder.liquid`, `sections/perfume-builder-product.liquid`, `sections/section-create-your-perfume-cta.liquid`
 - `assets/section-create-your-perfume-cta.css`
@@ -77,10 +78,28 @@ Cart line-item properties:
 - Size, For, Personality, Notes (with tier), Intensity, Perfume name (optional), Creation reference
 - No internal codes.
 
+Photo-fix deploy (2026-10-29, `7c8bef0`, backup 166739312738), 7 files:
+- `assets/perfume-builder.js`, `assets/perfume-builder.css`, `snippets/perfume-builder.liquid`
+- `assets/perfume-builder-photo-1000.webp`, `assets/perfume-builder-photo-600.webp`
+- `sections/section-create-your-perfume-cta.liquid`, `assets/section-create-your-perfume-cta.css`
+
+The conflict check passed (live files equalled `5bcf302`). The post-deploy pull showed only these 7 files changed, each identical to the commit.
+
+Live verification (no preview parameter):
+- **`cart-test.js live`, mobile 8/8:** journey, $35.00 line with all 7 properties, cart page, quantity change, checkout handoff (not paid), product page redirect.
+- **Desktop automated run:** blocked by Shopify's bot check (`/cart.js` returned the verification page), not bypassed.
+- **Desktop in the in-app browser, on theme 143709175906:**
+  - the homepage CTA click opens step 1 with no intro;
+  - the full journey works;
+  - the cart line is variant 50793173123170 at $35.00 with matching properties;
+  - checkout opens ($35.00);
+  - the cart was emptied afterwards.
+- **Screenshots at 390 and 1440:** the photo is uncropped in the builder, the reveal and the homepage CTA, with no horizontal overflow.
+- **Regression:** home, a collection, `/collections/all`, a product page, cart and search all return 200 on the live theme.
+- **Tip:** the in-app browser had a stale dev preview cookie. Clear it with `/?preview_theme_id=` before live checks.
+
 Open items as of 2026-10-29:
-1. **Product template:** the product page still served the default template at the last check, so a plain bottle can be bought from `/products/create-your-own-perfume-50ml`. Fix: Products → Create Your Own Perfume 50ml → Theme template **perfume-builder** → Save. Then check that the product page redirects to the builder.
-2. **Live cart test:** the cart flow was verified on the same store via the dev theme (mobile 8/8). A full automated cart run on the public page was not run; the user stopped it and confirmed the launch manually.
-3. **Order details:** confirm on the first real order that the properties appear in the order admin for fulfilment.
+1. **Order details:** confirm on the first real order that the properties appear in the order admin for fulfilment. The staff New Order email is unchanged, by owner decision.
 
 ## Next exact action
-Perfume builder is live. Assign the product template (open item 1 above), then watch the first real order's properties.
+Perfume builder is live with the owner's photo. No pending deploy. Free a theme slot (owner approval) before any future deploy.
