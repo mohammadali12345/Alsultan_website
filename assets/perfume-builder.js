@@ -4,7 +4,8 @@
  *
  * Collects a customer scent *profile*, not a chemical formula.
  * Note metadata lives in perfume-builder-notes.js (window.AlSultanPerfumeNotes).
- * Ordering stays in PREVIEW MODE: nothing is added to the cart and no price is invented.
+ * Ordering: enabled only when the section has a product assigned (data-pb-variant). The price
+ * always comes from that Shopify variant; nothing in the builder changes it.
  */
 (function () {
   'use strict';
@@ -52,8 +53,9 @@
       { key: 'intensity', label: 'Intensity' }
     ],
 
-    /* Commercial switch. Stays false until product, price and fulfilment are confirmed. */
-    ordering: { enabled: false },
+    /* Filled from the page in UI.init: the assigned Shopify variant, its price and the bottle size.
+       Without a variant the builder stays in preview mode. */
+    ordering: { enabled: false, variantId: null, price: '', size: '50ml' },
 
     limits: { styles: 2, notes: 3, nameMax: 18, suggestions: 4 },
 
@@ -567,26 +569,51 @@
       };
     },
 
+    /* What the store needs to prepare the perfume. No supplier codes or hidden materials. */
     getLineItemProperties: function () {
       var intensity = byId(DATA.intensities, state.intensity);
-      return {
-        'Creation reference': Engine.reference(state),
+      var notes = DATA.tiers
+        .map(function (t) {
+          return state.notes
+            .map(note)
+            .filter(function (n) { return n && n.tier === t.id; })
+            .map(function (n) { return n.label + ' (' + t.short.toLowerCase() + ')'; })
+            .join(', ');
+        })
+        .filter(Boolean)
+        .join(', ');
+      var props = {
+        'Size': DATA.ordering.size,
         'For': (byId(DATA.recipients, state.recipient) || {}).label || '',
-        'Style': labelsFor(state.styles, DATA.styles).join(', '),
-        'Notes': labelsFor(state.notes, DATA.customerNotes).join(', '),
-        'Intensity': intensity ? intensity.label : '',
-        'Name': state.personalizationText.trim(),
-        _source_inventory: state.notes
-          .map(function (id) {
-            return (note(id) || {}).sourceInventoryIds || [];
-          })
-          .reduce(function (a, b) { return a.concat(b); }, [])
-          .join(',')
+        'Personality': labelsFor(state.styles, DATA.styles).join(', '),
+        'Notes': notes,
+        'Intensity': intensity ? intensity.label : ''
       };
+      var name = state.personalizationText.trim();
+      if (name) props['Perfume name'] = name;
+      props['Creation reference'] = Engine.reference(state);
+      return props;
     },
 
+    /* Adds exactly one 50ml perfume with the customer's selections. Shopify sets the price. */
     createPerfume: function () {
-      return Promise.resolve({ ok: false, reason: 'preview-mode', properties: OrderHooks.getLineItemProperties() });
+      if (!DATA.ordering.enabled) {
+        return Promise.resolve({ ok: false, reason: 'preview-mode', properties: OrderHooks.getLineItemProperties() });
+      }
+      var url = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      return fetch(url + '.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ items: [{ id: DATA.ordering.variantId, quantity: 1, properties: OrderHooks.getLineItemProperties() }] })
+      }).then(function (res) {
+        return res.json().then(function (body) {
+          if (!res.ok) return { ok: false, reason: body.description || body.message || 'error' };
+          return { ok: true, item: body.items ? body.items[0] : body };
+        });
+      }).catch(function () {
+        return { ok: false, reason: 'network' };
+      });
     }
   };
 
@@ -679,6 +706,11 @@
       this.continueBtn = root.querySelector('[data-pb-continue]');
       this.backBtn = root.querySelector('[data-pb-back]');
       this.hintEl = root.querySelector('[data-pb-hint]');
+      var variant = root.getAttribute('data-pb-variant');
+      DATA.ordering.enabled = !!variant;
+      DATA.ordering.variantId = variant ? Number(variant) : null;
+      DATA.ordering.price = root.getAttribute('data-pb-price') || '';
+      DATA.ordering.size = root.getAttribute('data-pb-size') || '50ml';
       Scene.assets = {
         glass: root.getAttribute('data-pb-glass') || '',
         relief: root.getAttribute('data-pb-relief') || '',
@@ -973,14 +1005,17 @@
         row('Name', escapeHtml(name || 'Al Sultan Signature'), 'personalize') +
         '</dl>' +
         '<p class="pb-review__ref">Creation reference <strong>' + Engine.reference(state) + '</strong></p>' +
+        (DATA.ordering.enabled
+          ? '<p class="pb-price"><span class="pb-price__size">' + escapeHtml(DATA.ordering.size) + '</span><span class="pb-price__amount">' + escapeHtml(DATA.ordering.price) + '</span></p>'
+          : '') +
         '<div class="pb-review__actions">' +
         (DATA.ordering.enabled
-          ? '<button type="button" class="pb-review__create" data-pb-create>Create My Perfume</button>'
+          ? '<button type="button" class="pb-review__create" data-pb-create>Add to cart · ' + escapeHtml(DATA.ordering.price) + '</button>'
           : '<button type="button" class="pb-review__create" disabled aria-describedby="pb-preview-note">Ordering opens soon</button>') +
         '<button type="button" class="pb-review__edit" data-pb-restart>Start a new creation</button>' +
         '</div>' +
         (DATA.ordering.enabled
-          ? ''
+          ? '<p class="pb-review__note" data-pb-cart-status role="status">Your selections are saved with your order.</p>'
           : '<p class="pb-review__note" id="pb-preview-note"><span class="pb-review__badge">Preview</span> Bottle size, price and delivery are being finalised, so nothing is added to your cart or charged.</p>') +
         '</div></div>'
       );
@@ -1209,6 +1244,8 @@
           Navigation.goTo(DATA.steps.map(function (s) { return s.id; }).indexOf(t.getAttribute('data-pb-goto')), true);
         } else if (t.hasAttribute('data-pb-restart')) {
           Navigation.restart();
+        } else if (t.hasAttribute('data-pb-create')) {
+          self.addToCart(t);
         }
       });
 
@@ -1263,6 +1300,32 @@
           var key = btn.closest('[data-journey]').getAttribute('data-journey');
           Navigation.goTo(DATA.steps.map(function (s) { return s.id; }).indexOf(key), true);
         });
+      });
+    },
+
+    addToCart: function (btn) {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      var status = this.panel.querySelector('[data-pb-cart-status]');
+      var label = btn.textContent;
+      btn.setAttribute('aria-busy', 'true');
+      btn.disabled = true;
+      btn.textContent = 'Adding to cart…';
+      OrderHooks.createPerfume().then(function (r) {
+        if (r.ok) {
+          btn.textContent = 'Added. Opening your cart…';
+          Storage.clear();
+          window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+          return;
+        }
+        btn.removeAttribute('aria-busy');
+        btn.disabled = false;
+        btn.textContent = label;
+        if (status) {
+          status.textContent =
+            r.reason === 'network'
+              ? 'We could not reach the cart. Please check your connection and try again.'
+              : 'This perfume could not be added to your cart: ' + r.reason;
+        }
       });
     },
 

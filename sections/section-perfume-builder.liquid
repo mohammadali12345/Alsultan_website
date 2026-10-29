@@ -8,7 +8,9 @@
   desktop_image: section.settings.desktop_image,
   mobile_image: section.settings.mobile_image,
   padding_desktop: section.settings.padding_desktop,
-  padding_mobile: section.settings.padding_mobile
+  padding_mobile: section.settings.padding_mobile,
+  product: section.settings.product,
+  size_label: section.settings.size_label
 %}
 
 {% schema %}
@@ -62,6 +64,22 @@
       "id": "mobile_image",
       "label": "Mobile hero image",
       "info": "Recommended 1000 × 1350. Separate art — not a crop of desktop."
+    },
+    {
+      "type": "header",
+      "content": "Ordering"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Perfume product",
+      "info": "The single 50ml product that customers buy. Its Shopify price is used everywhere. Leave empty to keep the builder in preview mode (no add to cart)."
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Bottle size label",
+      "default": "50ml"
     },
     {
       "type": "header",

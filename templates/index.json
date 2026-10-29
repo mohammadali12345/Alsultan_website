@@ -15,8 +15,8 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/Slide_Show_Desktop.png",
-            "image_mobile": "shopify://shop_images/Slide_Show_Mobile.png",
+            "image_desktop": "shopify://shop_images/winter_Banner_jpg.jpg",
+            "image_mobile": "shopify://shop_images/winter_-_mobile_jpg.jpg",
             "image_focal_point": "center center",
             "eyebrow": "",
             "heading": "",
@@ -34,8 +34,8 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/ChatGPT_Image_Aug_25_2026_12_29_56_PM.png",
-            "image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_25_2026_12_31_10_PM.png",
+            "image_desktop": "shopify://shop_images/WhatsApp_Image_2026-05-18_at_5.18.39_PM_1_cc99ac06-f1ec-4771-80c2-54564ee875f9.jpg",
+            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-05-18_at_5.18.39_PM_3fcd8944-67aa-4dc0-9c67-e605dbfe6c87.jpg",
             "image_focal_point": "center center",
             "eyebrow": "",
             "heading": "",
@@ -698,6 +698,19 @@
         "padding_top": 40,
         "padding_bottom": 52
       }
+    },
+    "section_create_your_perfume_cta": {
+      "type": "section-create-your-perfume-cta",
+      "name": "Create Your Perfume CTA",
+      "settings": {
+        "eyebrow": "AL SULTAN SIGNATURE",
+        "heading": "Create Your Own Perfume",
+        "body": "A fragrance made around you. Choose your scent profile, intensity and finishing touches to create something uniquely yours.",
+        "cta_label": "CREATE YOUR SCENT",
+        "cta_url": "/pages/create-your-own-perfume",
+        "padding_desktop": 88,
+        "padding_mobile": 48
+      }
     }
   },
   "order": [
@@ -707,6 +720,7 @@
     "banner2_CakPAN",
     "collection_list_Eqd6A4",
     "section_collection_tabs_HFkHmQ",
+    "section_create_your_perfume_cta",
     "section_video_text_fmgM3j",
     "section_adaptive_banner_w7aTwA",
     "product_carousel_j9hTWA",

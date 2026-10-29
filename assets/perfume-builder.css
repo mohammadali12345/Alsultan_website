@@ -2028,6 +2028,56 @@
   }
 }
 
+/* Size and price (from the Shopify variant) */
+.pb-intro__price {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: var(--pb-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--pb-burgundy);
+}
+
+.pb-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+  padding: 1.2rem 1.6rem;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 149, 42, 0.5);
+  background: rgba(255, 253, 249, 0.94);
+}
+
+.pb-price__size {
+  font-family: var(--pb-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pb-gold-ink);
+}
+
+.pb-price__amount {
+  font-family: var(--pb-serif);
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--pb-burgundy);
+}
+
+.pb-review__create[aria-busy='true'] {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+@media screen and (min-width: 990px) {
+  .pb-intro__price {
+    text-align: left;
+  }
+}
+
 /* ============================================================
    ACTION DOCK
    Mobile: floating above the bottom-right chat widget (about 55px tall).

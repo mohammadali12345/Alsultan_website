@@ -25,6 +25,19 @@
   assign pb_micro = cta_microcopy | default: 'About two minutes · Preview only, nothing is charged'
   assign pad_d = padding_desktop | default: 0
   assign pad_m = padding_mobile | default: 0
+
+  # Ordering is enabled only when a product is assigned and its variant is available.
+  # The price shown is the Shopify variant price, the same price checkout charges.
+  assign pb_size = size_label | default: '50ml'
+  assign pb_variant_id = ''
+  assign pb_price = ''
+  if product != blank
+    assign pb_variant = product.selected_or_first_available_variant
+    if pb_variant and pb_variant.available
+      assign pb_variant_id = pb_variant.id
+      assign pb_price = pb_variant.price | money | strip_html
+    endif
+  endif
 -%}
 
 <link rel="preload" as="image" href="{{ pb_glass }}" fetchpriority="high">
@@ -44,6 +57,8 @@
   data-pb-glass="{{ pb_glass }}"
   data-pb-relief="{{ pb_relief }}"
   data-pb-bottle="{{ pb_bottle }}"
+  data-pb-size="{{ pb_size | escape }}"
+  {%- if pb_variant_id != blank %} data-pb-variant="{{ pb_variant_id }}" data-pb-price="{{ pb_price | escape }}"{% endif %}
 >
   <p class="visually-hidden" aria-live="polite" data-pb-announce></p>
 
@@ -62,7 +77,9 @@
             {{ pb_cta | escape }}
             <span class="pb-intro__cta-arrow" aria-hidden="true">→</span>
           </button>
-          {%- if pb_micro != blank -%}
+          {%- if pb_variant_id != blank -%}
+            <p class="pb-intro__price">{{ pb_size | escape }} <span aria-hidden="true">—</span><span class="visually-hidden">,</span> {{ pb_price }}</p>
+          {%- elsif pb_micro != blank -%}
             <p class="pb-intro__micro">{{ pb_micro | escape }}</p>
           {%- endif -%}
           <p class="pb-intro__resume" data-pb-resume hidden>

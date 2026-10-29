@@ -7,9 +7,11 @@
         "heading": "Create Your Signature Scent",
         "body": "Discover the notes you love. We'll help you create a fragrance that's uniquely yours.",
         "cta_label": "Create My Perfume",
-        "cta_microcopy": "About two minutes · Preview only, nothing is charged",
+        "cta_microcopy": "About two minutes",
         "padding_desktop": 0,
-        "padding_mobile": 0
+        "padding_mobile": 0,
+        "product": "create-your-own-perfume-50ml",
+        "size_label": "50ml"
       }
     }
   },

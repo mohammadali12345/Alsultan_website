@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "perfume-builder-product",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

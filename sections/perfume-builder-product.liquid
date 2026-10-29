@@ -1,0 +1,44 @@
+{%- comment -%}
+  Product template section for the Create Your Own Perfume product.
+  The product is only sold through the builder (it needs the customer's selections),
+  so its product page sends shoppers to the builder instead of offering a plain Add to cart.
+{%- endcomment -%}
+
+{%- assign pb_builder_url = section.settings.builder_url | default: '/pages/create-your-own-perfume' -%}
+
+<div class="pb-product-gate page-width">
+  <p class="pb-product-gate__eyebrow">AL SULTAN ATELIER</p>
+  <h1 class="pb-product-gate__title">{{ product.title | escape }}</h1>
+  <p class="pb-product-gate__text">Each bottle is created from your own choices of personality, notes and intensity.</p>
+  <a class="pb-product-gate__link" href="{{ pb_builder_url }}" data-pb-gate>Create your perfume <span aria-hidden="true">→</span></a>
+</div>
+
+{%- unless request.design_mode -%}
+  <script>
+    window.location.replace({{ pb_builder_url | json }});
+  </script>
+{%- endunless -%}
+
+<style>
+  .pb-product-gate { padding: 6rem 0; text-align: center; }
+  .pb-product-gate__eyebrow { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.18em; color: #8a5f12; }
+  .pb-product-gate__title { margin: 1rem 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 500; color: #4d1723; }
+  .pb-product-gate__text { margin: 1.2rem auto 0; max-width: 40rem; font-size: 1.5rem; line-height: 1.6; color: #625d58; }
+  .pb-product-gate__link { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 5.2rem; margin-top: 2.4rem; padding: 0 2.8rem; border-radius: 999px; background: #4d1723; color: #fff; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+</style>
+
+{% schema %}
+{
+  "name": "Perfume builder product",
+  "tag": "section",
+  "class": "section-perfume-builder-product",
+  "settings": [
+    {
+      "type": "url",
+      "id": "builder_url",
+      "label": "Builder page",
+      "info": "Defaults to /pages/create-your-own-perfume"
+    }
+  ]
+}
+{% endschema %}
