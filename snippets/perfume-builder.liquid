@@ -13,16 +13,11 @@
 <script src="{{ 'perfume-builder.js' | asset_url }}" defer></script>
 
 {%- liquid
-  assign pb_glass = 'perfume-builder-glass.webp' | asset_url
-  assign pb_relief = 'perfume-builder-relief.webp' | asset_url
-  assign pb_liquid = 'perfume-builder-liquid.webp' | asset_url
-  assign pb_bottle = 'perfume-builder-bottle.webp' | asset_url
+  assign pb_photo = 'perfume-builder-photo-1000.webp' | asset_url
+  assign pb_photo_small = 'perfume-builder-photo-600.webp' | asset_url
   assign pb_id = builder_id | default: 'perfume-builder'
   assign pb_eyebrow = eyebrow | default: 'AL SULTAN ATELIER'
   assign pb_heading = heading | default: 'Create Your Signature Scent'
-  assign pb_body = body | default: "Discover the notes you love. We'll help you create a fragrance that's uniquely yours."
-  assign pb_cta = cta_label | default: 'Create My Perfume'
-  assign pb_micro = cta_microcopy | default: 'About two minutes · Preview only, nothing is charged'
   assign pad_d = padding_desktop | default: 0
   assign pad_m = padding_mobile | default: 0
 
@@ -40,83 +35,33 @@
   endif
 -%}
 
-<link rel="preload" as="image" href="{{ pb_glass }}" fetchpriority="high">
-
-{%- capture pb_bottle_layers -%}
-  <span class="pb-bottle__liquid"></span>
-  <img class="pb-bottle__relief" src="{{ pb_relief }}" alt="" width="265" height="532" decoding="async">
-  <img class="pb-bottle__glass" src="{{ pb_glass }}" alt="" width="265" height="532" decoding="async">
-{%- endcapture -%}
+<link rel="preload" as="image" href="{{ pb_photo }}" imagesrcset="{{ pb_photo_small }} 600w, {{ pb_photo }} 1000w" imagesizes="(min-width: 990px) 34vw, 45vw" fetchpriority="high">
 
 <section
   id="PerfumeBuilder-{{ pb_id }}"
   class="perfume-builder"
-  style="--pb-pad-d: {{ pad_d }}px; --pb-pad-m: {{ pad_m }}px; --pb-liquid-mask: url('{{ pb_liquid }}'); --pb-glass-mask: url('{{ pb_glass }}');"
+  style="--pb-pad-d: {{ pad_d }}px; --pb-pad-m: {{ pad_m }}px;"
   data-perfume-builder
   data-section-id="{{ pb_id }}"
-  data-pb-glass="{{ pb_glass }}"
-  data-pb-relief="{{ pb_relief }}"
-  data-pb-bottle="{{ pb_bottle }}"
+  data-pb-photo="{{ pb_photo }}"
+  data-pb-photo-small="{{ pb_photo_small }}"
   data-pb-size="{{ pb_size | escape }}"
   {%- if pb_variant_id != blank %} data-pb-variant="{{ pb_variant_id }}" data-pb-price="{{ pb_price | escape }}"{% endif %}
 >
   <p class="visually-hidden" aria-live="polite" data-pb-announce></p>
 
-  <div class="pb-intro" data-pb-intro>
-    <div class="pb-intro__inner page-width">
-      <div class="pb-intro__content">
-        {%- if pb_eyebrow != blank -%}
-          <p class="pb-intro__eyebrow">{{ pb_eyebrow | escape }}</p>
-        {%- endif -%}
-        <h1 class="pb-intro__heading">{{ pb_heading | escape }}</h1>
-        {%- if pb_body != blank -%}
-          <p class="pb-intro__body">{{ pb_body | escape }}</p>
-        {%- endif -%}
-        <div class="pb-intro__actions">
-          <button type="button" class="pb-intro__cta" data-pb-start>
-            {{ pb_cta | escape }}
-            <span class="pb-intro__cta-arrow" aria-hidden="true">→</span>
-          </button>
-          {%- if pb_variant_id != blank -%}
-            <p class="pb-intro__price">{{ pb_size | escape }} <span aria-hidden="true">—</span><span class="visually-hidden">,</span> {{ pb_price }}</p>
-          {%- elsif pb_micro != blank -%}
-            <p class="pb-intro__micro">{{ pb_micro | escape }}</p>
-          {%- endif -%}
-          <p class="pb-intro__resume" data-pb-resume hidden>
-            <button type="button" class="pb-intro__resume-btn" data-pb-resume-btn>Continue your unfinished creation</button>
-          </p>
-        </div>
-      </div>
-
-      <div class="pb-intro__visual">
-        {%- if desktop_image != blank or mobile_image != blank -%}
-          <picture class="pb-intro__picture">
-            {%- if mobile_image != blank -%}
-              <source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 1000 }} 1000w, {{ mobile_image | image_url: width: 750 }} 750w" sizes="100vw">
-            {%- endif -%}
-            {%- assign hero = desktop_image | default: mobile_image -%}
-            {{ hero | image_url: width: 1600 | image_tag: class: 'pb-intro__image', loading: 'eager', widths: '800,1200,1600', sizes: '(min-width: 990px) 48vw, 100vw', alt: pb_heading }}
-          </picture>
-        {%- else -%}
-          <div class="pb-scene pb-scene--intro" aria-hidden="true">
-            <span class="pb-scene__arch"></span><span class="pb-scene__glow"></span><span class="pb-scene__beam"></span>
-            <span class="pb-scene__plinth"><span class="pb-scene__plaque" data-pb-plaque>AL SULTAN</span></span>
-            <span class="pb-scene__shadow"></span><span class="pb-scene__cast"></span><span class="pb-scene__caustic"></span>
-            <span class="pb-bottle__reflection">{{ pb_bottle_layers }}</span>
-            <span class="pb-bottle">
-              {{ pb_bottle_layers }}
-              <img class="pb-bottle__fallback" src="{{ pb_bottle }}" alt="" width="265" height="532" loading="lazy">
-              <span class="pb-bottle__sheen"></span>
-            </span>
-          </div>
-          <p class="pb-intro__caption">The Al Sultan atelier bottle: ribbed glass, gold cap. Liquid colour is illustrative.</p>
-        {%- endif -%}
-      </div>
-    </div>
-  </div>
-
-  <div class="pb-shell" data-pb-shell hidden>
+  <div class="pb-shell" data-pb-shell>
     <div class="pb-shell__inner page-width" data-pb-shell-top>
+      <header class="pb-head">
+        {%- if pb_eyebrow != blank -%}
+          <p class="pb-head__eyebrow">{{ pb_eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 class="pb-head__title">{{ pb_heading | escape }}</h1>
+        {%- if pb_variant_id != blank -%}
+          <p class="pb-head__price">{{ pb_size | escape }} <span aria-hidden="true">—</span><span class="visually-hidden">,</span> {{ pb_price }}</p>
+        {%- endif -%}
+      </header>
+
       <nav class="pb-progress" aria-label="Creation progress">
         <ol class="pb-progress__list">
           {%- assign pb_steps = 'you,style,scent,intensity,personalize,perfume' | split: ',' -%}

@@ -24,21 +24,31 @@ async function test(name, fn) {
 
   await p.goto(URL, { waitUntil: 'load' });
   await p.evaluate(() => sessionStorage.clear());
+  await p.reload({ waitUntil: 'load' });
 
   await test('builder loads its own 2 scripts + 1 stylesheet; no page errors', async () => {
     assert.strictEqual(await p.$$eval('script[src*="perfume-builder"]', (e) => e.length), 2);
     assert.strictEqual(await p.$$eval('link[rel="stylesheet"][href*="perfume-builder"]', (e) => e.length), 1);
   });
 
-  await test('intro: real bottle scene and the primary action are in the first screen (390×844)', async () => {
-    const r = await p.$eval('[data-pb-start]', (e) => e.getBoundingClientRect().bottom);
-    assert(r <= 844, 'CTA bottom ' + r);
-    assert.strictEqual(await p.textContent('[data-pb-start]').then((t) => t.trim().replace(/\s+→$/, '')), 'Create My Perfume');
-    assert(await p.$('.pb-scene--intro .pb-bottle__glass'));
+  await test('opens directly on step 1 with the bottle photo and the first choices in view (390×844)', async () => {
+    assert(!(await p.$('[data-pb-intro], [data-pb-start]')), 'no separate introduction');
+    assert.strictEqual(await step(), 'you');
+    const src = await p.$eval('.pb-stage .pb-photo__img', (e) => e.currentSrc);
+    assert(/perfume-builder-photo-(600|1000)\.webp/.test(src), src);
+    const r = await p.$eval('[data-pb-option="her"]', (e) => e.getBoundingClientRect().top);
+    assert(r < 844, 'first choice top ' + r);
+  });
+
+  await test('bottle photo is shown whole (not cropped) and smaller than its card', async () => {
+    const m = await p.$eval('.pb-stage .pb-photo', (card) => {
+      const img = card.querySelector('img'); const c = card.getBoundingClientRect(); const i = img.getBoundingClientRect();
+      return { fit: getComputedStyle(img).objectFit, ratio: i.height / c.height, inside: i.top >= c.top && i.bottom <= c.bottom && i.left >= c.left && i.right <= c.right };
+    });
+    assert.strictEqual(m.fit, 'contain'); assert(m.inside); assert(m.ratio < 0.9, JSON.stringify(m));
   });
 
   await test('recipient: a tap auto-advances to personality', async () => {
-    await p.click('[data-pb-start]'); await settle();
     assert.strictEqual(await step(), 'you');
     await p.click('[data-pb-option="her"]');
     await settle(1300);
@@ -158,7 +168,7 @@ async function test(name, fn) {
     assert.strictEqual(s.intensity, 'balanced');
   });
 
-  await test('reveal: accurate summary, illustrative-colour note, preview-only ordering', async () => {
+  await test('reveal: accurate summary, 50ml at $35.00 and Add to cart', async () => {
     await cont(); await settle(400);
     assert.strictEqual(await step(), 'perfume');
     const s = await state();
@@ -169,10 +179,9 @@ async function test(name, fn) {
     assert.strictEqual((await p.textContent('.pb-reveal__desc')).trim(), s.description);
     assert.strictEqual((await p.textContent('.pb-reveal__words')).trim(), s.identity.join(' · '));
     assert.match(await p.textContent('.pb-reveal__intensity'), /Balanced/);
-    assert.match(await p.textContent('.pb-reveal__caption'), /illustrative/);
-    assert(await p.$eval('.pb-review__create', (e) => e.disabled));
-    assert.match(await p.textContent('.pb-review__note'), /nothing is added to your cart/);
-    assert(!(await p.$('form[action*="/cart/add"]')));
+    assert(!(await p.$eval('.pb-review__create', (e) => e.disabled)));
+    assert.match(await p.textContent('.pb-review__create'), /Add to cart · \$35\.00/);
+    assert.match(await p.textContent('.pb-price'), /50ml[\s\S]*\$35\.00/);
     assert.strictEqual(await p.textContent('.pb-review__ref strong'), s.reference);
   });
 
@@ -216,7 +225,6 @@ async function test(name, fn) {
   const q = await rm.newPage();
   await q.goto(URL, { waitUntil: 'load' });
   await test('reduced motion: lighting changes instantly, journey still works', async () => {
-    await q.click('[data-pb-start]');
     await q.click('[data-pb-option="her"]'); await q.waitForTimeout(900);
     await q.click('[data-pb-option="dark-mysterious"]'); await q.waitForTimeout(120);
     const wall = await q.evaluate(() => getComputedStyle(document.querySelector('.pb-scene--stage')).getPropertyValue('--pb-wall').trim());
@@ -229,9 +237,9 @@ async function test(name, fn) {
   const dk = await b.newContext({ viewport: { width: 1440, height: 900 } });
   const d = await dk.newPage();
   await d.goto(URL, { waitUntil: 'load' });
-  await test('desktop: large sticky scene beside the step; keyboard start', async () => {
-    await d.focus('[data-pb-start]');
-    await d.keyboard.press('Enter'); await d.waitForTimeout(700);
+  await test('desktop: large sticky scene beside the step, opened directly on step 1', async () => {
+    await d.waitForTimeout(700);
+    assert.strictEqual(await d.getAttribute('[data-perfume-builder]', 'data-pb-step'), 'you');
     assert.strictEqual(await d.$eval('.pb-stage', (e) => getComputedStyle(e).position), 'sticky');
     const w = await d.$eval('.pb-scene--stage', (e) => e.getBoundingClientRect().width);
     assert(w > 450, 'scene width ' + w);

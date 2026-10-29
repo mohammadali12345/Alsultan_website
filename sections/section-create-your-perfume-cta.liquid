@@ -46,19 +46,18 @@
           }}
         </div>
       {%- else -%}
-        <div class="cyp-cta__frame">
-          <picture>
-            <source media="(min-width: 990px)" srcset="{{ 'perfume-builder-cta-desktop.webp' | asset_url }}" width="900" height="822">
-            <img
-              src="{{ 'perfume-builder-cta-landscape.webp' | asset_url }}"
-              class="cyp-cta__image"
-              width="900"
-              height="650"
-              loading="lazy"
-              decoding="async"
-              alt="The Al Sultan ribbed glass perfume bottle with gold cap in the atelier"
-            >
-          </picture>
+        <div class="cyp-cta__frame cyp-cta__frame--photo">
+          <img
+            src="{{ 'perfume-builder-photo-1000.webp' | asset_url }}"
+            srcset="{{ 'perfume-builder-photo-600.webp' | asset_url }} 600w, {{ 'perfume-builder-photo-1000.webp' | asset_url }} 1000w"
+            sizes="(min-width: 990px) 40vw, 88vw"
+            class="cyp-cta__image cyp-cta__image--photo"
+            width="1000"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+            alt="Al Sultan ribbed glass perfume bottle with gold cap and amber perfume"
+          >
         </div>
       {%- endif -%}
     </div>

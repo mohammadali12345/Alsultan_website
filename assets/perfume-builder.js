@@ -487,10 +487,6 @@
       } catch (e) {
         /* ignore */
       }
-    },
-
-    hasProgress: function (s) {
-      return !!(s && (s.recipient || s.styles.length || s.notes.length));
     }
   };
 
@@ -621,23 +617,18 @@
      SCENE — real bottle photo layers + CSS lighting
      ============================================================ */
   var Scene = {
-    assets: { glass: '', relief: '', fallback: '' },
+    assets: { photo: '', photoSmall: '' },
 
     html: function (cls) {
       var a = this.assets;
-      var bottleLayers =
-        '<span class="pb-bottle__liquid"></span>' +
-        '<img class="pb-bottle__relief" src="' + escapeHtml(a.relief) + '" alt="" width="265" height="532" decoding="async">' +
-        '<img class="pb-bottle__glass" src="' + escapeHtml(a.glass) + '" alt="" width="265" height="532" decoding="async">';
       return (
-        '<div class="pb-scene ' + (cls || '') + '" aria-hidden="true">' +
-        '<span class="pb-scene__arch"></span><span class="pb-scene__glow"></span><span class="pb-scene__beam"></span>' +
-        '<span class="pb-scene__plinth"><span class="pb-scene__plaque" data-pb-plaque></span></span>' +
-        '<span class="pb-scene__shadow"></span><span class="pb-scene__cast"></span><span class="pb-scene__caustic"></span><span class="pb-scene__ripple"></span>' +
-        '<span class="pb-bottle__reflection">' + bottleLayers + '</span>' +
-        '<span class="pb-bottle" data-pb-bottle>' + bottleLayers +
-        '<img class="pb-bottle__fallback" src="' + escapeHtml(a.fallback) + '" alt="" width="265" height="532" loading="lazy" decoding="async">' +
-        '<span class="pb-bottle__sheen"></span></span>' +
+        '<div class="pb-scene pb-scene--photo ' + (cls || '') + '" aria-hidden="true">' +
+        '<span class="pb-scene__glow"></span><span class="pb-scene__beam"></span>' +
+        '<span class="pb-photo" data-pb-bottle>' +
+        '<img class="pb-photo__img" src="' + escapeHtml(a.photo) + '" srcset="' + escapeHtml(a.photoSmall) + ' 600w, ' + escapeHtml(a.photo) + ' 1000w"' +
+        ' sizes="(min-width: 990px) 34vw, 45vw" alt="" width="1000" height="1000" decoding="async">' +
+        '<span class="pb-photo__sheen"></span></span>' +
+        '<span class="pb-scene__plaque" data-pb-plaque></span>' +
         '</div>'
       );
     },
@@ -674,10 +665,10 @@
       });
     },
 
-    /* A short light sweep through the glass and a ripple on the stone. */
+    /* A short light sweep across the bottle photo when a note is added. */
     pulse: function (root) {
       if (prefersReducedMotion()) return;
-      root.querySelectorAll('.pb-stage [data-pb-bottle], .pb-stage .pb-scene__ripple').forEach(function (el) {
+      root.querySelectorAll('.pb-stage [data-pb-bottle]').forEach(function (el) {
         el.classList.remove('is-pulse');
         void el.offsetWidth;
         el.classList.add('is-pulse');
@@ -712,9 +703,8 @@
       DATA.ordering.price = root.getAttribute('data-pb-price') || '';
       DATA.ordering.size = root.getAttribute('data-pb-size') || '50ml';
       Scene.assets = {
-        glass: root.getAttribute('data-pb-glass') || '',
-        relief: root.getAttribute('data-pb-relief') || '',
-        fallback: root.getAttribute('data-pb-bottle') || ''
+        photo: root.getAttribute('data-pb-photo') || '',
+        photoSmall: root.getAttribute('data-pb-photo-small') || root.getAttribute('data-pb-photo') || ''
       };
       var stageScene = root.querySelector('[data-pb-stage-scene]');
       if (stageScene && !stageScene.firstChild) stageScene.innerHTML = Scene.html('pb-scene--stage');
@@ -986,7 +976,7 @@
       var profileOpen = state.profileOpen;
       return (
         '<div class="pb-reveal">' +
-        '<div class="pb-reveal__visual">' + Scene.html('pb-scene--reveal') + '<p class="pb-reveal__caption">Liquid colour is illustrative.</p></div>' +
+        '<div class="pb-reveal__visual">' + Scene.html('pb-scene--reveal') + '</div>' +
         '<div class="pb-reveal__card">' +
         '<p class="pb-reveal__kicker">Your signature scent</p>' +
         '<h2 class="pb-reveal__title" tabindex="-1" data-pb-focus>' + escapeHtml(title) + '</h2>' +
@@ -1413,16 +1403,6 @@
       this.root.classList.add('is-building');
     },
 
-    showIntro: function () {
-      var intro = this.root.querySelector('[data-pb-intro]');
-      var shell = this.root.querySelector('[data-pb-shell]');
-      UI.cancelAuto();
-      if (shell) shell.hidden = true;
-      if (intro) intro.hidden = false;
-      this.root.classList.remove('is-building');
-      Intro.refresh(this.root);
-    },
-
     pushHistory: function (replace) {
       try {
         var data = Object.assign({}, window.history.state || {}, { pbStep: state.stepIndex });
@@ -1431,16 +1411,6 @@
       } catch (e) {
         /* history unavailable */
       }
-    },
-
-    start: function (resume) {
-      if (!resume) {
-        state = createInitialState();
-        Storage.clear();
-      }
-      this.showShell();
-      this.pushHistory(false);
-      UI.renderStep('forward');
     },
 
     restart: function () {
@@ -1487,20 +1457,13 @@
         var dir = target < state.stepIndex ? 'back' : 'forward';
         state.stepIndex = target;
         UI.renderStep(dir);
-      } else if (!this.root.querySelector('[data-pb-shell]').hidden) {
-        Storage.save();
-        this.showIntro();
+      } else {
+        /* an entry without a step (before the builder opened): show step 1 */
+        this.showShell();
+        UI.transitioning = false;
+        state.stepIndex = 0;
+        UI.renderStep('back');
       }
-    }
-  };
-
-  /* ============================================================
-     INTRO — resume an unfinished creation after refresh
-     ============================================================ */
-  var Intro = {
-    refresh: function (root) {
-      var resume = root.querySelector('[data-pb-resume]');
-      if (resume) resume.hidden = !Storage.hasProgress(state);
     }
   };
 
@@ -1519,10 +1482,6 @@
     var saved = Storage.load();
     if (saved) state = saved;
 
-    var startBtn = root.querySelector('[data-pb-start]');
-    if (startBtn) startBtn.addEventListener('click', function () { Navigation.start(false); });
-    var resumeBtn = root.querySelector('[data-pb-resume-btn]');
-    if (resumeBtn) resumeBtn.addEventListener('click', function () { Navigation.start(true); });
     var continueBtn = root.querySelector('[data-pb-continue]');
     if (continueBtn) continueBtn.addEventListener('click', function () { Navigation.next(); });
     var backBtn = root.querySelector('[data-pb-back]');
@@ -1535,16 +1494,18 @@
       });
     }
 
-    /* Refresh while building: the history entry still carries pbStep, so reopen that step. */
+    /* No separate introduction: open straight on the builder.
+       A refresh (history entry still carries pbStep) reopens that step; a new visit starts at step 1. */
     var hs = window.history.state;
     if (saved && hs && typeof hs.pbStep === 'number') {
       state.stepIndex = Math.min(hs.pbStep, Navigation.maxReachable(state));
-      Navigation.showShell();
-      UI.renderStep(null);
     } else {
-      Intro.refresh(root);
-      UI.updateStage();
+      state = createInitialState();
+      Storage.clear();
     }
+    Navigation.showShell();
+    Navigation.pushHistory(true);
+    UI.renderStep(null);
 
     root._perfumeBuilder = {
       getState: function () { return OrderHooks.getSnapshot(); },

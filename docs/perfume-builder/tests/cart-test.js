@@ -30,11 +30,10 @@ async function test(name, fn) {
 
     await test(`[${vp.tag}] page shows 50ml and the Shopify price $35.00`, async () => {
       assert.strictEqual(await p.getAttribute('[data-perfume-builder]', 'data-pb-variant'), String(VARIANT));
-      assert.match(await p.textContent('.pb-intro__price'), /50ml[\s\S]*\$35\.00/);
+      assert.match(await p.textContent('.pb-head__price'), /50ml[\s\S]*\$35\.00/);
     });
 
     await test(`[${vp.tag}] full journey to the reveal with price and Add to cart`, async () => {
-      await p.click('[data-pb-start]'); await settle();
       await p.click('[data-pb-option="her"]'); await settle(1300);
       await p.click('[data-pb-option="woody-refined"]'); await settle(3300);
       assert.strictEqual(await step(), 'scent');

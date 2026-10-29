@@ -39,7 +39,6 @@ const CURSOR = `
   await p.goto(URL, { waitUntil: 'load' });
   await p.evaluate(() => sessionStorage.clear());
   await wait(3000);                                   // opening scene
-  await tap('[data-pb-start]', 1500);
   await tap('[data-pb-option="her"]', 1800);          // auto-advances to personality
   if (mobile) await scrollBy(260, 1000);
   await tap('[data-pb-option="fresh-clean"]', 800);   // light, airy scene

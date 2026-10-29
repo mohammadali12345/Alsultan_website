@@ -215,10 +215,21 @@
   }
 }
 
-.cyp-cta__frame picture {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* Owner's bottle photo: white background kept, whole bottle visible, balanced size */
+.cyp-cta__frame--photo {
+  background: #fefefe;
+}
+
+.cyp-cta__image--photo {
+  object-fit: contain;
+  padding: 7%;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 990px) {
+  .cyp-cta__image--photo {
+    padding: 16%;
+  }
 }
 
 .cyp-cta__price {
