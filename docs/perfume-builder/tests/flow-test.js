@@ -96,26 +96,50 @@ async function test(name, fn) {
     assert.strictEqual(await rootVar('--pb-accent'), tone);
     const after = await p.$$eval('.pb-rec', (e) => e.map((x) => x.getAttribute('data-pb-option')));
     assert(!after.includes(first) && after.join() !== before);
-    assert.match(await p.textContent('[data-pb-hint]'), /1 of 3 notes selected/);
+    assert.match(await p.textContent('[data-pb-hint]'), /1 of 6 notes selected/);
     assert.match(await p.textContent('[data-pb-words]'), /·/);
+    assert(!(await contDisabled()), 'one note is enough to continue');
+    assert.strictEqual(await p.$$eval('.pb-tray__slots .pb-slot', (e) => e.length), 6);
   });
 
-  await test('limit of three: blend complete message, extra notes disabled and announced', async () => {
-    await p.click('.pb-rec >> nth=0'); await settle(200);
-    await p.click('.pb-rec >> nth=0'); await settle(200);
-    assert.strictEqual((await state()).notes.length, 3);
+  await test('three notes: still open, recommendations keep coming, no duplicates', async () => {
+    await p.click('.pb-rec >> nth=0'); await settle(250);
+    await p.click('.pb-rec >> nth=0'); await settle(250);
+    const s = await state();
+    assert.strictEqual(s.notes.length, 3);
+    assert(!(await p.$('.pb-complete')), 'not complete at three');
+    const recs = await p.$$eval('.pb-rec', (e) => e.map((x) => x.getAttribute('data-pb-option')));
+    assert(recs.length >= 3 && recs.every((id) => !s.notes.includes(id)), recs.join());
+    assert.match(await p.textContent('[data-pb-hint]'), /3 of 6 notes selected/);
+  });
+
+  await test('limit of six: six filled slots, balance line, a seventh note is blocked with visible feedback', async () => {
+    for (let i = 0; i < 3; i++) { await p.click('.pb-rec >> nth=0'); await settle(250); }
+    const s = await state();
+    assert.strictEqual(s.notes.length, 6);
+    assert.strictEqual(new Set(s.notes).size, 6);
+    assert.strictEqual(await p.$$eval('.pb-slot.is-filled', (e) => e.length), 6);
     assert(await p.$('.pb-complete'));
+    const bal = await p.$$eval('.pb-tray__tier b', (e) => e.map((x) => +x.textContent));
+    assert.strictEqual(bal.reduce((a, b) => a + b, 0), 6);
     await p.click('[data-pb-explore]');
-    await p.$eval('.pb-chip[aria-disabled="true"]', (e) => e.click()); await settle(150);
-    assert.strictEqual((await state()).notes.length, 3);
-    assert.match(await p.textContent('[data-pb-announce]'), /already have three/);
+    await p.$eval('.pb-chip[aria-disabled="true"]', (e) => e.click()); await settle(200);
+    assert.strictEqual((await state()).notes.length, 6);
+    assert(!(await p.$eval('[data-pb-tray-limit]', (e) => e.hidden)), 'visible limit message');
+    assert.match(await p.textContent('[data-pb-tray-limit]'), /six notes, the maximum/);
+    assert.match(await p.textContent('[data-pb-announce]'), /maximum/);
   });
 
-  await test('removing from the tray frees a slot and brings recommendations back', async () => {
-    const id = (await state()).notes[2];
-    await p.click(`[data-pb-remove-note="${id}"]`); await settle(200);
-    assert.strictEqual((await state()).notes.length, 2);
+  await test('removing from the tray frees a slot; choosing again replaces it', async () => {
+    const removed = (await state()).notes[2];
+    await p.click(`[data-pb-remove-note="${removed}"]`); await settle(450);
+    assert.strictEqual((await state()).notes.length, 5);
     assert(await p.$('.pb-rec'));
+    const pick = await p.$eval('.pb-rec', (e) => e.getAttribute('data-pb-option'));
+    await p.click('.pb-rec >> nth=0'); await settle(250);
+    const s = await state();
+    assert.strictEqual(s.notes.length, 6);
+    assert(s.notes.includes(pick));
   });
 
   await test('changing personality keeps valid notes and explains it; suggestions follow the new style', async () => {
@@ -127,8 +151,13 @@ async function test(name, fn) {
     assert.strictEqual(await step(), 'scent');
     assert.deepStrictEqual((await state()).notes, kept);
     assert.match(await p.textContent('.pb-note-hint'), /earlier style/);
+    /* the blend is full (six), so free one slot to see the new style's suggestions, then fill it again */
+    assert(await p.$('.pb-complete'));
+    await p.click(`[data-pb-remove-note="${kept[5]}"]`); await settle(450);
     const recs = await p.$$eval('.pb-rec .pb-rec__why', (e) => e.map((x) => x.textContent));
     assert(recs.some((t) => /fresh style|Pairs beautifully|Blends well|Adds/.test(t)), recs.join('|'));
+    await p.click('.pb-rec >> nth=0'); await settle(250);
+    assert.strictEqual((await state()).notes.length, 6);
   });
 
   await test('browser Back/Forward walk the steps without losing notes', async () => {
@@ -136,7 +165,7 @@ async function test(name, fn) {
     assert.strictEqual(await step(), 'style');
     await p.goForward(); await settle();
     assert.strictEqual(await step(), 'scent');
-    assert.strictEqual((await state()).notes.length, 2);
+    assert.strictEqual((await state()).notes.length, 6);
   });
 
   await test('intensity: radio group with arrow keys; suggestion shown, not pre-selected', async () => {
@@ -167,7 +196,7 @@ async function test(name, fn) {
     assert.strictEqual(await step(), 'personalize');
     const s = await state();
     assert.strictEqual(s.personalizationText, 'Noor 01');
-    assert.strictEqual(s.notes.length, 2);
+    assert.strictEqual(s.notes.length, 6);
     assert.strictEqual(s.intensity, 'balanced');
   });
 
@@ -181,6 +210,8 @@ async function test(name, fn) {
     const shownNotes = await p.$$eval('.pb-reveal__note', (e) => e.map((x) => x.textContent).sort());
     const expectedNotes = await p.evaluate((ids) => ids.map((id) => window.AlSultanPerfumeNotes.notes.find((n) => n.id === id).label).sort(), s.notes);
     assert.deepStrictEqual(shownNotes, expectedNotes);
+    assert.strictEqual(shownNotes.length, 6);
+    assert(await p.$('.pb-reveal__notes--many'));
     assert.strictEqual((await p.textContent('.pb-reveal__desc')).trim(), s.description);
     assert.strictEqual((await p.textContent('.pb-reveal__words')).trim(), s.identity.join(' · '));
     assert.match(await p.textContent('.pb-reveal__intensity'), /Balanced/);

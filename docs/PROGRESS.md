@@ -132,5 +132,26 @@ Live verification:
 
 Rollback: publish 166740721762, or push the `7c8bef0` versions of the 3 code files.
 
+Six-note blends (2026-11-03, implemented and tested on dev; **not yet live**):
+- **Limit and copy:**
+  - The limit is raised from 3 to 6. Customers choose 1–6 notes; the counter reads "x of 6 notes selected".
+  - The tray has six slots, plus a balance line (Opening / Heart / Base counts).
+  - A seventh pick is blocked with a visible message in the tray, a gentle nudge, and a screen-reader announcement.
+  - A removed note fades out; picking again replaces it.
+- **Engine** (`scoreNote`, `balance`), documented in the code:
+  - The personality stays +3.
+  - Pairings now add up to +4, family harmony up to +2.
+  - A missing layer adds +1.5.
+  - Silent balance adjustments: a layer with its share (2 of 6) −1, three or more −2; a family chosen twice −1; families with no known harmony and no pairing −0.5 each, up to −1.
+  - The inventory is unchanged (29 notes).
+  - Simulated six-note journeys: 4 recommendations at every step for every personality.
+- **Mobile:**
+  - The notes beside the small bottle become two compact names per row once there are more than three.
+  - Slot names wrap; a soft hyphen splits long single words.
+  - The reveal list is denser on mobile and two columns on desktop.
+- **Cart:** the Notes property lists every note; the cart test checks all six in the cart and at checkout.
+- **Tests on dev:** engine 30/30 (8 new), flow 24/24, cart 17/17 (mobile 6 notes, desktop 1 note).
+- **Files to deploy:** `assets/perfume-builder.js`, `assets/perfume-builder.css`. Live currently equals `96e608a` for both (BASE_COMMIT=96e608a).
+
 ## Next exact action
-Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.
+Deploy six-note blends after the owner approves freeing one theme slot (library 20/20). Do not delete a theme without approval.

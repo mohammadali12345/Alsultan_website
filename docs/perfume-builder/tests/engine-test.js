@@ -154,4 +154,59 @@ t('ordering stays disabled (preview mode)', () => {
   assert.strictEqual(D.ordering.enabled, false);
   assert.strictEqual(root._perfumeBuilder.hooks.getLineItemProperties()['Creation reference'].slice(0, 3), 'AS-');
 });
+/* ── six-note blends ── */
+t('limit is six notes; the inventory is unchanged (29 notes)', () => {
+  assert.strictEqual(D.limits.notes, 6);
+  assert.strictEqual(D.customerNotes.length, 29);
+});
+t('six-note journeys: every personality keeps getting recommendations, never a chosen note', () => {
+  M.styles.forEach((st) => {
+    const s = S({ recipient: 'her', styles: [st.id] });
+    while (s.notes.length < 6) {
+      const sug = E.suggestions(s, 4);
+      assert(sug.length >= 3, st.id + ' at ' + s.notes.length + ': ' + sug.length);
+      assert(sug.every((r) => !s.notes.includes(r.id)));
+      s.notes.push(sug[0].id);
+    }
+    assert.strictEqual(new Set(s.notes).size, 6);
+  });
+});
+t('balance: guided six-note blends cover at least two layers and include a base or heart', () => {
+  M.styles.forEach((st) => {
+    const s = S({ styles: [st.id] });
+    while (s.notes.length < 6) s.notes.push(E.suggestions(s, 4)[0].id);
+    const b = E.balance(s);
+    assert.strictEqual(b.top + b.heart + b.base, 6);
+    assert(Object.values(b).filter(Boolean).length >= 2, st.id + JSON.stringify(b));
+    assert(Object.values(b).every((n) => n <= 4), st.id + JSON.stringify(b));
+  });
+});
+t('a layer that already has its share (2 of 6) is scored lower than before', () => {
+  const st = S({ styles: ['woody-refined'], notes: ['rosewood'] });
+  const one = E.scoreNote(st, 'sandalwood').score;
+  const two = E.scoreNote(S({ styles: ['woody-refined'], notes: ['rosewood', 'cedarwood'] }), 'sandalwood').score;
+  assert(two < one + 1, one + ' vs ' + two);
+});
+t('a family chosen twice is not pushed a third time', () => {
+  const s = S({ styles: ['fresh-clean'], notes: ['lemon', 'bergamot'] });
+  const r = E.scoreNote(s, 'mandarin');
+  assert(r.score < E.scoreNote(S({ styles: ['fresh-clean'] }), 'mandarin').score + 2);
+  assert(!E.suggestions(s, 4).slice(0, 2).map((x) => x.id).includes('mandarin'));
+});
+t('pairing bonus is capped so the personality stays the main reason', () => {
+  const s = S({ styles: ['floral-elegant'], notes: M.notes.map((n) => n.id).filter((id) => M.pairings[id] && M.pairings[id].includes('jasmine')).slice(0, 4) });
+  const r = E.scoreNote(s, 'jasmine');
+  assert(r.reasons.filter((x) => /^Pairs beautifully/.test(x.text)).length <= 2);
+});
+t('families with no known harmony are recommended less (soft penalty, never shown)', () => {
+  const base = E.scoreNote(S({ styles: ['warm-seductive'] }), 'amber').score;
+  const withCitrus = E.scoreNote(S({ styles: ['warm-seductive'], notes: ['lemon', 'lime'] }), 'amber');
+  assert(withCitrus.reasons.every((x) => !/clash|compete|incompatible/i.test(x.text)));
+  assert(withCitrus.score <= base + 1.5);
+});
+t('hints and description cover six notes', () => {
+  assert(E.hints(S({ notes: ['lemon', 'lime', 'orange', 'bergamot'] })).some((h) => h.startsWith('All your notes are')));
+  const d = E.describe(S({ styles: ['woody-refined'], notes: ['bergamot', 'lemon', 'geranium', 'rose', 'rosewood', 'sandalwood'] }));
+  ['Bergamot', 'Lemon', 'Geranium', 'Rose', 'Rosewood', 'Sandalwood'].forEach((l) => assert(d.includes(l), d));
+});
 console.log(pass + ' engine tests passed');

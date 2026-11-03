@@ -57,7 +57,8 @@
        Without a variant the builder stays in preview mode. */
     ordering: { enabled: false, variantId: null, price: '', size: '50ml' },
 
-    limits: { styles: 2, notes: 3, nameMax: 18, suggestions: 4 },
+    limits: { styles: 2, notes: 6, nameMax: 18, suggestions: 4 },
+    numberWords: ['zero', 'one', 'two', 'three', 'four', 'five', 'six'],
 
     steps: [
       { id: 'you', label: 'For', cta: 'Continue' },
@@ -164,6 +165,11 @@
       return (p[a] && p[a].indexOf(b) !== -1) || (p[b] && p[b].indexOf(a) !== -1);
     },
 
+    /* Score one candidate note against the current choices.
+       Shown reasons (strongest first): personality +3, classic pairing +2 (up to +4), family harmony +1 (up to +2),
+       a missing tier +1.5. Silent adjustments keep a six-note blend balanced: a tier that already has its share
+       (two of six) −1, three or more −2; a family already chosen twice −1; families with no known harmony and
+       no pairing −0.5 each (up to −1). The recipient adds +0.5 as a tie-breaker and is never shown. */
     scoreNote: function (s, id) {
       var n = note(id);
       var score = 0;
@@ -175,32 +181,62 @@
           reasons.push({ w: 3, text: 'Suits your ' + st.short.toLowerCase() + ' style' });
         }
       });
-      var tiers = {};
+      var tierCount = {};
+      var familyCount = {};
+      var pairBonus = 0;
+      var harmonyBonus = 0;
+      var clash = 0;
       s.notes.forEach(function (selId) {
         var sel = note(selId);
         if (!sel) return;
-        tiers[sel.tier] = true;
+        tierCount[sel.tier] = (tierCount[sel.tier] || 0) + 1;
+        familyCount[sel.family] = (familyCount[sel.family] || 0) + 1;
         if (Engine.paired(selId, id)) {
-          score += 2;
-          reasons.push({ w: 2, text: 'Pairs beautifully with ' + sel.label });
-        } else if (sel.family !== n.family && Engine.harmony(sel.family, n.family) === 2) {
-          score += 1;
-          reasons.push({ w: 1, text: 'Blends well with ' + sel.label });
+          if (pairBonus < 4) {
+            pairBonus += 2;
+            reasons.push({ w: 2, text: 'Pairs beautifully with ' + sel.label });
+          }
+        } else if (sel.family !== n.family) {
+          var h = Engine.harmony(sel.family, n.family);
+          if (h === 2 && harmonyBonus < 2) {
+            harmonyBonus += 1;
+            reasons.push({ w: 1, text: 'Blends well with ' + sel.label });
+          } else if (h === 0) {
+            clash += 0.5;
+          }
         }
       });
-      if (s.notes.length && !tiers[n.tier]) {
-        score += 1;
+      score += pairBonus + harmonyBonus - Math.min(clash, 1);
+      var share = Math.ceil(DATA.limits.notes / DATA.tiers.length);
+      var inTier = tierCount[n.tier] || 0;
+      if (s.notes.length && !inTier) {
+        score += 1.5;
         reasons.push({
-          w: 1,
+          w: 1.5,
           text: n.tier === 'base' ? 'Adds depth and a warm finish' : n.tier === 'top' ? 'Adds a bright opening' : 'Adds a heart to your blend'
         });
+      } else if (inTier > share) {
+        score -= 2;
+      } else if (inTier === share) {
+        score -= 1;
       }
+      if ((familyCount[n.family] || 0) >= 2) score -= 1;
       var affinity = META.recipientAffinity[s.recipient] || [];
       if (affinity.indexOf(n.family) !== -1) score += 0.5;
-      reasons.sort(function (a, b) {
-        return b.w - a.w;
+      reasons.sort(function (x, y) {
+        return y.w - x.w;
       });
-      return { id: id, score: score, reasons: reasons, recommended: score >= 3 };
+      return { id: id, score: score, reasons: reasons, recommended: score >= 3 && reasons.length > 0 };
+    },
+
+    /* How the chosen notes are spread across top, heart and base. */
+    balance: function (s) {
+      var out = { top: 0, heart: 0, base: 0 };
+      s.notes.forEach(function (id) {
+        var n = note(id);
+        if (n) out[n.tier] += 1;
+      });
+      return out;
     },
 
     scoreAll: function (s) {
@@ -333,8 +369,11 @@
       if (picked.length >= 2 && !tiers.base) {
         out.push('Tip: a base note such as a wood, musk or amber gives your fragrance depth.');
       }
-      if (picked.length === 3 && Object.keys(tiers).length === 1) {
-        out.push('All three notes are ' + byId(DATA.tiers, picked[0].tier).short.toLowerCase() + ' notes. Mixing them gives a fuller shape.');
+      if (picked.length >= 3 && Object.keys(tiers).length === 1) {
+        out.push('All your notes are ' + byId(DATA.tiers, picked[0].tier).short.toLowerCase() + ' notes. Mixing them gives a fuller shape.');
+      } else if (picked.length >= 4) {
+        var heavy = DATA.tiers.filter(function (t) { return (tiers[t.id] || 0) >= 4; })[0];
+        if (heavy) out.push('Most of your notes are ' + heavy.short.toLowerCase() + ' notes. A note from another layer gives a fuller shape.');
       }
       for (var i = 0; i < picked.length; i++) {
         for (var j = i + 1; j < picked.length; j++) {
@@ -828,15 +867,24 @@
         var n = id && note(id);
         slots += n
           ? '<li><button type="button" class="pb-slot is-filled" data-pb-remove-note="' + n.id + '" style="--tone:' + tone(n.family) + '">' +
-            glyph(n.family) + '<span class="pb-slot__name">' + escapeHtml(n.label) + '</span>' +
+            glyph(n.family) + '<span class="pb-slot__name">' + escapeHtml(/^\S{11,}$/.test(n.label) ? n.label.slice(0, 5) + '\u00AD' + n.label.slice(5) : n.label) + '</span>' +
             '<span class="pb-slot__x" aria-hidden="true">×</span><span class="visually-hidden">, remove</span></button></li>'
           : '<li><span class="pb-slot" aria-hidden="true">Note ' + (i + 1) + '</span></li>';
       }
+      var bal = Engine.balance(state);
+      var balance = state.notes.length
+        ? '<p class="pb-tray__balance">' +
+          DATA.tiers.map(function (t) {
+            return '<span class="pb-tray__tier' + (bal[t.id] ? ' is-on' : '') + '">' + t.short + ' <b>' + bal[t.id] + '</b></span>';
+          }).join('') +
+          '</p>'
+        : '';
       return (
         '<div class="pb-tray" role="region" aria-label="Your notes">' +
         '<div class="pb-tray__head"><span class="pb-tray__title">Your notes</span>' +
         '<span class="pb-tray__count">' + state.notes.length + ' of ' + DATA.limits.notes + ' notes selected</span></div>' +
-        '<ul class="pb-tray__slots">' + slots + '</ul></div>'
+        '<ul class="pb-tray__slots">' + slots + '</ul>' + balance +
+        '<p class="pb-tray__limit" data-pb-tray-limit hidden></p></div>'
       );
     },
 
@@ -988,7 +1036,7 @@
         '<h2 class="pb-reveal__title" tabindex="-1" data-pb-focus>' + escapeHtml(title) + '</h2>' +
         '<p class="pb-reveal__words">' + escapeHtml(Engine.identity(state).join(' · ')) + '</p>' +
         '<p class="pb-reveal__desc">' + escapeHtml(Engine.describe(state)) + '</p>' +
-        '<ul class="pb-reveal__notes" aria-label="Your notes">' + notesList + '</ul>' +
+        '<ul class="pb-reveal__notes' + (state.notes.length > 3 ? ' pb-reveal__notes--many' : '') + '" aria-label="Your notes">' + notesList + '</ul>' +
         '<p class="pb-reveal__intensity">' + (intensity ? escapeHtml(intensity.label) + ' intensity · ' + escapeHtml(intensity.detail) : '') + '</p>' +
         '<div class="pb-disclosure">' +
         '<button type="button" class="pb-disclosure__toggle" data-pb-profile-local aria-expanded="' + profileOpen + '" aria-controls="pb-reveal-profile">Explore your scent profile<span class="pb-explore__chev" aria-hidden="true"></span></button>' +
@@ -1024,7 +1072,7 @@
         style: { heading: 'Choose a personality', support: 'Pick the mood you love most. Watch the bottle respond.' },
         scent: {
           heading: st ? "Let's build your " + st.short.toLowerCase() + ' fragrance' : "Let's build your fragrance",
-          support: st ? 'These notes pair beautifully with your chosen style. Choose up to three.' : 'Choose up to three notes.'
+          support: st ? 'These notes pair beautifully with your chosen style. Choose up to ' + DATA.numberWords[DATA.limits.notes] + '.' : 'Choose up to ' + DATA.numberWords[DATA.limits.notes] + ' notes.'
         },
         intensity: { heading: 'How noticeable should it be?', support: '' },
         personalize: { heading: 'Name your creation', support: 'Optional. Give your fragrance a name of its own.' },
@@ -1148,6 +1196,7 @@
           })
           .join('');
         notesEl.hidden = !state.notes.length;
+        notesEl.classList.toggle('pb-stage__notes--many', state.notes.length > 3);
       }
 
       var p = Engine.profile(state);
@@ -1218,15 +1267,24 @@
         var pointer = evt.detail > 0;
         if (t.hasAttribute('data-pb-option')) {
           if (t.getAttribute('aria-disabled') === 'true') {
-            self.announce('You already have three notes. Remove one to add another.');
+            self.limitReached();
             return;
           }
           self.select(DATA.steps[state.stepIndex].id, t.getAttribute('data-pb-option'), pointer);
         } else if (t.hasAttribute('data-pb-remove-note')) {
           var id = t.getAttribute('data-pb-remove-note');
-          self.toggleMulti('notes', id, DATA.limits.notes);
-          self.announce((note(id) || {}).label + ' removed. ' + state.notes.length + ' of 3 notes selected.');
-          self.renderStep(null, 'tray');
+          var removeNote = function () {
+            self.toggleMulti('notes', id, DATA.limits.notes);
+            self.announce((note(id) || {}).label + ' removed. ' + self.notesCount());
+            self.renderStep(null, 'tray');
+          };
+          if (prefersReducedMotion()) {
+            removeNote();
+          } else {
+            t.classList.add('is-leaving');
+            t.disabled = true;
+            window.setTimeout(removeNote, 200);
+          }
         } else if (t.hasAttribute('data-pb-explore')) {
           state.exploreOpen = !state.exploreOpen;
           self.renderStep(null, 'explore');
@@ -1325,6 +1383,28 @@
       });
     },
 
+    notesCount: function () {
+      return state.notes.length + ' of ' + DATA.limits.notes + ' notes selected.';
+    },
+
+    /* A seventh note: say so visibly in the tray and to screen readers; nothing is added or removed. */
+    limitReached: function () {
+      var msg = 'You have chosen ' + DATA.numberWords[DATA.limits.notes] + ' notes, the maximum. Tap a note in your blend to remove it, then choose another.';
+      var tray = this.panel.querySelector('.pb-tray');
+      var el = this.panel.querySelector('[data-pb-tray-limit]');
+      if (el) {
+        el.textContent = msg;
+        el.hidden = false;
+      }
+      if (tray && !prefersReducedMotion()) {
+        tray.classList.remove('is-limit');
+        void tray.offsetWidth;
+        tray.classList.add('is-limit');
+      }
+      if (tray) tray.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      this.announce(msg);
+    },
+
     announce: function (msg) {
       var live = this.root.querySelector('[data-pb-announce]');
       if (!live) return;
@@ -1360,9 +1440,9 @@
           if (!had && state.notes.indexOf(id) !== -1) {
             state.notesPickedUnder[id] = stylesKey(state.styles);
             Scene.pulse(this.root);
-            this.announce((note(id) || {}).label + ' added. ' + state.notes.length + ' of 3 notes selected.');
+            this.announce((note(id) || {}).label + ' added. ' + this.notesCount());
           } else if (had) {
-            this.announce((note(id) || {}).label + ' removed. ' + state.notes.length + ' of 3 notes selected.');
+            this.announce((note(id) || {}).label + ' removed. ' + this.notesCount());
           }
           this.renderStep(null, this.panel.querySelector('.pb-explore__chips [data-pb-option="' + id + '"]') && state.exploreOpen ? id : 'tray');
           return;

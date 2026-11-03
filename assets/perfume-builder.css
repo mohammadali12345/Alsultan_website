@@ -792,7 +792,7 @@
     margin-bottom: 1.2rem;
   }
 
-  /* the dock already says "1 of 3 notes selected" */
+  /* the dock already says "1 of 6 notes selected" */
   .pb-tray {
     padding: 0.8rem;
     margin-bottom: 1.2rem;
@@ -2321,5 +2321,132 @@
 
   .pb-head__price {
     font-size: 2.2rem;
+  }
+}
+
+/* ── Six-note blend: two rows of three slots, layer balance, limit feedback ── */
+.pb-tray__balance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-muted);
+}
+
+.pb-tray__tier b {
+  font-weight: 600;
+  color: rgba(77, 23, 35, 0.45);
+}
+
+.pb-tray__tier.is-on b {
+  color: var(--pb-burgundy);
+}
+
+.pb-tray__limit {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: rgba(77, 23, 35, 0.07);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--pb-burgundy);
+  animation: pbRise 0.35s var(--pb-ease) both;
+}
+
+.pb-tray.is-limit {
+  animation: pbTrayLimit 0.55s var(--pb-ease);
+}
+
+.pb-slot.is-leaving {
+  animation: pbChipOut 0.2s var(--pb-ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes pbChipOut {
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes pbTrayLimit {
+  0%, 100% { transform: none; box-shadow: none; }
+  20% { transform: translateX(-4px); box-shadow: 0 0 0 3px rgba(200, 149, 42, 0.35); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+@media screen and (max-width: 989px) {
+  .pb-tray__slots {
+    gap: 0.4rem;
+  }
+
+  .pb-slot {
+    min-height: 3.8rem;
+    padding: 0 0.5rem 0 0.8rem;
+    gap: 0.2rem;
+    font-size: 1.1rem;
+  }
+
+  /* beside the small bottle: two compact names per row so six notes stay level with the bottle */
+  .pb-stage__notes--many {
+    gap: 0.3rem;
+  }
+
+  .pb-stage__notes--many li {
+    padding: 0.15rem 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  .pb-stage__notes--many .pb-glyph {
+    display: none;
+  }
+
+  .pb-slot.is-filled .pb-glyph {
+    display: none;
+  }
+
+  .pb-slot__x {
+    font-size: 1.3rem;
+  }
+
+  /* long names (Peach Blossom, Orange Blossom) wrap to two lines instead of being cut */
+  .pb-slot__name {
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .pb-tray__balance {
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  .pb-reveal__notes--many {
+    gap: 0.4rem;
+  }
+
+  .pb-reveal__notes--many li {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    padding: 0.5rem 1rem 0.5rem 0.6rem;
+  }
+
+  .pb-reveal__notes--many .pb-glyph {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.5rem;
+  }
+
+  .pb-reveal__notes--many .pb-reveal__note {
+    font-size: 1.75rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .pb-reveal__notes--many {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pb-reveal__notes--many .pb-reveal__note {
+    font-size: 1.8rem;
   }
 }

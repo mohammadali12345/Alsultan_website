@@ -15,7 +15,7 @@ async function test(name, fn) {
 }
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
-  for (const vp of [{ width: 390, height: 844, tag: 'mobile' }, { width: 1440, height: 900, tag: 'desktop' }]) {
+  for (const vp of [{ width: 390, height: 844, tag: 'mobile', notes: 6 }, { width: 1440, height: 900, tag: 'desktop', notes: 1 }]) {
     const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height } });
     const p = await ctx.newPage();
     const errs = [];
@@ -33,13 +33,11 @@ async function test(name, fn) {
       assert.match(await p.textContent('.pb-head__price'), /50ml[\s\S]*\$35\.00/);
     });
 
-    await test(`[${vp.tag}] full journey to the reveal with price and Add to cart`, async () => {
+    await test(`[${vp.tag}] full journey (${vp.notes} note${vp.notes > 1 ? 's' : ''}) to the reveal with price and Add to cart`, async () => {
       await p.click('[data-pb-option="her"]'); await settle(1300);
       await p.click('[data-pb-option="woody-refined"]'); await settle(3300);
       assert.strictEqual(await step(), 'scent');
-      await p.click('.pb-rec >> nth=0'); await settle(300);
-      await p.click('.pb-rec >> nth=0'); await settle(300);
-      await p.click('.pb-rec >> nth=0'); await settle(300);
+      for (let i = 0; i < vp.notes; i++) { await p.click('.pb-rec >> nth=0'); await settle(300); }
       await p.click('[data-pb-continue]'); await settle();
       await p.click('[data-pb-option="balanced"]');
       await p.click('[data-pb-continue]'); await settle();
@@ -72,6 +70,7 @@ async function test(name, fn) {
       assert.deepStrictEqual(it.properties, expected);
       ['Size', 'For', 'Personality', 'Notes', 'Intensity', 'Perfume name', 'Creation reference'].forEach((k) => assert(it.properties[k], 'missing ' + k));
       assert.strictEqual(it.properties.Size, '50ml');
+      assert.strictEqual(it.properties.Notes.split(', ').length, vp.notes, it.properties.Notes);
       assert(!/inv-|FR\d|supplier/i.test(JSON.stringify(it.properties)), 'no internal codes');
     });
 
@@ -97,6 +96,11 @@ async function test(name, fn) {
       const text = await p.textContent('body');
       assert(/Create Your Own Perfume/i.test(text), 'checkout lists the product');
       assert(/35\.00/.test(text), 'checkout shows $35.00');
+      if (vp.notes > 1) {
+        const labels = expected.Notes.split(', ').map((x) => x.replace(/ \(.*\)$/, ''));
+        const shown = labels.filter((l) => text.includes(l));
+        assert.strictEqual(shown.length, labels.length, 'checkout lists every note: ' + shown.join(','));
+      }
     });
 
     await test(`[${vp.tag}] no page errors in the builder`, async () => {
