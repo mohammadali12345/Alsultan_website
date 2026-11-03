@@ -132,7 +132,7 @@ Live verification:
 
 Rollback: publish 166740721762, or push the `7c8bef0` versions of the 3 code files.
 
-Six-note blends (2026-11-03, implemented and tested on dev; **not yet live**):
+Six-note blends (2026-11-03), **live and verified** (`docs/perfume-builder/deploy-2026-11-03-six-notes.md`):
 - **Limit and copy:**
   - The limit is raised from 3 to 6. Customers choose 1–6 notes; the counter reads "x of 6 notes selected".
   - The tray has six slots, plus a balance line (Opening / Heart / Base counts).
@@ -153,5 +153,7 @@ Six-note blends (2026-11-03, implemented and tested on dev; **not yet live**):
 - **Tests on dev:** engine 30/30 (8 new), flow 24/24, cart 17/17 (mobile 6 notes, desktop 1 note).
 - **Files to deploy:** `assets/perfume-builder.js`, `assets/perfume-builder.css`. Live currently equals `96e608a` for both (BASE_COMMIT=96e608a).
 
+Six-note deploy: backup **166885490786** (449 files identical); deleted 166605848674 with owner approval (0 unique files); conflict check passed; only the 2 files changed. Live: cart 17/17, six-note journey, limit, remove/replace, V2 visuals and store regression verified.
+
 ## Next exact action
-Deploy six-note blends after the owner approves freeing one theme slot (library 20/20). Do not delete a theme without approval.
+Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.
