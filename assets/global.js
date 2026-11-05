@@ -1144,7 +1144,9 @@ class ProductRecommendations extends HTMLElement {
         observer.unobserve(this);
         this.loadRecommendations(productId);
       },
-      { rootMargin: '0px 0px 400px 0px' }
+      // Start well before the section is reached: the ~700px of cards otherwise land while the
+      // footer is already on screen after a quick scroll, pushing it down (layout shift).
+      { rootMargin: '0px 0px 1500px 0px' }
     );
     this.observer.observe(this);
   }

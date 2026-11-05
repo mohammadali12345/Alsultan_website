@@ -33,7 +33,8 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% elsif request.page_type == 'collection' and collection %}
       {%- comment -%} Phase 6: collections without their own SEO description get a factual one. {%- endcomment -%}
-      <meta name="description" content="Shop {{ collection.title | escape }} at {{ shop.name | escape }}: {{ collection.all_products_count }} products.">
+      {%- comment -%} Only verified facts: product count, Lebanon-wide delivery (checkout ships to LB). {%- endcomment -%}
+      <meta name="description" content="Shop {{ collection.title | escape }} at {{ shop.name | escape }}: {{ collection.all_products_count }} products, delivered across Lebanon, with WhatsApp support.">
     {% elsif shop.description != blank %}
       <meta name="description" content="{{ shop.description | escape }}">
     {% endif %}
