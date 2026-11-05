@@ -8,7 +8,14 @@
   Usage:
   {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
-{%- unless product.has_only_default_variant -%}
+{%- comment -%} Imported single-size products carry an option whose only value is "Default Title"; a picker with that one pill means nothing to shoppers. {%- endcomment -%}
+{%- liquid
+  assign als_placeholder_variant = false
+  if product.variants.size == 1 and product.selected_or_first_available_variant.title == 'Default Title'
+    assign als_placeholder_variant = true
+  endif
+-%}
+{%- unless product.has_only_default_variant or als_placeholder_variant -%}
   <variant-selects
     id="variant-selects-{{ section.id }}"
     data-section="{{ section.id }}"
