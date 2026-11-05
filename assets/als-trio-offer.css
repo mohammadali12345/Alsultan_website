@@ -43,6 +43,10 @@
 }
 
 .als-trio__terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
   margin: 0.8rem 0 0;
   font-family: var(--als-font-body, 'Jost', sans-serif);
   font-size: 1.05rem;
@@ -50,6 +54,32 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--at-gold-ink);
+}
+
+/* The house diamond between the two terms; hidden when they wrap apart. */
+.als-trio__sep {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--ao-gold);
+  transform: rotate(45deg);
+}
+
+/* The second term is quieter: it reads as fine print, not a headline. */
+.als-trio__terms span:last-child {
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #7a5a5f;
+}
+
+@media screen and (max-width: 420px) {
+  .als-trio__sep {
+    display: none;
+  }
+
+  .als-trio__terms {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .als-offer--trio .als-offer__sheen {

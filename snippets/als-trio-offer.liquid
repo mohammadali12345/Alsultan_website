@@ -3,6 +3,7 @@
   The discount lives in Shopify; this only tells shoppers about it. Copy matches what the cart
   actually does (checked 2026-11-05): any three items from Original Package, mixed freely,
   the lowest-priced one free, applied automatically, one free item per order. Refills don't count.
+  Admin (read 2026-11-05): no end date, and it doesn't combine with any other discount.
 
   Shares the layout and motion of the Refill Pair card (als-refill-offer.css), with its own
   ivory and gold treatment in als-trio-offer.css.
@@ -27,7 +28,7 @@
       <p class="als-offer__note">
         Mix &amp; match any three items from this collection. The lowest-priced one is free, applied automatically in your cart.
       </p>
-      <p class="als-trio__terms">One free item per order</p>
+      <p class="als-trio__terms">One free item per order<span class="als-trio__sep" aria-hidden="true"></span><span>Cannot be combined with other offers.</span></p>
     </div>
     <span class="als-offer__sheen" aria-hidden="true"></span>
   </div>
