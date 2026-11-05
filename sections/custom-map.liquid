@@ -38,7 +38,12 @@
 
     <div class="custom-map">
       {%- if section.settings.map_iframe != blank -%}
-        {{ section.settings.map_iframe }}
+        {%- comment -%} Screen readers need a name for the embedded map; add one only if the pasted code has none. {%- endcomment -%}
+        {%- if section.settings.map_iframe contains 'title=' -%}
+          {{ section.settings.map_iframe }}
+        {%- else -%}
+          {{ section.settings.map_iframe | replace_first: '<iframe ', '<iframe title="Map: Al Sultan Cosmetics, Old Saida Road, before the Ain El-Rommaneh main junction" ' }}
+        {%- endif -%}
       {%- else -%}
         <div style="background-color: #eee; width: 100%; height: {{ section.settings.map_height_desktop }}px; display: flex; align-items: center; justify-content: center; color: #666;">
           Paste Google Maps iframe code in the section settings.

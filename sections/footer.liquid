@@ -90,9 +90,29 @@
                     {%- if block.settings.menu != blank -%}
                       <ul class="footer-block__details-content list-unstyled">
                         {%- for link in block.settings.menu.links -%}
+                          {%- comment -%}
+                            Contact menu items: an e-mail title opens the mail app, a phone title dials,
+                            and a placeholder "#" address goes to the contact page with the map.
+                          {%- endcomment -%}
+                          {%- assign als_link_url = link.url -%}
+                          {%- assign als_link_title = link.title | strip -%}
+                          {%- assign als_title_digits = als_link_title | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
+                          {%- if als_link_title contains '@' and als_link_title contains '.' -%}
+                            {%- unless als_link_title contains ' ' -%}
+                              {%- assign als_link_url = 'mailto:' | append: als_link_title -%}
+                            {%- endunless -%}
+                          {%- elsif link.url == '#' and als_link_title.first == '+' and als_title_digits.size > 6 -%}
+                            {%- assign als_link_url = 'tel:+' | append: als_title_digits -%}
+                          {%- elsif link.url == '#' -%}
+                            {%- if routes.root_url == '/' -%}
+                              {%- assign als_link_url = '/pages/contact' -%}
+                            {%- else -%}
+                              {%- assign als_link_url = routes.root_url | append: '/pages/contact' -%}
+                            {%- endif -%}
+                          {%- endif -%}
                           <li>
                             <a
-                              href="{{ link.url }}"
+                              href="{{ als_link_url }}"
                               class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
                             >
                               {{ link.title | escape }}
