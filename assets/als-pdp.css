@@ -1648,3 +1648,25 @@ body.als-widgets-yield .whatsapp-widget-container * {
     transition: none;
   }
 }
+
+/* ── Reserve the "You may also like" rail before its cards arrive ───────────
+   The cards load after the page (product recommendations). Without a reserved
+   height, a quick fling to the bottom let ~700px land while the footer was on
+   screen and shoved it down (CLS ~0.65). Heights sit just under the loaded
+   rail (measured 668–696 / 737–766 / 834px), so it only grows a few pixels.
+   global.js marks an empty response with .is-empty to release the space. */
+.product-premium-related product-recommendations:not(.product-recommendations--loaded):not(.is-empty) {
+  min-height: 66rem;
+}
+
+@media screen and (min-width: 750px) {
+  .product-premium-related product-recommendations:not(.product-recommendations--loaded):not(.is-empty) {
+    min-height: 73rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .product-premium-related product-recommendations:not(.product-recommendations--loaded):not(.is-empty) {
+    min-height: 82rem;
+  }
+}

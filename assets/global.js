@@ -1169,6 +1169,9 @@ class ProductRecommendations extends HTMLElement {
 
         if (html.querySelector('.grid__item')) {
           this.classList.add('product-recommendations--loaded');
+        } else {
+          // Releases any space reserved for the cards while they were loading.
+          this.classList.add('is-empty');
         }
       })
       .catch((e) => {
