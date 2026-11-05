@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "faq": {
+      "type": "als-faq",
+      "blocks": {
+        "g_orders": { "type": "group", "settings": { "title": "Orders & delivery" } },
+        "q_where": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>We deliver across Lebanon. Online checkout currently accepts Lebanese delivery addresses only.</p>"
+          }
+        },
+        "q_fee": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "<p>The delivery fee is shown at checkout, before you place your order. Delivery costs are non-refundable.</p>"
+          }
+        },
+        "q_pay": {
+          "type": "question",
+          "settings": {
+            "question": "How can I pay?",
+            "answer": "<p>At checkout you can choose Cash on Delivery or pay online with Whish Pay.</p>"
+          }
+        },
+        "g_offers": { "type": "group", "settings": { "title": "Offers" } },
+        "q_b2g1": {
+          "type": "question",
+          "settings": {
+            "question": "How does Buy 2, get 1 free work?",
+            "answer": "<p>Add any three items from the <a href=\"/collections/original-package\">Original Package</a> collection and the lowest-priced one is free. It applies automatically in your cart, once per order.</p>"
+          }
+        },
+        "q_refill": {
+          "type": "question",
+          "settings": {
+            "question": "Is there an offer on refills?",
+            "answer": "<p>Yes. Buy any two <a href=\"/collections/refill-bottles\">refill bottles</a>, in any size or fragrance, and save $2 on the pair. It applies automatically in your cart.</p>"
+          }
+        },
+        "q_combine": {
+          "type": "question",
+          "settings": {
+            "question": "Can I combine offers?",
+            "answer": "<p>No. Our automatic offers cannot be combined with each other, and Buy 2, get 1 free cannot be combined with discount codes. When more than one offer could apply, your cart keeps the larger saving.</p>"
+          }
+        },
+        "g_returns": { "type": "group", "settings": { "title": "Returns & exchanges" } },
+        "q_damaged": {
+          "type": "question",
+          "settings": {
+            "question": "My item arrived damaged or wrong. What should I do?",
+            "answer": "<p>Please check your order as soon as it arrives. If an item is defective, damaged or incorrect, contact us within 2 days of delivery on WhatsApp (+961 76 969 882) or by email (alsultancosmetics4@gmail.com) and we will resolve it.</p>"
+          }
+        },
+        "q_return": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange an item?",
+            "answer": "<p>Returns and exchanges must be requested within 2 days of delivery and approved by us in advance. Items must be unused, unopened and in their original packaging with the original waybill. For hygiene reasons, personal care and beauty products, sale or discounted items, gift cards and custom orders cannot be returned. Full details are in our <a href=\"/policies/refund-policy\">Refund &amp; Exchange Policy</a>.</p>"
+          }
+        },
+        "g_contact": { "type": "group", "settings": { "title": "Contact" } },
+        "q_hours": {
+          "type": "question",
+          "settings": {
+            "question": "When can I reach you?",
+            "answer": "<p>Our WhatsApp team is available Monday to Friday 9:30–17:30, and Saturday and Sunday 10:00–15:00, on +961 76 969 882. You can also email alsultancosmetics4@gmail.com.</p>"
+          }
+        },
+        "q_store": {
+          "type": "question",
+          "settings": {
+            "question": "Where is your shop?",
+            "answer": "<p>Old Saida Road, before the main junction of Ain El-Rommaneh. See the map on our <a href=\"/pages/contact\">Contact page</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g_orders", "q_where", "q_fee", "q_pay",
+        "g_offers", "q_b2g1", "q_refill", "q_combine",
+        "g_returns", "q_damaged", "q_return",
+        "g_contact", "q_hours", "q_store"
+      ],
+      "settings": {
+        "eyebrow": "Help & information",
+        "heading": "Frequently asked questions",
+        "intro": "<p>Quick answers about delivery, payment, offers and returns.</p>",
+        "contact_text": "<p>Still have a question? Message us on <a href=\"https://wa.me/96176969882\">WhatsApp</a>, we're happy to help.</p>",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["faq"]
+}

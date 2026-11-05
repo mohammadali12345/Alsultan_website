@@ -16,7 +16,12 @@
 | 6 Accessibility | `6f49198` | Small gold labels on ivory use #8a6220 (2.35:1 → about 4.9:1). |
 | 6 Stability and SEO | `b08a1e5`, `692eaa0` | **Product page:** "You may also like" starts loading earlier and reserves its height, which stops the footer jump. **SEO:** fuller collection meta description fallback, using verified facts only. |
 
-**Files to deploy:** 22.
+| Round 2 fixes | `6335a0c`, `fd92340`, and the round-2 commit | **Footer:** the e-mail item opens mail, the phone dials, and the address opens Contact. **Contact map:** accessible title. **Perfume builder:** 6 step buttons named. **FAQ:** a draft template (`page.faq`). Round 2 is detailed at the end of this report. |
+
+**Files to deploy:** 28.
+- **The original 22,** listed below.
+- **Round 2 adds 6:** `sections/footer.liquid`, `sections/custom-map.liquid`, `snippets/perfume-builder.liquid`, `sections/als-faq.liquid`, `assets/als-faq.css` and `templates/page.faq.json`.
+- **FAQ template:** inert until a page uses it.
 - **CSS:** `assets/als-boutique.css`, `als-pdp.css`, `als-reviews.css`, `als-trio-offer.css`, `cart-premium.css`
 - **JS:** `assets/global.js`
 - **Layout:** `layout/theme.liquid`
@@ -124,3 +129,33 @@
 | `04-pdp-no-default-title-stars-390.png` | Product page without "Default Title", with stars and the offer note |
 | `05-reviews-widget-390.png` | Brand-styled reviews |
 | `06-cart-drawer-offer-applied-390.png`, `07-cart-page-add-one-more-390.png` | Cart reminders |
+
+## Round 2 (2026-11-05, dev theme only)
+**Footer contact links** (`sections/footer.liquid`)
+- **The problem:** the Contact Us menu's e-mail item opened `/collections/victorias-secret`, and the phone and address items were dead `#` links.
+- **The fix:** the theme now links an e-mail title to `mailto:`, a "+…" phone title to `tel:`, and a `#` address to `/pages/contact`.
+- **No Admin change:** the menu was left untouched.
+- **Verified on dev:** `mailto:alsultancosmetics4@gmail.com` and `tel:+96176969882` are rendered; the other footer links are unchanged.
+
+**Contact map** (`sections/custom-map.liquid`): the Google map iframe gets a descriptive `title` when the pasted embed has none. Verified in the dev HTML.
+
+**Perfume builder** (`snippets/perfume-builder.liquid`)
+- **The problem:** the 6 progress buttons had no accessible name on phones, where the labels are hidden.
+- **The fix:** each now has `aria-label="Step N of 6: <label>"`.
+- **Checks:**
+  - axe `button-name`: 6 → 0.
+  - Step navigation still advances, with no page errors.
+  - The base file matched live before editing.
+  - Visuals and the V2 scene are unchanged.
+
+**FAQ draft** (`sections/als-faq.liquid`, `assets/als-faq.css`, `templates/page.faq.json`)
+- **What it is:** a brand-styled accordion (native `<details>`) with `FAQPage` structured data and 10 answers, each restating a verified rule (checkout, Refund & Exchange Policy, discounts, Contact page).
+- **Preview:** `/pages/contact?view=faq&preview_theme_id=166458294370`.
+- **Checks at 390 and 1350 px:** no overflow, a single H1, and the JSON-LD parses with 10 questions.
+- **Screenshots:** `dev-results/08-faq-draft-390.png`, `09-faq-draft-1350.png`.
+- **Going live:** create a page in Admin with template `faq`, then add it to the footer menu. Both are Admin changes that need your approval.
+
+**Drafts and analysis**
+- `shipping-policy-draft.md`: verified facts with [TO CONFIRM] placeholders.
+- `reviews-analysis.md`: all 115 reviews.
+- `third-party-scripts.md`: exact sources of the duplicate scripts.
