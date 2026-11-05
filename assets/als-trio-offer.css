@@ -187,3 +187,12 @@
     animation: none;
   }
 }
+
+/* ── Product-page note: the Refill note's layout with the trio's foil mark ─ */
+.als-offer--trio-note .als-offer__mark {
+  background: linear-gradient(135deg, #f3dca6, var(--ao-gold) 55%, #9c6f22);
+}
+
+.als-offer--trio-note .als-offer__text span {
+  color: #6b4a50;
+}

@@ -160,15 +160,19 @@
                 {%- endcomment -%}
                 {%- liquid
                   assign als_is_refill = false
+                  assign als_is_original = false
                   for als_collection in product.collections
                     if als_collection.handle == 'refill-bottles'
                       assign als_is_refill = true
-                      break
+                    elsif als_collection.handle == 'original-package'
+                      assign als_is_original = true
                     endif
                   endfor
                 -%}
                 {%- if als_is_refill -%}
                   {%- render 'als-refill-offer', variant: 'note' -%}
+                {%- elsif als_is_original -%}
+                  {%- render 'als-trio-offer', variant: 'note' -%}
                 {%- endif -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">

@@ -568,3 +568,71 @@ cart-items.cart-premium--page .cart-item {
     animation: none;
   }
 }
+
+/* ── Offer reminders (snippets/als-cart-offers.liquid) ─────────────────────
+   Quiet ivory strip above the totals: what to add to unlock an automatic
+   offer, or confirmation that it's applied. */
+.als-cart-offers {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1.4rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(200, 149, 42, 0.38);
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(250, 243, 228, 0.95), rgba(250, 248, 243, 0.7));
+  text-align: left;
+}
+
+.als-cart-offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: #5c3f45;
+}
+
+.als-cart-offer strong {
+  font-weight: 600;
+  color: var(--als-burgundy, #4d1723);
+}
+
+.als-cart-offer__mark {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.6rem;
+  background: linear-gradient(135deg, #f3dca6, #c8952a);
+  transform: rotate(45deg);
+}
+
+.als-cart-offer--done .als-cart-offer__mark {
+  background: var(--als-burgundy, #4d1723);
+}
+
+.als-cart-offer__link {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.4rem 0;
+  color: #8a6220;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.als-cart-offer__link:focus-visible {
+  outline: 2px solid #c8952a;
+  outline-offset: 2px;
+}
+
+.als-cart-offers__terms {
+  margin: 0;
+  padding-left: 1.7rem;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: #7a5a5f;
+}

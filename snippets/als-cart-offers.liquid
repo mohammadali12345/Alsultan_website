@@ -1,0 +1,74 @@
+{%- comment -%}
+  Cart offer reminders for the two automatic discounts, computed from the real cart:
+  - "Buy 2 Get 1": any 3 items from Original Package, lowest-priced free, once per order.
+  - "Refill Pair – Save $2": every pair of items from Refill Bottles, $2 off each pair.
+  Neither combines with any other discount (Shopify Admin, 2026-11-05), so only one offer
+  ever applies and Shopify keeps the larger saving. Nothing here changes a price.
+
+  Usage: {% render 'als-cart-offers' %} inside the cart drawer / cart footer.
+{%- endcomment -%}
+{%- liquid
+  assign op_count = 0
+  assign refill_count = 0
+  assign b2g1_applied = false
+  assign pair_applied = false
+  for item in cart.items
+    for c in item.product.collections
+      if c.handle == 'original-package'
+        assign op_count = op_count | plus: item.quantity
+      elsif c.handle == 'refill-bottles'
+        assign refill_count = refill_count | plus: item.quantity
+      endif
+    endfor
+    for allocation in item.line_level_discount_allocations
+      assign t = allocation.discount_application.title | downcase
+      if t contains 'buy 2 get 1'
+        assign b2g1_applied = true
+      elsif t contains 'refill pair'
+        assign pair_applied = true
+      endif
+    endfor
+  endfor
+
+  assign op_needed = 3 | minus: op_count
+  assign refill_odd = refill_count | modulo: 2
+-%}
+
+{%- if op_count > 0 or refill_count > 0 -%}
+  <div class="als-cart-offers" data-als-cart-offers>
+    {%- if b2g1_applied -%}
+      <p class="als-cart-offer als-cart-offer--done">
+        <span class="als-cart-offer__mark" aria-hidden="true"></span>
+        <span><strong>Buy 2, get 1 free applied.</strong> Your lowest-priced original is free.</span>
+      </p>
+    {%- elsif op_count > 0 and op_needed > 0 -%}
+      <p class="als-cart-offer">
+        <span class="als-cart-offer__mark" aria-hidden="true"></span>
+        <span>
+          <strong>Add {{ op_needed }} more Original Package {% if op_needed == 1 %}item{% else %}items{% endif %}</strong>
+          and the lowest-priced is free.
+          <a class="als-cart-offer__link" href="/collections/original-package">Shop originals</a>
+        </span>
+      </p>
+    {%- endif -%}
+
+    {%- if pair_applied and refill_odd == 0 -%}
+      <p class="als-cart-offer als-cart-offer--done">
+        <span class="als-cart-offer__mark" aria-hidden="true"></span>
+        <span><strong>Refill Pair applied.</strong> $2 off every pair of refills.</span>
+      </p>
+    {%- elsif refill_odd == 1 and b2g1_applied == false -%}
+      <p class="als-cart-offer">
+        <span class="als-cart-offer__mark" aria-hidden="true"></span>
+        <span>
+          <strong>Add 1 more refill</strong> to save $2 on the pair.
+          <a class="als-cart-offer__link" href="/collections/refill-bottles">Shop refills</a>
+        </span>
+      </p>
+    {%- endif -%}
+
+    {%- if op_count > 0 and refill_count > 0 -%}
+      <p class="als-cart-offers__terms">Offers can't be combined. Your cart keeps the larger saving.</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
