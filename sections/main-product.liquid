@@ -19,9 +19,16 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
-  {%- comment -%} Judge.me renders after load, so its brand styling needn't block first paint. {%- endcomment -%}
-  <link rel="stylesheet" href="{{ 'als-reviews.css' | asset_url }}" media="print" onload="this.media='all'">
-  <noscript>{{ 'als-reviews.css' | asset_url | stylesheet_tag }}</noscript>
+  {%- comment -%}
+    Judge.me renders after load, so its brand styling needn't block first paint.
+    Loaded only when the template carries a reviews app block (the star badge), so a
+    theme without Judge.me blocks downloads nothing extra.
+  {%- endcomment -%}
+  {%- assign als_app_blocks = section.blocks | where: 'type', '@app' -%}
+  {%- if als_app_blocks.size > 0 -%}
+    <link rel="stylesheet" href="{{ 'als-reviews.css' | asset_url }}" media="print" onload="this.media='all'">
+    <noscript>{{ 'als-reviews.css' | asset_url | stylesheet_tag }}</noscript>
+  {%- endif -%}
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
