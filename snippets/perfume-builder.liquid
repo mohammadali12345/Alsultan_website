@@ -71,7 +71,7 @@
           {%- assign pb_labels = 'For,Personality,Notes,Intensity,Name,Reveal' | split: ',' -%}
           {%- for s in pb_steps -%}
             <li class="pb-progress__item" data-journey="{{ s }}">
-              <button type="button" class="pb-progress__btn" disabled>
+              <button type="button" class="pb-progress__btn" aria-label="Step {{ forloop.index }} of {{ forloop.length }}: {{ pb_labels[forloop.index0] }}" disabled>
                 <span class="pb-progress__seg" aria-hidden="true"></span>
                 <span class="pb-progress__label">{{ pb_labels[forloop.index0] }}</span>
               </button>
