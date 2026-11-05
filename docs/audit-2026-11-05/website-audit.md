@@ -29,6 +29,21 @@ Shopify admin wasn't reachable from my browsers, so I tested the live automatic 
 - the lowest-priced item is free;
 - one free item per order.
 
+### Shopify Admin confirmation (read-only, 2026-11-05)
+Discounts → **Buy 2 Get 1** (Active, Automatic, Buy X get Y, product discount, used 620 times). Nothing was edited.
+- **Customer buys:** minimum quantity 2, any items from the collection **Original Package** (1,171 products).
+- **Customer gets:** quantity 1, any items from **Original Package**, value **Free**. **Maximum uses per order: 1.**
+- **Eligibility:** all customers; POS excluded.
+- **Combinations:** none. It **won't combine with other product, order or shipping discounts**, so it can't stack with Refill Pair, WELCOME-10 or Wheelio codes.
+- **Schedule:** active from Jun 28, **no end date**. The ticker's repeating 5-day countdown therefore isn't tied to a real end date (audit item 3).
+
+The card copy matches this configuration. It doesn't mention the no-combination rule. Optional fine-print addition, if the owner wants it: "Can't be combined with other offers."
+
+**Deploy readiness (checked 2026-11-05):**
+- Live `sections/main-collection-product-grid.liquid` equals the parent commit, so there's no conflict.
+- `als-trio-offer.*` doesn't exist on live yet.
+- **Blocker:** the theme library is 20/20, so a backup slot must be freed first. That needs explicit approval.
+
 ### What was built
 | File | Change |
 |---|---|
