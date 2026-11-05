@@ -1,0 +1,34 @@
+{%- comment -%}
+  Buy 2 Get 1 offer card for the Original Package collection (automatic discount "Buy 2 Get 1").
+  The discount lives in Shopify; this only tells shoppers about it. Copy matches what the cart
+  actually does (checked 2026-11-05): any three items from Original Package, mixed freely,
+  the lowest-priced one free, applied automatically, one free item per order. Refills don't count.
+
+  Shares the layout and motion of the Refill Pair card (als-refill-offer.css), with its own
+  ivory and gold treatment in als-trio-offer.css.
+
+  Usage: {% render 'als-trio-offer' %}
+{%- endcomment -%}
+{{ 'als-refill-offer.css' | asset_url | stylesheet_tag }}
+{{ 'als-trio-offer.css' | asset_url | stylesheet_tag }}
+
+<aside class="als-offer als-offer--banner als-offer--trio page-width" aria-label="Buy 2, get 1 free offer">
+  <div class="als-offer__card">
+    <span class="als-trio__emblem" aria-hidden="true">
+      <span class="als-trio__box"></span>
+      <span class="als-trio__plus">+</span>
+      <span class="als-trio__box"></span>
+      <span class="als-trio__plus">+</span>
+      <span class="als-trio__box als-trio__box--free"><span>Free</span></span>
+    </span>
+    <div class="als-offer__body">
+      <p class="als-offer__eyebrow">The Original Package Offer</p>
+      <p class="als-offer__title">Buy 2, <em>get 1 free</em></p>
+      <p class="als-offer__note">
+        Mix &amp; match any three items from this collection. The lowest-priced one is free, applied automatically in your cart.
+      </p>
+      <p class="als-trio__terms">One free item per order</p>
+    </div>
+    <span class="als-offer__sheen" aria-hidden="true"></span>
+  </div>
+</aside>

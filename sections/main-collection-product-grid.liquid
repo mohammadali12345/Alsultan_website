@@ -46,6 +46,10 @@
     {%- if collection.handle == 'refill-bottles' or collection.handle == 'oud-perfume-refill' -%}
       {%- render 'als-refill-offer', variant: 'banner' -%}
     {%- endif -%}
+    {%- comment -%} Buy 2 Get 1: the automatic discount covers every item in Original Package. {%- endcomment -%}
+    {%- if collection.handle == 'original-package' -%}
+      {%- render 'als-trio-offer' -%}
+    {%- endif -%}
     <div
       class="als-col-discover page-width"
       data-als-col-discover
