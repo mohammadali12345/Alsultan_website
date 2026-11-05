@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Judge.me reviews in the Al Sultan design system (product pages only)
+   Restyles the app's default teal/sans widget: burgundy actions, gold stars,
+   Cormorant headings, ivory cards. Content and ratings are the app's own.
+   ========================================================================== */
+
+.jdgm-widget,
+.jdgm-prev-badge {
+  --als-r-burgundy: var(--als-burgundy, #4d1723);
+  --als-r-gold: #c8952a;
+  --als-r-gold-ink: #8a6220;
+  --als-r-line: rgba(200, 149, 42, 0.28);
+  --als-r-muted: #6b4a50;
+  --jdgm-primary-color: var(--als-r-burgundy);
+  --jdgm-secondary-color: rgba(77, 23, 35, 0.08);
+  --jdgm-star-color: var(--als-r-gold);
+  --jdgm-write-review-text-color: #faf8f3;
+  --jdgm-write-review-bg-color: var(--als-r-burgundy);
+  --jdgm-paginate-color: var(--als-r-burgundy);
+}
+
+/* ── Star badge under the product title ─────────────────────────────── */
+
+/* A product with no reviews yet shows nothing, rather than "No reviews". */
+.jdgm-prev-badge[data-number-of-reviews='0'],
+.jdgm-widget.jdgm-preview-badge:has(.jdgm-prev-badge[data-number-of-reviews='0']) {
+  display: none !important;
+}
+
+.product__info-container .jdgm-widget.jdgm-preview-badge {
+  margin: 0.4rem 0 1.2rem;
+}
+
+.jdgm-prev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.jdgm-prev-badge .jdgm-star {
+  font-size: 1.5rem;
+  color: var(--als-r-gold) !important;
+}
+
+.jdgm-prev-badge__text {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--als-r-muted);
+}
+
+/* ── Review widget ──────────────────────────────────────────────────── */
+
+.jdgm-widget.jdgm-review-widget {
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 3.2rem 0 1.6rem;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  color: var(--als-r-burgundy);
+}
+
+.jdgm-rev-widg__title {
+  margin: 0 0 1.6rem !important;
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: clamp(2.8rem, 6vw, 3.6rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--als-r-burgundy) !important;
+  text-align: center;
+}
+
+/* Gold eyebrow rule above the title, as elsewhere on the product page */
+.jdgm-rev-widg__title::before {
+  content: '';
+  display: block;
+  width: 4.8rem;
+  height: 2px;
+  margin: 0 auto 1.4rem;
+  background: linear-gradient(90deg, transparent, var(--als-r-gold), transparent);
+}
+
+.jdgm-widget .jdgm-star {
+  color: var(--als-r-gold) !important;
+}
+
+.jdgm-rev-widg__summary-text,
+.jdgm-rev-widg__summary-average {
+  font-size: 1.4rem;
+  color: var(--als-r-muted);
+}
+
+.jdgm-histogram__bar-content {
+  background: var(--als-r-burgundy) !important;
+}
+
+.jdgm-histogram__bar {
+  background: rgba(77, 23, 35, 0.08) !important;
+  border-radius: 99rem;
+  overflow: hidden;
+}
+
+.jdgm-histogram__frequency,
+.jdgm-histogram__percentage {
+  color: var(--als-r-muted);
+}
+
+/* Write-a-review: the house burgundy button, not the app's teal block */
+.jdgm-write-rev-link,
+.jdgm-ask-question-btn,
+.jdgm-form .jdgm-submit-rev,
+.jdgm-form .jdgm-btn--solid {
+  min-height: 4.8rem;
+  padding: 1.2rem 3.2rem !important;
+  border: 1px solid var(--als-r-burgundy) !important;
+  border-radius: 99rem !important;
+  background: var(--als-r-burgundy) !important;
+  color: #faf8f3 !important;
+  font-family: var(--als-font-body, 'Jost', sans-serif) !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.jdgm-write-rev-link:hover,
+.jdgm-write-rev-link:focus-visible,
+.jdgm-form .jdgm-submit-rev:hover {
+  background: transparent !important;
+  color: var(--als-r-burgundy) !important;
+}
+
+.jdgm-write-rev-link:focus-visible {
+  outline: 2px solid var(--als-r-gold);
+  outline-offset: 3px;
+}
+
+.jdgm-rev-widg__sort-wrapper,
+.jdgm-rev-widg__body {
+  border-color: var(--als-r-line) !important;
+}
+
+.jdgm-sort-dropdown,
+.jdgm-sort-dropdown-wrapper {
+  color: var(--als-r-burgundy) !important;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+}
+
+/* Each review reads as a quiet ivory card */
+.jdgm-rev {
+  padding: 2rem 0 !important;
+  border-top: 1px solid var(--als-r-line) !important;
+}
+
+.jdgm-rev__author,
+.jdgm-rev__author-wrapper {
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.9rem;
+  color: var(--als-r-burgundy) !important;
+}
+
+.jdgm-rev__buyer-badge {
+  background: transparent !important;
+  border: 1px solid var(--als-r-gold) !important;
+  color: var(--als-r-gold-ink) !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jdgm-rev__timestamp {
+  color: var(--als-r-muted) !important;
+  font-size: 1.25rem;
+}
+
+.jdgm-rev__body,
+.jdgm-rev__title {
+  color: #3d2a2e;
+  line-height: 1.6;
+}
+
+.jdgm-rev__icon,
+.jdgm-rev__avatar {
+  background: rgba(200, 149, 42, 0.12) !important;
+  color: var(--als-r-gold-ink) !important;
+}
+
+.jdgm-paginate__page.jdgm-curt,
+.jdgm-paginate a {
+  color: var(--als-r-burgundy) !important;
+}
+
+@media screen and (min-width: 750px) {
+  .jdgm-widget.jdgm-review-widget {
+    padding-top: 4.8rem;
+  }
+}

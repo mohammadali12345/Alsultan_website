@@ -44,11 +44,16 @@
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": true
           }
+        },
+        "judgeme_badge": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
         }
       },
       "block_order": [
         "text",
         "title",
+        "judgeme_badge",
         "price",
         "variant_picker",
         "quantity_selector",
@@ -146,11 +151,27 @@
         "padding_top": 80,
         "padding_bottom": 80
       }
+    },
+    "judgeme_reviews": {
+      "type": "apps",
+      "blocks": {
+        "judgeme_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judgeme_widget"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
     "custom_store_features_cVXVnd",
+    "judgeme_reviews",
     "related-products"
   ]
 }

@@ -19,6 +19,9 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} Judge.me renders after load, so its brand styling needn't block first paint. {%- endcomment -%}
+  <link rel="stylesheet" href="{{ 'als-reviews.css' | asset_url }}" media="print" onload="this.media='all'">
+  <noscript>{{ 'als-reviews.css' | asset_url | stylesheet_tag }}</noscript>
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
