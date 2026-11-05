@@ -1043,3 +1043,24 @@ cart-drawer .drawer__inner-empty .button::after {
   min-width: 0;
   max-width: 100%;
 }
+
+/* ── Readable gold on ivory (WCAG AA) ───────────────────────────────────────
+   Small gold labels on the light sections measured 2.3–2.5:1. The deeper
+   antique gold keeps the brand hue at about 4.9:1; the bright gold stays on
+   burgundy backgrounds, rules and ornaments. */
+/* body-prefixed: the section stylesheets load later in the page at equal specificity. */
+body .cg__eyebrow,
+body .cg__view-all [data-view-all-text],
+body .pc__eyebrow,
+body .pc__view-all,
+body .ts__eyebrow,
+body .ts__index-heading,
+body .vss__cta,
+body .product-premium-related__eyebrow {
+  color: #8a6220;
+}
+
+/* Rail prices: the card fade (opacity) still runs; at full focus the price now reads at AA. */
+.pc__product-price {
+  color: #8a6220 !important;
+}
