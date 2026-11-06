@@ -818,8 +818,13 @@
           <span class="product-premium__sticky-variant" hidden></span>
         </p>
       </div>
-      <button type="button" class="product-premium__sticky-atc" data-premium-sticky-atc>
-        {{ 'products.product.add_to_cart' | t }}
+      {%- comment -%} Matches the main button from the first paint; JS keeps them in sync after. {%- endcomment -%}
+      <button type="button" class="product-premium__sticky-atc" data-premium-sticky-atc{% unless product.selected_or_first_available_variant.available %} disabled{% endunless %}>
+        {%- if product.selected_or_first_available_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
       </button>
     </div>
 
