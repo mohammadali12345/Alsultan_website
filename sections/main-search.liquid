@@ -147,6 +147,16 @@
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
           <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          {%- comment -%} Recovery paths instead of a dead end (real pages only). {%- endcomment -%}
+          <nav class="als-search-empty" aria-label="Browse instead">
+            <p class="als-search-empty__eyebrow">Browse instead</p>
+            <ul class="als-search-empty__links" role="list">
+              <li><a href="{{ routes.collections_url }}/original-package">Original Package</a></li>
+              <li><a href="{{ routes.collections_url }}/refill-bottles">Refill bottles</a></li>
+              <li><a href="{{ routes.root_url | append: '/pages/create-your-own-perfume' | replace: '//', '/' }}">Create your own perfume</a></li>
+              <li><a href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">Ask us on WhatsApp or by e-mail</a></li>
+            </ul>
+          </nav>
         {%- endif -%}
       {%- endif -%}
     </div>
