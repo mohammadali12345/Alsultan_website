@@ -1158,3 +1158,99 @@ body .product-premium-related__eyebrow {
     color: var(--als-burgundy, #4d1723);
   }
 }
+
+/* ── Footer in the house style (all sizes) and a shorter phone layout ─────────────────
+   Typography and colour only; links, menus and content are unchanged. */
+footer.footer {
+  background: var(--als-ivory, #faf8f3);
+  border-top: 1px solid rgba(200, 149, 42, 0.35);
+}
+
+footer.footer .footer-block__heading {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a6220;
+}
+
+footer.footer .footer-block__heading::after {
+  background: rgba(200, 149, 42, 0.45);
+  width: 2.4rem;
+}
+
+footer.footer .footer-block__details-content,
+footer.footer .footer-block__details-content a,
+footer.footer .footer-block__details-content .list-menu__item--link,
+footer.footer .footer-block__contact-item,
+footer.footer .copyright__content {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  letter-spacing: 0.02em;
+}
+
+footer.footer .footer-block__details-content .list-menu__item--link,
+footer.footer .footer-block__details-content a {
+  color: var(--als-burgundy, #4d1723);
+}
+
+footer.footer .footer-block__details-content .list-menu__item--link:hover,
+footer.footer .footer-block__details-content a:hover {
+  color: #8a6220;
+}
+
+footer.footer .footer-block .rte,
+footer.footer .footer-block .rte p {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: #4a3a3d;
+}
+
+@media screen and (max-width: 749px) {
+  /* The two link menus side by side instead of one long column. */
+  footer.footer .footer__blocks-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.6rem;
+    row-gap: 2.8rem;
+  }
+
+  footer.footer .footer__blocks-wrapper > .footer-block {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    grid-column: 1 / -1;
+  }
+
+  footer.footer .footer__blocks-wrapper > .footer-block--menu {
+    grid-column: auto;
+    align-self: start;
+  }
+
+  /* Side-by-side menus start their links on the same line even when one heading wraps. */
+  footer.footer .footer-block--menu .footer-block__heading {
+    display: block;
+    min-height: 2.8em;
+    margin-top: 0;
+  }
+
+  /* An odd last menu (e.g. Contact) takes the full row again. */
+  footer.footer .footer__blocks-wrapper > .footer-block--menu:nth-last-child(1):nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  footer.footer .footer-block__details-content {
+    margin-top: 1.4rem;
+  }
+
+  footer.footer .footer-block__details-content .list-menu__item--link {
+    display: flex;
+    align-items: center;
+    min-height: 4.4rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+}
