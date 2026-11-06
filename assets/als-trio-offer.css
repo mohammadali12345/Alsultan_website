@@ -143,23 +143,72 @@
   color: var(--at-gold-ink);
 }
 
-/* Phones: emblem sits above the copy so the headline keeps its full width. */
+/* Phones: a compact card the height of the Refill card. Eyebrow on top, headline with a
+   smaller emblem beside it, description full width below. */
 @media screen and (max-width: 749px) {
   .als-offer--banner.als-offer--trio .als-offer__card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 1.2rem;
   }
 
-  .als-trio__emblem {
-    align-self: flex-start;
+  .als-offer--trio .als-offer__body {
+    display: contents;
+  }
+
+  .als-offer--trio .als-offer__eyebrow {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .als-offer--trio .als-offer__title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .als-offer--trio .als-trio__emblem {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 0.35rem;
+  }
+
+  .als-offer--trio .als-offer__note {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .als-trio__box {
+    width: 2.3rem;
+    height: 3rem;
+  }
+
+  .als-trio__box::before {
+    inset: 0.6rem 0 auto;
+  }
+
+  .als-trio__box--free span {
+    margin-top: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+  }
+
+  .als-trio__plus {
+    font-size: 1.4rem;
+  }
+}
+
+/* Smallest phones: keep the eyebrow on one line. */
+@media screen and (max-width: 359px) {
+  .als-offer--trio .als-offer__eyebrow {
+    letter-spacing: 0.16em;
   }
 }
 
 @media screen and (min-width: 750px) {
   .als-trio__box {
-    width: 3rem;
-    height: 4rem;
+    width: 2.8rem;
+    height: 3.6rem;
   }
 
   .als-trio__box--free span {
