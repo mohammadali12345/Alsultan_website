@@ -155,5 +155,19 @@ Six-note blends (2026-11-03), **live and verified** (`docs/perfume-builder/deplo
 
 Six-note deploy: backup **166885490786** (449 files identical); deleted 166605848674 with owner approval (0 unique files); conflict check passed; only the 2 files changed. Live: cart 17/17, six-note journey, limit, remove/replace, V2 visuals and store regression verified.
 
+## 2026-11-06 live deploys (see `audit-2026-11-05/deploy-live-2026-11-06.md`)
+- **28-file November package, no Judge.me:**
+  - backup **166964985954** (449 files identical);
+  - deleted 166626328674 with owner approval.
+- **Offer card text** (`snippets/als-trio-offer.liquid`, the terms line removed):
+  - backup **166965641314** (456 files identical);
+  - deleted 166644613218 with owner approval.
+- **Live verified:**
+  - Judge.me absent;
+  - the card at 320–1350 px;
+  - B2G1 and Refill Pair;
+  - the reminder and checkout handoff;
+  - six-note builder on mobile and desktop.
+
 ## Next exact action
 Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.

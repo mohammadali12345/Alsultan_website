@@ -1,6 +1,6 @@
 # Live deployment manifest: November improvements, *without* Judge.me (prepared 2026-11-05)
 
-**Status:** ready, but **not deployed**. Judge.me publication is a **separate, later decision**.
+**Status:** **deployed on 2026-11-06** (backup 166964985954), see `deploy-live-2026-11-06.md`. Judge.me publication is a **separate, later decision**.
 
 ## What goes live
 28 theme files from branch `feat/original-package-offer`. One exception: `templates/product.json` is taken from **`deploy/live-no-reviews/templates/product.json`**, the same template with the Judge.me star badge and reviews section removed.
