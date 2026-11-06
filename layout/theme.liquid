@@ -295,9 +295,7 @@
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
       {{ 'cart-premium.css' | asset_url | stylesheet_tag }}
-    {%- endif -%}
-
-    {%- if request.page_type == 'cart' -%}
+    {%- elsif request.page_type == 'cart' -%}
       {{ 'cart-premium.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
