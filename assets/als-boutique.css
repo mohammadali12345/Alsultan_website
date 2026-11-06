@@ -1126,3 +1126,35 @@ body .product-premium-related__eyebrow {
   outline: 2px solid var(--als-burgundy, #4d1723);
   outline-offset: 2px;
 }
+
+/* Contact page, phones: the banner art has "Leave your Mark" baked in, so the page title
+   and breadcrumb sit below the image instead of on top of it (als-tpl-* body class from theme.liquid). */
+@media screen and (max-width: 749px) {
+  .als-tpl-page-contact .page-banner {
+    display: block;
+    min-height: 0;
+  }
+
+  .als-tpl-page-contact .page-banner__bg-image--mobile {
+    position: relative;
+    height: auto;
+  }
+
+  .als-tpl-page-contact .page-banner__overlay {
+    display: none;
+  }
+
+  .als-tpl-page-contact .page-banner__content {
+    top: 0;
+    max-width: none;
+    padding: 2.4rem 2rem 0.8rem;
+  }
+
+  .als-tpl-page-contact .page-banner__title {
+    font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+    font-weight: 400;
+    font-size: 3.4rem;
+    letter-spacing: 0.01em;
+    color: var(--als-burgundy, #4d1723);
+  }
+}
