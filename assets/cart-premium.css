@@ -636,3 +636,98 @@ cart-items.cart-premium--page .cart-item {
   letter-spacing: 0.06em;
   color: #7a5a5f;
 }
+
+/* ── Cart page, empty state: house typography and the two automatic offers ─────────── */
+.cart-premium--page.is-empty .cart__empty-text {
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 8vw, 4.4rem);
+  letter-spacing: 0.01em;
+  color: var(--als-burgundy, #4d1723);
+}
+
+.cart-premium--page.is-empty .cart__login-title {
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--als-burgundy, #4d1723);
+}
+
+.als-cart-empty {
+  display: none;
+  max-width: 52rem;
+  margin: 3.2rem auto 0;
+  text-align: left;
+}
+
+.is-empty .als-cart-empty {
+  display: block;
+}
+
+.als-cart-empty__eyebrow {
+  margin: 0 0 1.2rem;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #8a6220;
+}
+
+.als-cart-empty__offers {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .als-cart-empty__offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.als-cart-empty__offers a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 4.4rem;
+  padding: 1.4rem 1.8rem;
+  border: 1px solid rgba(200, 149, 42, 0.4);
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, #fffdf8 0%, #f6eedd 100%);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.als-cart-empty__offers a:hover {
+  border-color: var(--als-gold, #c8952a);
+  transform: translateY(-1px);
+}
+
+.als-cart-empty__offers a:focus-visible {
+  outline: 2px solid var(--als-burgundy, #4d1723);
+  outline-offset: 2px;
+}
+
+.als-cart-empty__offers strong {
+  font-family: var(--als-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--als-burgundy, #4d1723);
+}
+
+.als-cart-empty__offers span {
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1.3rem;
+  color: #6b4a50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .als-cart-empty__offers a {
+    transition: none;
+  }
+}

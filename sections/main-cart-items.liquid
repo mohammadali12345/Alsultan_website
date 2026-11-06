@@ -41,6 +41,25 @@
         {{ 'general.continue_shopping' | t }}
       </a>
 
+      {%- comment -%} The two automatic offers (same wording as the collection cards). {%- endcomment -%}
+      <div class="als-cart-empty">
+        <p class="als-cart-empty__eyebrow">Applied automatically in your cart</p>
+        <ul class="als-cart-empty__offers" role="list">
+          <li>
+            <a href="{{ routes.collections_url }}/original-package">
+              <strong>Buy 2, get 1 free</strong>
+              <span>Mix &amp; match any three Original Package items</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ routes.collections_url }}/refill-bottles">
+              <strong>Buy any 2 refills &amp; save $2</strong>
+              <span>Any size, any fragrance</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
       {%- if shop.customer_accounts_enabled and customer == null -%}
         <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
         <p class="cart__login-paragraph">
