@@ -168,6 +168,11 @@ Six-note deploy: backup **166885490786** (449 files identical); deleted 16660584
   - B2G1 and Refill Pair;
   - the reminder and checkout handoff;
   - six-note builder on mobile and desktop.
+- **13-file dev improvement package:**
+  - card, footer, Contact, search, 404, empty cart, product-page payment copy, sticky sold-out state, breadcrumb data, fonts;
+  - backup **166992412770** (456 files identical);
+  - deleted 166658375778 with owner approval (its 1 unique file archived in Git, `9ab6dbb`);
+  - see `improvement-2026-11-06/deploy-live-2026-11-06-b.md`.
 
 ## Next exact action
 Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.

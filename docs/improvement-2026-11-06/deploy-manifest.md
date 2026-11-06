@@ -1,6 +1,6 @@
 # Deployment manifest: 2026-11-06 improvements (dev → live)
 
-**Status:** tested on dev theme 166458294370, **not deployed**. Needs your approval.
+**Status:** **deployed 2026-11-06** (backup 166992412770), see `deploy-live-2026-11-06-b.md`.
 
 **Base:** live theme 143709175906 after commit `dcb6c24` (the 2026-11-06 live deploy).
 
