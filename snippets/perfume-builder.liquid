@@ -4,9 +4,7 @@
   Builder CSS/JS/images load only where this snippet renders.
 {%- endcomment -%}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+{%- comment -%} Cormorant Garamond is self-hosted for every page in snippets/als-fonts.liquid. {%- endcomment -%}
 
 {{ 'perfume-builder.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'perfume-builder-notes.js' | asset_url }}" defer></script>
