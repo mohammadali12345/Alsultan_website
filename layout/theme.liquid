@@ -345,6 +345,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   else { w.addEventListener('load', function () { setTimeout(start, 0); }, { once: true }); }
 }(window, document, 'ttq');
 </script>
+    {%- render 'als-breadcrumb-schema' -%}
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

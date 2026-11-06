@@ -1,0 +1,58 @@
+{%- comment -%}
+  BreadcrumbList structured data for collection and product pages (no visible change).
+  Product trail: Home > the collection it was opened from, or Original Package / Refill bottles
+  when the product belongs to one, otherwise its first collection > product.
+  Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign als_crumb_collection = nil
+  if request.page_type == 'product'
+    if collection
+      assign als_crumb_collection = collection
+    else
+      for c in product.collections
+        if c.handle == 'original-package' or c.handle == 'refill-bottles'
+          assign als_crumb_collection = c
+          break
+        endif
+      endfor
+      if als_crumb_collection == nil
+        assign als_crumb_collection = product.collections.first
+      endif
+    endif
+  elsif request.page_type == 'collection'
+    assign als_crumb_collection = collection
+  endif
+-%}
+{%- if request.page_type == 'product' or request.page_type == 'collection' and collection.handle != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ shop.url | append: routes.root_url | json }}
+        }
+        {%- if als_crumb_collection -%},
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ als_crumb_collection.title | json }},
+            "item": {% if request.page_type == 'collection' %}{{ canonical_url | json }}{% else %}{{ shop.url | append: als_crumb_collection.url | json }}{% endif %}
+          }
+        {%- endif -%}
+        {%- if request.page_type == 'product' -%},
+          {
+            "@type": "ListItem",
+            "position": {% if als_crumb_collection %}3{% else %}2{% endif %},
+            "name": {{ product.title | json }},
+            "item": {{ canonical_url | json }}
+          }
+        {%- endif -%}
+      ]
+    }
+  </script>
+{%- endif -%}
