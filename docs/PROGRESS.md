@@ -173,6 +173,12 @@ Six-note deploy: backup **166885490786** (449 files identical); deleted 16660584
   - backup **166992412770** (456 files identical);
   - deleted 166658375778 with owner approval (its 1 unique file archived in Git, `9ab6dbb`);
   - see `improvement-2026-11-06/deploy-live-2026-11-06-b.md`.
+- **2026-11-07, Buy 2 Get 1:**
+  - **Admin:** the per-order limit removed (owner-approved), so the offer repeats.
+  - **Messaging deploy:** the cart reminder and FAQ, 3 files.
+  - **Backup:** **167012499554** (457 files identical).
+  - **Theme deleted:** 166671122530, with owner approval (0 unique files).
+  - **Report:** `improvement-2026-11-06/b2g1-repeating-2026-11-07.md`.
 
 ## Next exact action
 Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.
