@@ -100,11 +100,21 @@
 
         {% comment %} Action Icons Section {% endcomment %}
         <div class="card__action-icons">
-          <button type="button" class="card__action-icon wishlist-icon" aria-label="Add to wishlist">
-            <span class="svg-wrapper">{{ 'icon-heart.svg' | inline_asset_content }}</span>
-          </button>
+          {%- comment -%}
+            The wishlist heart was removed: no script or app handled it, so it was a dead button.
+            Multi-size products link to the product page to choose a size; single-size products keep quick add.
+          {%- endcomment -%}
 
           {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
+          {%- if card_product.has_only_default_variant == false and card_product.variants_count > 1 -%}
+            <a
+              href="{{ card_product.url }}"
+              class="card__action-icon card__action-icon--choose"
+              aria-label="Choose a size: {{ card_product.title | escape }}"
+            >
+              <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+            </a>
+          {%- else -%}
           <product-form data-section-id="{{ section.id }}">
             {%- form 'product',
               card_product,
@@ -140,6 +150,7 @@
               </button>
             {%- endform -%}
           </product-form>
+          {%- endif -%}
         </div>
 
         <div class="card__content">
