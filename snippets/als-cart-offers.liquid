@@ -66,10 +66,17 @@
       </p>
     {%- endif -%}
 
-    {%- if pair_applied and refill_odd == 0 -%}
+    {%- if pair_applied -%}
+      {%- assign refill_pairs = refill_count | divided_by: 2 -%}
       <p class="als-cart-offer als-cart-offer--done">
         <span class="als-cart-offer__mark" aria-hidden="true"></span>
-        <span><strong>Refill Pair applied.</strong> $2 off every pair of refills.</span>
+        <span>
+          <strong>Refill Pair applied{% if refill_pairs > 1 %}: ${{ refill_pairs | times: 2 }} off{% endif %}.</strong> $2 off every pair of refills.
+          {%- if refill_odd == 1 %}
+            Add 1 more refill to save another $2.
+            <a class="als-cart-offer__link" href="/collections/refill-bottles">Shop refills</a>
+          {%- endif -%}
+        </span>
       </p>
     {%- elsif refill_odd == 1 and b2g1_applied == false -%}
       <p class="als-cart-offer">
