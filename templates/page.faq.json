@@ -30,7 +30,7 @@
           "type": "question",
           "settings": {
             "question": "How does Buy 2, get 1 free work?",
-            "answer": "<p>Add any three items from the <a href=\"/collections/original-package\">Original Package</a> collection and the lowest-priced one is free. It applies automatically in your cart, once per order.</p>"
+            "answer": "<p>Add any three items from the <a href=\"/collections/original-package\">Original Package</a> collection and the lowest-priced one is free. It applies automatically in your cart and repeats for every three items: 6 items get 2 free, 9 get 3 free, and so on.</p>"
           }
         },
         "q_refill": {

@@ -1,6 +1,7 @@
 {%- comment -%}
   Cart offer reminders for the two automatic discounts, computed from the real cart:
-  - "Buy 2 Get 1": any 3 items from Original Package, lowest-priced free, once per order.
+  - "Buy 2 Get 1": every 3 items from Original Package, the lowest-priced free; repeats with no
+    per-order limit (3 items = 1 free, 6 = 2, 9 = 3 ...; Shopify Admin, 2026-11-07).
   - "Refill Pair – Save $2": every pair of items from Refill Bottles, $2 off each pair.
   Neither combines with any other discount (Shopify Admin, 2026-11-05), so only one offer
   ever applies and Shopify keeps the larger saving. Nothing here changes a price.
@@ -31,6 +32,9 @@
   endfor
 
   assign op_needed = 3 | minus: op_count
+  assign op_free = op_count | divided_by: 3
+  assign op_rem = op_count | modulo: 3
+  assign op_next = 3 | minus: op_rem
   assign refill_odd = refill_count | modulo: 2
 -%}
 
@@ -39,7 +43,17 @@
     {%- if b2g1_applied -%}
       <p class="als-cart-offer als-cart-offer--done">
         <span class="als-cart-offer__mark" aria-hidden="true"></span>
-        <span><strong>Buy 2, get 1 free applied.</strong> Your lowest-priced original is free.</span>
+        <span>
+          {%- if op_free > 1 -%}
+            <strong>Buy 2, get 1 free applied: {{ op_free }} items free.</strong> Your {{ op_free }} lowest-priced originals are free.
+          {%- else -%}
+            <strong>Buy 2, get 1 free applied.</strong> Your lowest-priced original is free.
+          {%- endif -%}
+          {%- if op_rem > 0 %}
+            Add {{ op_next }} more {% if op_next == 1 %}item{% else %}items{% endif %} for another free one.
+            <a class="als-cart-offer__link" href="/collections/original-package">Shop originals</a>
+          {%- endif -%}
+        </span>
       </p>
     {%- elsif op_count > 0 and op_needed > 0 -%}
       <p class="als-cart-offer">
