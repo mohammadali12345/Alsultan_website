@@ -2,7 +2,7 @@
 
 **Status:**
 - **Dev:** all changes are on dev theme 166458294370 and committed to `feat/original-package-offer`.
-- **Live:** **nothing deployed.** Live 143709175906 is unchanged since `7d8a948`.
+- **Live:** **deployed 2026-11-07** (all 9 files; backup 167016857698). See `deploy-live-2026-11-07.md`; third-party plan in `third-party-proposal-2026-11-07.md`.
 - **Not touched:** discounts, prices, products, inventory, Judge.me settings, apps and pixels.
 
 ## 1. Live baseline: where the time actually goes

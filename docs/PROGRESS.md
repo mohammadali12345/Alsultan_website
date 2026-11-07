@@ -180,5 +180,12 @@ Six-note deploy: backup **166885490786** (449 files identical); deleted 16660584
   - **Theme deleted:** 166671122530, with owner approval (0 unique files).
   - **Report:** `improvement-2026-11-06/b2g1-repeating-2026-11-07.md`.
 
+- **2026-11-07, Phase 8 live deploy:**
+  - **Files:** 9 (cards, Refill/Original labels, size prices, Refill Pair reminder, FAQ wording, builder layout shift).
+  - **Backup:** **167016857698** (457 files identical).
+  - **Theme deleted:** 166679248994, with owner approval (0 unique files).
+  - **Report:** `phase8-2026-11-07/deploy-live-2026-11-07.md`.
+  - **Third-party proposal:** `phase8-2026-11-07/third-party-proposal-2026-11-07.md` (nothing changed).
+
 ## Next exact action
-Done. The library is at 20/20 again; free a slot (owner approval) before any future deploy.
+Waiting for the owner's decisions on the third-party proposal (Google tag link, TikTok sources, Instafeed, OpenAI). The library is at 20/20 again; free a slot (owner approval) before any future deploy.

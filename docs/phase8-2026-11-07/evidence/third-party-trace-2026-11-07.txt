@@ -1,0 +1,50 @@
+Third-party trace, live theme 143709175906, 2026-11-07 (read-only)
+
+== Google tag initiators (one homepage load, desktop 1350px, CDP Network.requestWillBeSent) ==
+GET gtag/js?id=G-2G5TV8PRF3          stack: web-pixels@…/app/web-pixel-1818460258 (Google & YouTube app) <- cdn/wpm/…m.js
+GET gtag/js?id=GT-WP5SQVNF           stack: web-pixels@…/app/web-pixel-1818460258 (Google & YouTube app) <- cdn/wpm/…m.js
+GET gtag/js?id=G-2G5TV8PRF3&cx=c&gtm=4e6b41   stack: gtag/js?id=GT-WP5SQVNF:214 <- :203 <- :366
+POST merchant-center-analytics.goog/mc/collect tid=MC-1WWX5HTQJ4 (page_view)
+POST analytics.google.com/g/collect tid=G-2G5TV8PRF3 (page_view)
+POST stats.g.doubleclick.net/g/collect tid=G-2G5TV8PRF3
+dataLayer: consent default, set, policy x2, set developer_id, js, config G-2G5TV8PRF3, config GT-WP5SQVNF, event page_view
+google_tag_manager keys include GT-WP5SQVNF and G-2G5TV8PRF3
+
+== Web pixels on the page (webPixelsConfigList) ==
+1818460258 APP  Google & YouTube   google_tag_ids [G-2G5TV8PRF3, GT-WP5SQVNF]; events -> G-2G5TV8PRF3 (+ MC-1WWX5HTQJ4 for page_view, view_item, purchase)
+1235583074 APP  Facebook & Instagram   pixel_id 1154639226517431
+1271627874 APP  Klaviyo   accountID WL4hXw
+1340637282 APP  Judge.me
+1906344034 APP  Omega TikTok   accountID omega-tiktok-web-pixel
+1348960354, 1244332130, 2739667042, 2742550626 APP  (the remaining Customer-events apps: Nabu for TikTok Pixel, Orichi ChatGPT Ads, Snapchat Ads, TiXel Multi Pixels; exact ID-to-app mapping not confirmed)
+shopify-app-pixel, shopify-custom-pixel (Shopify)
+
+== Admin > Settings > Customer events (read only) ==
+Facebook & Instagram (Server, Web, Optimized); Google & YouTube (Server, Web, Optimized); Judge.me Reviews (Web, Always on);
+Klaviyo (Server, Web, Optimized); Nabu for TikTok Pixel (Web, Always on); Omega Tiktok Pixels (Web, Always on);
+Orichi ChatGPT Ads (Web, Optimized); Snapchat Ads (Server, Web, Optimized); TiXel Multi Pixels (Web, Optimized)
+
+== App embeds enabled (live config/settings_data.json) ==
+gsc-instagram-feed/embed, booster-page-speed-optimizer/app-embed, whatsapp-chat-support/whatsapp-embed,
+wheelio-spin-popup-email-sms/wheelio, orichi-chatgpt-ads/openai_pixel_embed
+
+== Instafeed ==
+Every page: <script src=…/gsc-instagram-feed-105/assets/gsc-instafeed-widget.js defer> (from the app embed)
+Homepage only: <div class='gfa-widget GSC-YGjuCUvtAvSGKGp'> + gsc-instafeed-widget.css (app block in templates/index.json); the block itself adds no script.
+
+== OpenAI ==
+cdn.shopify.com/extensions/…/oc-openai-ads-chatgpt-pixel-60/assets/openai.min… (Orichi app embed)
+-> bzrcdn.openai.com/sdk/oaiq.min.js, bzrcdn.openai.com/pixel-config/v1/7jLe8R38ExWESXpTKa292M.json
+
+== Theme ==
+layout/theme.liquid: TikTok ttq.load('D3NPMN3C77U1STIOIQ30') after window load. No gtag, fbq or OpenAI code in the theme.
+
+== Live builder CLS after deploy (Pixel 7, 4x CPU) ==
+run 0 0.001 | run 1 0.002 | run 2 0.009 (0.0067 = div.wa-popup-container, WhatsApp app)
+
+== Live axe (WCAG A/AA, app widgets excluded) ==
+390  /search?q=sauvage  color-contrast:2 (WhatsApp buttons)      no theme pageerror
+390  /products/sauvage  BLOCKED by Shopify bot check
+390  /products/azzaro-chrome  color-contrast:4 (2 sold-out size labels, pre-existing; WhatsApp)
+390  /collections/refill-bottles  color-contrast:2 (WhatsApp)
+1350 same results; /products/sauvage NETERR (rate limit)
