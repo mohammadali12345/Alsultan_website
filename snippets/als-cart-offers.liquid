@@ -51,7 +51,7 @@
           {%- endif -%}
           {%- if op_rem > 0 %}
             Add {{ op_next }} more {% if op_next == 1 %}item{% else %}items{% endif %} for another free one.
-            <a class="als-cart-offer__link" href="/collections/original-package">Shop originals</a>
+            <a class="als-cart-offer__link" href="{{ routes.collections_url }}/original-package">Shop originals</a>
           {%- endif -%}
         </span>
       </p>
@@ -61,7 +61,7 @@
         <span>
           <strong>Add {{ op_needed }} more Original Package {% if op_needed == 1 %}item{% else %}items{% endif %}</strong>
           and the lowest-priced is free.
-          <a class="als-cart-offer__link" href="/collections/original-package">Shop originals</a>
+          <a class="als-cart-offer__link" href="{{ routes.collections_url }}/original-package">Shop originals</a>
         </span>
       </p>
     {%- endif -%}
@@ -74,7 +74,7 @@
           <strong>Refill Pair applied{% if refill_pairs > 1 %}: ${{ refill_pairs | times: 2 }} off{% endif %}.</strong> $2 off every pair of refills.
           {%- if refill_odd == 1 %}
             Add 1 more refill to save another $2.
-            <a class="als-cart-offer__link" href="/collections/refill-bottles">Shop refills</a>
+            <a class="als-cart-offer__link" href="{{ routes.collections_url }}/refill-bottles">Shop refills</a>
           {%- endif -%}
         </span>
       </p>
@@ -83,7 +83,7 @@
         <span class="als-cart-offer__mark" aria-hidden="true"></span>
         <span>
           <strong>Add 1 more refill</strong> to save $2 on the pair.
-          <a class="als-cart-offer__link" href="/collections/refill-bottles">Shop refills</a>
+          <a class="als-cart-offer__link" href="{{ routes.collections_url }}/refill-bottles">Shop refills</a>
         </span>
       </p>
     {%- endif -%}
