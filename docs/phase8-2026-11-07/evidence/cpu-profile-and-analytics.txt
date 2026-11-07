@@ -1,0 +1,132 @@
+== / total sampled ms (4x CPU): 26672
+   15451 ms  ((idle))
+    7200 ms  ((program))
+     798 ms  www.googletagmanager.com/gtag/js
+     464 ms  al-sultancosmetics.com/cdn/wpm/b43600932w1bbca933p2f8a9c65m024fd2f2m.js
+     406 ms  connect.facebook.net/en_US/fbevents.js
+     398 ms  analytics.tiktok.com/i18n/pixel/static/main.MTljN2I3ZmUxMQ.js
+     369 ms  cdn.shopify.com/extensions/…/gsc-instagram-feed-105/assets/gsc-instafeed-widget.js
+     273 ms  connect.facebook.net/signals/config/1154639226517431
+     240 ms  bzrcdn.openai.com/sdk/oaiq.min.js
+     177 ms  al-sultancosmetics.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.15.1.min.js
+     144 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/als-motion-advanced.js
+     138 ms  (appendChild)
+      66 ms  (querySelectorAll)
+      59 ms  (fetch)
+      53 ms  al-sultancosmetics.com/
+      37 ms  cdn.shopify.com/extensions/…/oc-openai-ads-chatgpt-pixel-60/assets/openai.min.js
+      35 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/luxury-hero-slider.js
+      32 ms  analytics.tiktok.com/i18n/pixel/static/identify_3fd9fe73.js
+      31 ms  ((garbage collector))
+      31 ms  (querySelector)
+      30 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/als-mobile-motion.js
+      21 ms  al-sultancosmetics.com/checkouts/internal/preloads.js
+-- analytics/pixel requests (41):
+  GET al-sultancosmetics.com/cdn/shop/t/21/assets/section-collecti 
+  GET al-sultancosmetics.com/cdn/shop/t/21/assets/section-collecti 
+  GET cdn.shopify.com/extensions/01a1399a-077b-7b6a-a01d-7f3ce1df7 
+  POST al-sultancosmetics.com/api/collect 
+  POST shopify-apps.getsitectrl.com/collect 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET bzrcdn.openai.com/pixel-config/v1/7jLe8R38ExWESXpTKa292M.jso 
+  GET www.googletagmanager.com/gtag/js ?id=G-2G5TV8PRF3
+  GET www.googletagmanager.com/gtag/js ?id=GT-WP5SQVNF
+  GET www.googletagmanager.com/gtag/js ?id=GT-WP5SQVNF
+  POST analytics.google.com/g/collect &tid=G-2G5TV8PRF3&dl=https://al-sultancosmetics.com/&en=page_view
+  POST stats.g.doubleclick.net/g/collect &tid=G-2G5TV8PRF3
+  POST www.merchant-center-analytics.goog/mc/collect &tid=MC-1WWX5HTQJ4&dl=https://al-sultancosmetics.com/&en=page_view
+  POST www.facebook.com/tr/  body:ev=PageView
+  GET analytics.tiktok.com/i18n/pixel/events.js 
+  GET analytics.tiktok.com/i18n/pixel/static/main.MTljN2I3ZmUxMQ.j 
+  GET analytics.tiktok.com/i18n/pixel/static/identify_3fd9fe73.js 
+  POST analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6  body:"event":"EnrichIpv6"
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"LandingPageView"
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"Pageview"
+  POST analytics.tiktok.com/api/v2/pixel/act 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-shopi 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-12443 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-13489 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-27425 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-27396 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-12716 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-13406 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-19063 
+  GET tr.snapchat.com/config/com/95cb43a8-3ad4-40b0-a893-322dd7555 
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"EngagedSession"
+== /products/sauvage-o total sampled ms (4x CPU): 27172
+   16827 ms  ((idle))
+    4789 ms  ((program))
+    1076 ms  www.googletagmanager.com/gtag/js
+     724 ms  analytics.tiktok.com/i18n/pixel/static/main.MTljN2I3ZmUxMQ.js
+     703 ms  al-sultancosmetics.com/cdn/wpm/b43600932w1bbca933p2f8a9c65m024fd2f2m.js
+     670 ms  connect.facebook.net/en_US/fbevents.js
+     439 ms  connect.facebook.net/signals/config/1154639226517431
+     310 ms  bzrcdn.openai.com/sdk/oaiq.min.js
+     255 ms  (appendChild)
+     197 ms  al-sultancosmetics.com/cdn/shopifycloud/portable-wallets/latest/portable-wallets.en.js
+     175 ms  al-sultancosmetics.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.15.1.min.js
+     152 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/als-pdp.js
+     105 ms  cdn.shopify.com/extensions/…/gsc-instagram-feed-105/assets/gsc-instafeed-widget.js
+     101 ms  (fetch)
+      64 ms  (querySelectorAll)
+      55 ms  al-sultancosmetics.com/products/sauvage-o
+      54 ms  cdn.shopify.com/extensions/…/oc-openai-ads-chatgpt-pixel-60/assets/openai.min.js
+      46 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/product-premium-motion.js
+      43 ms  ((garbage collector))
+      33 ms  al-sultancosmetics.com/checkouts/internal/preloads.js
+      26 ms  analytics.tiktok.com/i18n/pixel/static/identify_3fd9fe73.js
+      24 ms  al-sultancosmetics.com/cdn/shop/t/21/assets/als-boutique.js
+-- analytics/pixel requests (43):
+  GET cdn.shopify.com/extensions/01a1399a-077b-7b6a-a01d-7f3ce1df7 
+  POST error-analytics-sessions-production.shopifysvc.com/observeon  body:"name":"Bugsnag JavaScript"
+  POST al-sultancosmetics.com/api/collect 
+  GET bzrcdn.openai.com/pixel-config/v1/7jLe8R38ExWESXpTKa292M.jso 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET al-sultancosmetics.com/web-pixels@43600932w1bbca933p2f8a9c65 
+  GET www.googletagmanager.com/gtag/js ?id=G-2G5TV8PRF3
+  GET www.googletagmanager.com/gtag/js ?id=GT-WP5SQVNF
+  GET www.googletagmanager.com/gtag/js ?id=GT-WP5SQVNF
+  POST analytics.google.com/g/collect &tid=G-2G5TV8PRF3&dl=https://al-sultancosmetics.com/products/sauvage-o&en=page_view
+  POST stats.g.doubleclick.net/g/collect &tid=G-2G5TV8PRF3
+  POST www.merchant-center-analytics.goog/mc/collect &tid=MC-1WWX5HTQJ4&dl=https://al-sultancosmetics.com/products/sauvage-o&en=page_view
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-27396 
+  POST www.facebook.com/tr/  body:ev=PageView
+  GET analytics.tiktok.com/i18n/pixel/events.js 
+  POST www.facebook.com/tr/  body:ev=ViewContent
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-27425 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-13406 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-12443 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-13489 
+  GET analytics.tiktok.com/i18n/pixel/static/main.MTljN2I3ZmUxMQ.j 
+  POST app.gettixel.com/web_pixel_event  body:"name":"product_viewed"
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-shopi 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-19063 
+  GET al-sultancosmetics.com/web-pixels/strict/app/web-pixel-12716 
+  GET analytics.tiktok.com/i18n/pixel/static/identify_3fd9fe73.js 
+  POST analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6  body:"event":"EnrichIpv6"
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"LandingPageView"
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"Pageview"
+  GET tr.snapchat.com/config/com/95cb43a8-3ad4-40b0-a893-322dd7555 
+  POST analytics.tiktok.com/api/v2/pixel/act 
+  POST analytics.google.com/g/collect &tid=G-2G5TV8PRF3&dl=https://al-sultancosmetics.com/products/sauvage-o&en=view_item
+  POST www.merchant-center-analytics.goog/mc/collect &tid=MC-1WWX5HTQJ4&dl=https://al-sultancosmetics.com/products/sauvage-o&en=view_item
+  POST analytics.tiktok.com/api/v2/pixel  body:"event":"EngagedSession"
