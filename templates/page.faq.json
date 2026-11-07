@@ -37,7 +37,7 @@
           "type": "question",
           "settings": {
             "question": "Is there an offer on refills?",
-            "answer": "<p>Yes. Buy any two <a href=\"/collections/refill-bottles\">refill bottles</a>, in any size or fragrance, and save $2 on the pair. It applies automatically in your cart.</p>"
+            "answer": "<p>Yes. Buy any two <a href=\"/collections/refill-bottles\">refill bottles</a>, in any size or fragrance, and save $2 on the pair. It applies automatically in your cart and repeats for every pair: 4 refills save $4, 6 save $6.</p>"
           }
         },
         "q_combine": {
