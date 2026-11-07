@@ -1,0 +1,25 @@
+{%- comment -%}
+  Prints "Refill" or "Original" for a product, from its collection membership, so products that
+  share a name (e.g. SAUVAGE refill $6 and SAUVAGE original $35) can be told apart in search and
+  rails. Prints nothing for other products, or when `skip` equals the product's own kind collection.
+  Usage: {% render 'als-product-kind', product: card_product, skip: collection.handle %}
+{%- endcomment -%}
+{%- liquid
+  assign als_kind = ''
+  for c in product.collections
+    if c.handle == 'refill-bottles'
+      assign als_kind = 'Refill'
+      assign als_kind_handle = c.handle
+      break
+    elsif c.handle == 'original-package'
+      assign als_kind = 'Original'
+      assign als_kind_handle = c.handle
+    endif
+  endfor
+  if skip != blank and skip == als_kind_handle
+    assign als_kind = ''
+  endif
+-%}
+{%- if als_kind != '' -%}
+  <span class="als-kind als-kind--{{ als_kind | handle }}">{{ als_kind }}</span>
+{%- endif -%}

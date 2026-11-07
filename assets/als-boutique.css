@@ -1254,3 +1254,24 @@ footer.footer .footer-block .rte p {
     line-height: 1.35;
   }
 }
+
+/* Refill / Original label on cards and in predictive search (snippets/als-product-kind.liquid) */
+.als-kind {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  font-family: var(--als-font-body, 'Jost', sans-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #8a6220;
+}
+
+.als-kind--refill {
+  color: #6b2434;
+}
+
+.predictive-search .als-kind {
+  margin-bottom: 0.2rem;
+}
