@@ -96,6 +96,10 @@
     >
     <label for="{{ input_id }}">
       {{ value -}}
+      {%- comment -%} Single-option products whose sizes cost different amounts show each size's price. {%- endcomment -%}
+      {%- if product.options.size == 1 and product.price_varies and value.variant -%}
+        <span class="als-pill-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
+      {%- endif -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}

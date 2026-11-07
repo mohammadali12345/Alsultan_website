@@ -1670,3 +1670,18 @@ body.als-widgets-yield .whatsapp-widget-container * {
     min-height: 82rem;
   }
 }
+
+/* Size pills with prices (single-option products whose sizes are priced differently) */
+.product-premium__purchase .product-form__input--pill input[type='radio'] + label .als-pill-price {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  opacity: 0.78;
+}
+
+.product-premium__purchase .product-form__input--pill input[type='radio'].disabled + label .als-pill-price {
+  text-decoration: line-through;
+}
