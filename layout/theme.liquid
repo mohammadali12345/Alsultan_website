@@ -22,22 +22,94 @@
     <!-- Al Sultan brand fonts | Phase 1 Design System (self-hosted since Phase 6) -->
     {% render 'als-fonts' %}
 
-    <title>
-      {{ page_title }}
-      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
-    </title>
+    {%- comment -%}
+      SEO (2026-11-08): titles and descriptions are built here from existing data only; no product
+      or collection record is changed.
+      - Title: one line (the old markup put a line break before the store name). The store suffix is
+        shortened to "Al Sultan" when the full one would push the title past 60 characters.
+      - Homepage: while the Admin homepage title is just the store name, a descriptive title is used.
+        A custom homepage title set in Admin (Preferences) always wins.
+      - Description: the record's own SEO description first. Without one, collections, pages,
+        policies and blogs get a description of their own instead of the shared store description.
+    {%- endcomment -%}
+    {%- liquid
+      assign als_title = page_title | strip
+      if request.page_type == 'index' and als_title == shop.name
+        assign als_title = shop.name | append: ' – Perfumes & Refills in Lebanon'
+      endif
+      if current_tags
+        assign als_tags = current_tags | join: ', '
+        assign als_title = als_title | append: ' – tagged "' | append: als_tags | append: '"'
+      endif
+      if current_page != 1
+        assign als_title = als_title | append: ' – Page ' | append: current_page
+      endif
+      unless als_title contains shop.name
+        assign als_full = als_title | append: ' – ' | append: shop.name
+        if als_full.size > 60
+          assign als_title = als_title | append: ' – Al Sultan'
+        else
+          assign als_title = als_full
+        endif
+      endunless
+    -%}
+    <title>{{ als_title }}</title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% elsif request.page_type == 'collection' and collection %}
-      {%- comment -%} Phase 6: collections without their own SEO description get a factual one. {%- endcomment -%}
-      {%- comment -%} Only verified facts: product count, Lebanon-wide delivery (checkout ships to LB). {%- endcomment -%}
-      <meta name="description" content="Shop {{ collection.title | escape }} at {{ shop.name | escape }}: {{ collection.all_products_count }} products, delivered across Lebanon, with WhatsApp support.">
-    {% elsif shop.description != blank %}
-      <meta name="description" content="{{ shop.description | escape }}">
-    {% endif %}
+    {%- liquid
+      assign als_desc = page_description | strip
+      if als_desc == blank
+        case request.page_type
+          when 'collection'
+            if collection.description != blank
+              assign als_desc = collection.description | strip_html | strip_newlines | truncate: 155
+            else
+              assign als_desc = 'Shop ' | append: collection.title | append: ' at ' | append: shop.name | append: '. Delivery across Lebanon, cash on delivery and WhatsApp support.'
+            endif
+          when 'page'
+            assign als_page_text = page.content | strip_html | strip_newlines | strip
+            if als_page_text.size > 60
+              assign als_desc = als_page_text | truncate: 155
+            else
+              assign als_desc = page.title | append: ' – ' | append: shop.name | append: '. Perfumes and refills delivered across Lebanon, with WhatsApp support.'
+            endif
+          when 'policy'
+            assign als_policy = page_title | downcase
+            assign als_desc = 'How the ' | append: shop.name | append: ' ' | append: als_policy | append: ' works for orders delivered across Lebanon.'
+          when 'blog'
+            assign als_desc = blog.title | append: ' – ' | append: shop.name | append: ': fragrance news and guides.'
+          else
+            assign als_desc = shop.description
+        endcase
+      endif
+    -%}
+    {%- if als_desc != blank -%}
+      <meta name="description" content="{{ als_desc | escape }}">
+    {%- endif -%}
+
+    {%- comment -%}
+      Indexing (2026-11-08): keep thin or duplicate pages out of Google's index while still letting
+      it follow their links. Reversible; nothing is unpublished.
+      - empty collections (0 products), tag-filtered collection URLs, a blog with no articles;
+      - legacy duplicate pages that duplicate About / Contact or are leftovers.
+    {%- endcomment -%}
+    {%- liquid
+      assign als_noindex = false
+      if request.page_type == 'collection'
+        if collection.all_products_count == 0 or current_tags
+          assign als_noindex = true
+        endif
+      elsif request.page_type == 'blog' and blog.articles_count == 0
+        assign als_noindex = true
+      elsif request.page_type == 'page'
+        assign als_stale_pages = 'about,contact-us,valentine-landing-page,search-results-page' | split: ','
+        if als_stale_pages contains page.handle
+          assign als_noindex = true
+        endif
+      endif
+    -%}
+    {%- if als_noindex -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif -%}
 
     {% render 'meta-tags' %}
 
@@ -358,6 +430,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     {% sections 'header-group' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- comment -%}
+        Homepage heading (2026-11-08). The hero's words are part of its artwork, so the page had no
+        text heading and the logo served as the <h1>. This is the page's single <h1>: real text that
+        Google and screen readers read first, visually hidden so the design is unchanged.
+      {%- endcomment -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="visually-hidden">{{ shop.name }} – Perfumes, Arabic Perfumes &amp; Perfume Refills in Lebanon</h1>
+      {%- endif -%}
       {{ content_for_layout }}
     </main>
 
