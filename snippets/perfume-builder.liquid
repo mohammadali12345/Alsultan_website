@@ -83,7 +83,18 @@
 
       <div class="pb-workspace">
         <aside class="pb-stage" data-pb-stage aria-label="Your creation">
-          <div class="pb-stage__scene" data-pb-stage-scene></div>
+          {%- comment -%}
+            2026-11-08 (audit #27): the stage scene is rendered here instead of by the script, so the
+            bottle photos start loading with the page and the stage paints without waiting for
+            perfume-builder.js (it was the page's largest paint, at 7.8s on a mid-range phone).
+            The markup is identical to Scene.html('pb-scene--stage') in perfume-builder.js; the script
+            only fills the container when it is empty, then sets the colours and plaque as before.
+            Keep the two in step if either changes.
+          {%- endcomment -%}
+          <div class="pb-stage__scene" data-pb-stage-scene>
+            {%- capture pb_bottle_layers -%}<span class="pb-bottle__liquid"></span><img class="pb-bottle__relief" src="{{ pb_relief }}" alt="" width="389" height="820" decoding="async"><img class="pb-bottle__glass" src="{{ pb_glass }}" alt="" width="389" height="820" decoding="async">{%- endcapture -%}
+            <div class="pb-scene pb-scene--stage" aria-hidden="true"><span class="pb-scene__arch"></span><span class="pb-scene__glow"></span><span class="pb-scene__beam"></span><span class="pb-scene__plinth"><span class="pb-scene__plaque" data-pb-plaque>AL SULTAN</span></span><span class="pb-scene__shadow"></span><span class="pb-scene__cast"></span><span class="pb-scene__caustic"></span><span class="pb-scene__ripple"></span><span class="pb-bottle__reflection">{{ pb_bottle_layers }}</span><span class="pb-bottle" data-pb-bottle>{{ pb_bottle_layers }}<img class="pb-bottle__fallback" src="{{ pb_bottle }}" alt="" width="389" height="820" loading="lazy" decoding="async"><span class="pb-bottle__sheen"></span></span></div>
+          </div>
           <div class="pb-stage__identity" aria-live="polite">
             <p class="pb-stage__kicker" data-pb-kicker>Your fragrance begins here</p>
             <p class="pb-stage__words" data-pb-words>Choose a personality to begin</p>
