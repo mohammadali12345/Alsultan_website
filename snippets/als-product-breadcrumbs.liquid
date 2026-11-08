@@ -1,0 +1,34 @@
+{%- comment -%}
+  Visible breadcrumb trail on product pages (audit #43, strategy B5).
+  Same trail as the BreadcrumbList data in als-breadcrumb-schema.liquid, so what people see and
+  what Google reads agree: Home > the collection the product was opened from, or Original Package /
+  Refill bottles when it belongs to one, otherwise its first collection > product.
+  No structured data here (that stays in als-breadcrumb-schema, rendered once from the layout).
+
+  Usage: {% render 'als-product-breadcrumbs', product: product, collection: collection %}
+{%- endcomment -%}
+{%- liquid
+  assign als_bc = nil
+  if collection
+    assign als_bc = collection
+  else
+    for c in product.collections
+      if c.handle == 'original-package' or c.handle == 'refill-bottles'
+        assign als_bc = c
+        break
+      endif
+    endfor
+    if als_bc == nil
+      assign als_bc = product.collections.first
+    endif
+  endif
+-%}
+<nav class="als-product-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ routes.root_url }}">Home</a></li>
+    {%- if als_bc -%}
+      <li><a href="{{ als_bc.url }}">{{ als_bc.title | escape }}</a></li>
+    {%- endif -%}
+    <li><span aria-current="page">{{ product.title | escape }}</span></li>
+  </ol>
+</nav>

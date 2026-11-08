@@ -26,6 +26,20 @@
   %}
 {% endcomment %}
 
+{%- comment -%}
+  Alt text (2026-11-08, audit #25): 27.5% of product images have no alt text in the catalog.
+  On product pages the product title is used when the image has none ("… – view 2" for the
+  others). An alt written in Admin always wins. No product data is changed.
+{%- endcomment -%}
+{%- liquid
+  assign als_media_alt = media.alt | strip
+  if als_media_alt == blank and product.title != blank
+    assign als_media_alt = product.title
+    if position > 1
+      assign als_media_alt = als_media_alt | append: ' – view ' | append: position
+    endif
+  endif
+-%}
 {%- liquid
   unless lazy_load == false
     assign lazy = 'lazy'
@@ -91,6 +105,7 @@
         media.preview_image
         | image_url: width: 1946
         | image_tag:
+          alt: als_media_alt,
           class: image_class,
           loading: lazy,
           fetchpriority: fetch_priority,
@@ -138,6 +153,7 @@
         media.preview_image
         | image_url: width: 1946
         | image_tag:
+          alt: als_media_alt,
           loading: lazy,
           sizes: sizes,
           widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'

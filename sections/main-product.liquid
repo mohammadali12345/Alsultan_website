@@ -103,6 +103,7 @@
           data-premium-purchase
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
+          {%- render 'als-product-breadcrumbs', product: product, collection: collection -%}
 
           {%- for block in section.blocks -%}
             {%- if block.type == 'description' or block.type == 'share' or block.type == 'collapsible_tab' -%}
@@ -112,12 +113,22 @@
               {%- when '@app' -%}
                 {% render block %}
               {%- when 'text' -%}
+                {%- comment -%}
+                  This block shows the vendor. 92.9% of products have the store name as vendor, so
+                  Dior or Lattafa products read "AL SULTAN COSMETICS" above their title (audit #7).
+                  When the text is only the store name it is left out; real brands still show.
+                {%- endcomment -%}
+                {%- capture als_text_block -%}{{ block.settings.text }}{%- endcapture -%}
+                {%- assign als_text_plain = als_text_block | strip_html | strip | downcase -%}
+                {%- assign als_shop_plain = shop.name | downcase -%}
+                {%- if als_text_plain != als_shop_plain -%}
                 <p
                   class="product-premium__vendor product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
                   {{ block.shopify_attributes }}
                 >
-                  {{- block.settings.text -}}
+                  {{- als_text_block -}}
                 </p>
+                {%- endif -%}
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
                   <h1>{{ product.title | escape }}</h1>

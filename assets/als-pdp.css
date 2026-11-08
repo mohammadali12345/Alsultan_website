@@ -1685,3 +1685,52 @@ body.als-widgets-yield .whatsapp-widget-container * {
 .product-premium__purchase .product-form__input--pill input[type='radio'].disabled + label .als-pill-price {
   text-decoration: line-through;
 }
+
+/* Visible product breadcrumbs (2026-11-08, audit #43). Ink on ivory: #5c3a40 is about 8:1, well
+   above the 4.5:1 needed for small text. Long product names are cut to one line. */
+.als-product-breadcrumbs {
+  margin: 0 0 1.4rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+.als-product-breadcrumbs ol {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.als-product-breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  color: #5c3a40;
+  white-space: nowrap;
+}
+.als-product-breadcrumbs li + li::before {
+  content: '/';
+  color: #5c3a40;
+}
+.als-product-breadcrumbs li:last-child {
+  overflow: hidden;
+}
+.als-product-breadcrumbs li:last-child span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.als-product-breadcrumbs a {
+  color: var(--als-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(42, 20, 24, 0.35);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+}
+.als-product-breadcrumbs a:hover {
+  text-decoration-color: currentColor;
+}
