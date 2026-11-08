@@ -604,3 +604,29 @@
     width: 100%;
   }
 }
+
+/* 2026-11-08 (audit #14): component-card.css carries a legacy mobile rule that lifts the banner
+   content by 90px (`.collection-banner__content { top: -90px }`, from an older transparent
+   header). The header now sits above the banner, so the eyebrow and title were hidden under it
+   at 320–430px. Reset here instead of editing the shared legacy file. */
+@media (max-width: 768px) {
+  .als-col-banner .collection-banner__content {
+    top: 0;
+  }
+}
+
+/* With the copy back in place, it sat on top of the product photography on phones (the count and
+   breadcrumb crossed the bottles). On phones the banner is taller and the photo fills its lower
+   part, so the heading reads on the ivory wash and the bottles show in full underneath. */
+@media screen and (max-width: 749px) {
+  .als-col-banner:not(.als-col-banner--plain) {
+    min-height: 560px !important;
+  }
+
+  .als-col-banner:not(.als-col-banner--plain) .collection-banner__bg-image {
+    top: auto;
+    bottom: 0;
+    height: 62%;
+    object-position: 50% 70%;
+  }
+}

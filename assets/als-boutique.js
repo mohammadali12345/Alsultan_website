@@ -304,11 +304,31 @@
     syncOverlays();
   }
 
+  // Announcement ticker (2026-11-08, audit #46): the marquee repeats each promo inside the visible
+  // group so the loop has no gap. Keyboard and screen-reader users met every link twice. Repeats
+  // (same link, same text) are marked decorative; the first of each stays a normal link.
+  function initTicker() {
+    var groups = document.querySelectorAll('.sultan-ticker__group:not([aria-hidden="true"])');
+    Array.prototype.forEach.call(groups, function (group) {
+      var seen = {};
+      Array.prototype.forEach.call(group.querySelectorAll('.sultan-ticker__item'), function (item) {
+        var key = (item.getAttribute('href') || '') + '|' + item.textContent.replace(/\s+/g, ' ').trim();
+        if (seen[key]) {
+          item.setAttribute('aria-hidden', 'true');
+          if (item.tagName === 'A') item.setAttribute('tabindex', '-1');
+        } else {
+          seen[key] = true;
+        }
+      });
+    });
+  }
+
   function boot() {
     initMenu();
     initSearch();
     initCart();
     watchOverlays();
+    initTicker();
   }
 
   if (document.readyState === 'loading') {

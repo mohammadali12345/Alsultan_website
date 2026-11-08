@@ -1055,7 +1055,6 @@ body .pc__eyebrow,
 body .pc__view-all,
 body .ts__eyebrow,
 body .ts__index-heading,
-body .vss__cta,
 body .product-premium-related__eyebrow {
   color: #8a6220;
 }
@@ -1274,4 +1273,32 @@ footer.footer .footer-block .rte p {
 
 .predictive-search .als-kind {
   margin-bottom: 0.2rem;
+}
+
+/* ── 2026-11-08: contrast and tap-target fixes from the 100-point audit (#26, #45) ──────────── */
+
+/* The video section's call to action sits on burgundy, not ivory: the deep antique gold used for
+   ivory sections measured about 2.6:1 there. The section's own bright gold is about 5.8:1. */
+body .vss__cta {
+  color: #d69830;
+}
+
+/* Page banner breadcrumbs (Contact, About): the current page was dimmed to 50% opacity (2.5:1).
+   It now matches the "Home" link beside it. body-prefixed: the section's own inline style comes
+   later in the page at equal specificity. */
+body .page-banner__breadcrumbs span {
+  opacity: 1;
+}
+
+/* The search panel's close button was 20px wide. (The hero's "01 / 02" buttons, reported at 18px
+   tall in the audit, already have a 44px invisible touch layer from Phase 8.) */
+.search-modal__close-button {
+  min-width: 44px;
+}
+
+/* Search results page on phones (audit #44): the sticky "Filter and sort" pill (z-index 4) drew
+   over the open search suggestions, which live inside the sticky header group (z-index 3).
+   While the search panel is open, the header group is lifted above page content. */
+.shopify-section-group-header-group:has(details-modal.header__search details[open]) {
+  z-index: 10;
 }
