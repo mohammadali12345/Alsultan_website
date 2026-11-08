@@ -1,0 +1,61 @@
+== product: 200
+ status Counter({200: 200}) redirected 0
+ title len median 69.0 >60 152 <30 0
+ desc missing 1 median 122.0 >160 24 <70 0
+ dup titles in sample 0
+ dup descs groups 1 [('Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience sce', 23)]
+ canonical == own path 200 of 200
+ h1 counts Counter({1: 200})
+ ld types [('BreadcrumbList+Organization+ProductGroup', 128), ('BreadcrumbList+Organization+Product', 72)]
+ robots meta Counter({None: 200})
+ mainAlt empty/missing 55 of 200
+ alt == title-ish 6
+ examples titles ['Givenchy Gentleman Givenchy Perfume | Pear, Iris\n – Al Sultan Cosmetics', 'Davidoff Hot Water Perfume | Absinthe, Paprika\n – Al Sultan Cosmetics', '724 Long-Lasting Perfume | Maison Francis Kurkdjian\n – Al Sultan Cosmetics', 'Primera Perfumes LION OUD EXTRAIT DE PARFUM\n – Al Sultan Cosmetics', 'Shams Al Emarat Eau de Parfum | Ard Al Zaafaran\n – Al Sultan Cosmetics', 'Aqva Pour Homme Aromatic Aquatic Perfume | Bvlgari\n – Al Sultan Cosmetics']
+ examples desc ['Gentleman Givenchy by Givenchy delivers a fresh and elegant Woody Aromatic fragrance with notes of Pear, Iris,', 'Discover Hot Water by Davidoff, a Amber Spicy fragrance with Absinthe, Paprika, and Benzoin.', 'Enjoy 724 by Maison Francis Kurkdjian, a Floral Musky perfume with a fresh opening and a warm White Musk finis', 'Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and la', 'Enjoy Shams Al Emarat by Ard Al Zaafaran, a Amber perfume with a fresh opening and a warm Oud finish.']
+ product ld sample ['ProductGroup{offers:true,brand:true,image:false,sku:false,rating:false,variants:3}', 'ProductGroup{offers:true,brand:true,image:false,sku:false,rating:false,variants:3}', 'ProductGroup{offers:true,brand:true,image:false,sku:false,rating:false,variants:3}', 'ProductGroup{offers:true,brand:true,image:false,sku:false,rating:false,variants:3}']
+ img no alt total 0 empty alt 255 imgs 600
+ og:image missing 0
+== collection: 63
+ status Counter({200: 63}) redirected 0
+ title len median 33 >60 3 <30 7
+ desc missing 2 median 98 >160 3 <70 0
+ dup titles in sample 0
+ dup descs groups 0 []
+ canonical == own path 63 of 63
+ h1 counts Counter({1: 63})
+ ld types [('BreadcrumbList+Organization', 63)]
+ robots meta Counter({None: 63})
+ desc text on page empty 0 of 63
+ examples [('100-ml', '100 ml\n – Al Sultan Cosmetics', 'Shop 100 ml at Al Sultan Cosmetics: 631 products, delivered across Lebanon, with WhatsApp support.'), ('30-ml', '30 ML\n – Al Sultan Cosmetics', 'Shop 30 ML at Al Sultan Cosmetics: 632 products, delivered across Lebanon, with WhatsApp support.'), ('50-ml', '50 ml\n – Al Sultan Cosmetics', 'Shop 50 ml at Al Sultan Cosmetics: 631 products, delivered across Lebanon, with WhatsApp support.'), ('afnan', 'Afnan\n – Al Sultan Cosmetics', 'Shop Afnan at Al Sultan Cosmetics: 36 products, delivered across Lebanon, with WhatsApp support.'), ('ajmal', 'Ajmal\n – Al Sultan Cosmetics', 'Shop Ajmal at Al Sultan Cosmetics: 11 products, delivered across Lebanon, with WhatsApp support.')]
+== pages
+  / 200 / | Al Sultan Cosmetics | 124 | h1 [''] | ld ['Organization', 'WebSite'] | canon / | robots None
+  /pages/about-us 200 /pages/about-us | About us
+ – Al Sultan Cosmetics | 124 | h1 ['About us'] | ld ['Organization'] | canon /pages/about-us | robots None
+  /pages/contact 200 /pages/contact | Contact
+ – Al Sultan Cosmetics | 124 | h1 ['Contact'] | ld ['Organization'] | canon /pages/contact | robots None
+  /pages/faq 404 /pages/faq | 404 Not Found
+ – Al Sultan Cosmetics | 124 | h1 ['This page has moved or no longer exists'] | ld ['Organization'] | canon /404 | robots None
+  /pages/create-your-own-perfume 200 /pages/create-your-own-perfume | Create Your Own Perfume
+ – Al Sultan Cosmetics | 124 | h1 ['Create Your Signature Scent'] | ld ['Organization'] | canon /pages/create-your-own-perfume | robots None
+  /policies/shipping-policy 404 /policies/shipping-policy | 404 Not Found
+ – Al Sultan Cosmetics | 124 | h1 ['This page has moved or no longer exists'] | ld ['Organization'] | canon /404 | robots None
+  /policies/refund-policy 200 /policies/refund-policy | Refund policy
+ – Al Sultan Cosmetics | 124 | h1 ['Refund policy'] | ld ['Organization'] | canon /policies/refund-policy | robots None
+  /policies/privacy-policy 200 /policies/privacy-policy | Privacy policy
+ – Al Sultan Cosmetics | 124 | h1 ['Privacy policy'] | ld ['Organization'] | canon /policies/privacy-policy | robots None
+  /policies/terms-of-service 200 /policies/terms-of-service | Terms of service
+ – Al Sultan Cosmetics | 124 | h1 ['Terms of service'] | ld ['Organization'] | canon /policies/terms-of-service | robots None
+  /search?q=dior 200 /search?q=dior | Search: 157 results found for "dior"
+ – Al Sultan Cosmetic | 124 | h1 ['Search results'] | ld ['Organization'] | canon /search?q=dior | robots None
+  /collections/all 200 /collections/all | Products
+ – Al Sultan Cosmetics | 101 | h1 ['Collection: \n      Products'] | ld ['BreadcrumbList', 'Organization'] | canon /collections/all | robots None
+  /blogs/news 200 /blogs/news | News
+ – Al Sultan Cosmetics | 124 | h1 ['News'] | ld ['Organization'] | canon /blogs/news | robots None
+  /cart 200 /cart | Your Shopping Cart
+ – Al Sultan Cosmetics | 124 | h1 ['Your cart', 'Your cart is empty'] | ld ['Organization'] | canon /cart | robots None
+  /nonexistent-page-xyz 404 /nonexistent-page-xyz | 404 Not Found
+ – Al Sultan Cosmetics | 124 | h1 ['This page has moved or no longer exists'] | ld ['Organization'] | canon /404 | robots None
+  /collections/original-package?page=2 200 /collections/original-package?page=2 | Original Package
+ – Page 2 – Al Sultan Cosmetics | 109 | h1 ['Collection: \n      Original Package'] | ld ['BreadcrumbList', 'Organization'] | canon /collections/original-package?page=2 | robots None
+  /collections/original-package?sort_by=price-ascending 200 /collections/original-package?sort_by=price-ascending | Original Package
+ – Al Sultan Cosmetics | 109 | h1 ['Collection: \n      Original Package'] | ld ['BreadcrumbList', 'Organization'] | canon /collections/original-package | robots None

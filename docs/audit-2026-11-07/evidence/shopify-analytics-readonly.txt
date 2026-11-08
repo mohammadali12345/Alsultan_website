@@ -1,0 +1,16 @@
+Shopify Admin > Analytics (read-only, viewed 2026-11-07 ~23:45 Beirut time). Filter: Human sessions.
+
+Conversion rate breakdown, Oct 8 - Nov 7, 2026 (vs Sep 7 - Oct 7):
+  Sessions               68,056 (100%)    -29% vs previous period
+  Added to cart           2,509 (3.68%)   -10%
+  Reached checkout        1,166 (1.71%)   -12%
+  Completed checkout        434 (0.63%)   -22%
+  Conversion rate         0.63%           +11% (relative)
+  Derived: cart -> checkout 46.5%; checkout -> completed 37.2%; session -> cart 3.68%.
+  Note: Shopify notes that from Sep 21, 2026 session metrics are calculated differently, so period comparisons are approximate.
+  Orders taken outside the online checkout (e.g. WhatsApp) are not in this funnel.
+
+Sessions by device type, Oct 31 - Nov 7, 2026: 11,601 sessions = Mobile 11.3K (~97.6%), Desktop 253 (2.2%), Tablet 29 (0.25%).
+
+Web performance (real-user Core Web Vitals) report: not reachable at the expected Admin URLs; PageSpeed Insights API daily quota exhausted (no API key).
+=> Field data (CrUX / Shopify RUM): NOT VERIFIED in this audit.

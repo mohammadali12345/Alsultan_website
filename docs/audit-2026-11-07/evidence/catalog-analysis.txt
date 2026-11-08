@@ -1,0 +1,237 @@
+Catalog analysis, live public catalog (products.json), fetched 2026-11-07. 2,659 products (all), 63 collections (all).
+
+products 2659 unique ids 2659
+collections 63
+   original-package 1171 img NODESC
+   women 697 img NODESC
+   30-ml 634 NOIMG NODESC
+   refill-bottles 634 img NODESC
+   100-ml 633 NOIMG NODESC
+   50-ml 633 NOIMG NODESC
+   men 522 img NODESC
+   gift-set 101 img NODESC
+   laverne-assaf 93 NOIMG desc
+   assaf 81 img NODESC
+   bath-and-body 75 img desc
+   lattafa 75 img NODESC
+   ibraq 63 img NODESC
+   oud-perfume-refill 58 NOIMG desc
+   body-splash 52 NOIMG NODESC
+   kids 50 NOIMG NODESC
+   lavern 50 NOIMG desc
+   al-hambra 40 NOIMG NODESC
+   tubees 39 NOIMG NODESC
+   armaf 37 NOIMG NODESC
+   afnan 36 img NODESC
+   new_lavern_assaf 33 NOIMG NODESC
+   guerlain 23 NOIMG NODESC
+   summer-feel-fresh 22 NOIMG NODESC
+   rayhan 18 NOIMG NODESC
+   swiss-arabian 18 NOIMG NODESC
+   penhaligons 17 NOIMG NODESC
+   body-lotion 14 NOIMG NODESC
+   creed 14 NOIMG NODESC
+   musk-collection 14 NOIMG NODESC
+   kayali 13 NOIMG NODESC
+   khan-elsabon 12 NOIMG NODESC
+   rasasi 12 NOIMG desc
+   ajmal 11 NOIMG NODESC
+   kilian 11 NOIMG NODESC
+   lancome 11 NOIMG NODESC
+   offer-gift-sets 9 NOIMG NODESC
+   reef 9 img NODESC
+   body-cream 8 NOIMG NODESC
+   qasida 8 NOIMG NODESC
+   best-items-sellers 7 NOIMG NODESC
+   french-avenue 7 NOIMG NODESC
+   gissah 7 NOIMG desc
+   givenchy 7 NOIMG NODESC
+   virde 7 NOIMG NODESC
+   d-g 6 NOIMG NODESC
+   elezz-for-oud 6 NOIMG NODESC
+   burberry 5 NOIMG NODESC
+   don 5 NOIMG NODESC
+   ysl 4 NOIMG NODESC
+   baccarat 3 NOIMG NODESC
+   chloe 3 NOIMG NODESC
+   marc-jacobs 3 NOIMG NODESC
+   noor-stars 3 NOIMG NODESC
+   victorias-secret 3 NOIMG NODESC
+   cartier 2 NOIMG NODESC
+   diptyque 2 NOIMG NODESC
+   giorgio-armani 2 NOIMG NODESC
+   hugo-boss 2 NOIMG NODESC
+   montblanc 2 NOIMG NODESC
+   dior 1 NOIMG NODESC
+   featured 0 NOIMG NODESC
+   mandatory-fees 0 NOIMG NODESC
+vendors 19
+[('Al Sultan Cosmetics', 2470), ('Tubees', 57), ('Sets', 38), ('Maison Asrar', 18), ('Gulf Orchid', 18), ('Ajmal', 11), ('IBRAQ', 9), ('FAAN', 8), ('Laverne', 8), ('Afnan', 7), ('Frankel', 4), ('Rasasi', 2), ('Armaf', 2), ('Arrogate', 2), ('Swiss Arabian', 1), ('Lattafa', 1), ('Wild Colt', 1), ('Noble', 1), ('Enable', 1)]
+types [('', 587), ('Floral Fruity', 191), ('Perfume', 124), ('Floral', 113), ('Woody Aromatic', 102), ('Oriental Floral', 94), ('Oriental Woody', 89), ('Woody Spicy', 69), ('Original Package', 66), ('Floral Fruity Gourmand', 61), ('Refill', 58), ('Amber Floral', 56), ('Citrus Aromatic', 55), ('Floral Woody Musk', 55), ('Oriental Vanilla', 51), ('Aromatic Fougere', 51), ('Amber Woody', 44), ('Gift Set', 43), ('Oriental Spicy', 42), ('Chypre Floral', 32), ('Aromatic Aquatic', 28), ('Woody Floral Musk', 26), ('Amber Spicy', 26), ('Chypre Fruity', 21), ('Amber Vanilla', 19), ('Oriental', 17), ('Leather', 17), ('Body Mist', 15), ('Aromatic Green', 15), ('Refill Musk', 14)]
+tags 972 [('Perfume', 1811), ('Fall', 1109), ('Spring', 1044), ('Winter', 819), ('Summer', 695), ('Women', 670), ('Unisex', 603), ('Bergamot', 554), ('Men', 460), ('Rose', 230), ('Jasmine', 227), ('Mandarin Orange', 201), ('Lavender', 194), ('Floral Fruity', 191), ('Lemon', 178), ('Pink Pepper', 174), ('Grapefruit', 130), ('Saffron', 118), ('Floral', 113), ('Orange Blossom', 111), ('Musk', 110), ('Pear', 109), ('Cardamom', 106), ('Lattafa', 103), ('Woody Aromatic', 102), ('Ginger', 100), ('Vanilla', 95), ('Orange', 95), ('Oriental Floral', 95), ('Oriental Woody', 89)]
+variant counts [(1, 2028), (3, 631)]
+option names [('Title', 1312), ('size', 695), ('Size', 652)]
+option values [('30 ml', 632), ('100 ml', 631), ('50 ml', 631), ('Default Title', 624), ('100ml', 84), ('90ml', 4), ('20ml', 2), ('80ml', 1)]
+available products 2569 sold out 90
+no images 0 []
+image count dist [(1, 2656), (2, 3)]
+images 2662
+featured <800px 6 [('princess-ariel-bath-body-works', 620, 620), ('bath-body-works-moana-fine-fragrance-mist', 466, 466), ('princess-cinderella-bath-body-works', 375, 500), ('mickey-and-minnie-mouse-eau-de-toilette-100ml', 480, 427), ('disney-princess-perfume', 430, 600), ('russian-leather-o', 375, 500)]
+featured aspect [(1.0, 2645), (0.8, 3), (0.75, 2), (1.04, 1), (0.88, 1), (0.77, 1), (1.26, 1), (1.21, 1), (1.12, 1), (0.78, 1)]
+formats Counter({'webp': 2171, 'png': 424, 'jpg': 66, 'avif': 1})
+featured filename reused 0 0
+duplicate titles 177 products affected 362
+[('gucci intense oud', 3), ('montale black oud', 3), ('polo black', 3), ('kayali oudgasm', 3), ('narciso blue noir', 3), ('le labo santal 33', 3), ('creed love in black', 3), ('chance chanel eau tendre', 3), ('gissah imperial valley', 2), ('rawat al  musk', 2), ('bath & body works vanilla ease daily nourishing body lotion', 2), ('very irresistble', 2), ('amouage guidance', 2), ('bacarate gentle fluidity', 2), ('baccarat oud silk mood', 2), ('badea oud pink', 2), ('dg intense', 2), ('hugo boss the scent edt', 2), ('kayali vanille candy', 2), ('lissey de miyaki le super', 2)]
+ALL CAPS titles 1861
+title len median 20 <=5 24 >60 26
+['CARON', 'TODAY', 'RALPH', 'POEME', 'OPIUM', 'ANGEL', 'ANBAR', 'ALIEN', 'AJWAD', 'JOOP', 'DAREJ', 'SI', 'SHAHD', 'POEME', 'OPERA', 'NO. 1', 'MAYAR', 'LUXOR', 'KALAN', 'HAYA']
+desc empty 311 <100 10 median 1162
+identical descriptions groups 13 products 27
+[('Pink Queen by Assaf Pink Queen is a floral fragrance for wom', 3), ('Gentle Fluidity Gentle Fluidity comes forward with a juicy o', 2), ('Badee Al Oud Amethyst Badee Al Oud Amethyst starts with a sp', 2), ('Boss the Scent Boss the Scent opens with bright ginger, mand', 2), ('Lamar by Kajal Lamar is an Oriental Floral fragrance for wom', 2), ('L’eau D’issey Pour Homme le Sel D’issey The opening of L’eau', 2), ('Oceana Oceana opens with bright bergamot, grapefruit, and le', 2), ('For the event of opening of renovated main boutique La Maiso', 2)]
+price min/median/max 3.0 12.0 199.0
+price $0 0
+variants on sale 10
+variants without SKU 3610 of 3921
+ size 30 [('6.00', 628), ('8.00', 3)]
+ size 50 [('8.00', 573), ('9.00', 58)]
+ size 100 [('12.00', 630), ('6.00', 1)]
+handles with -N/copy/-o suffix 998 ['tubees-candy-apple-50ml-1', 'tubees-berry-explosion-50ml-1', 'bath-body-works-vanilla-ease-daily-nourishing-body-lotion-1', 'hersh-2', 'very-irresistble-1', 'lavern-sense-forever-1', 'sense-collection-1', 'wild-colt-bakhour-arrogate-comete-150ml-4-samples-1', 'candy-baby-copy', 'hammer-1', 'original-tam-dao-diptyque-34', 'original-le-labo-bergamote-22', 'linstant-de-guerlain-o', 'a-thousand-wishes-body-lotions-1', 'if-you-musk-bath-body-works-1']
+published by month [('2026-03', 24), ('2026-04', 113), ('2026-05', 62), ('2026-06', 110), ('2026-07', 80), ('2026-08', 123), ('2026-09', 67), ('2026-10', 74)]
+
+== second pass
+dup titles within same kind 44 products 88
+   ('gissah imperial valley', 'refill') ['gissah-imperial-valley', 'qosa-imperial-valley']
+   ('gucci intense oud', 'refill') ['gucci-intense-oud', 'gucci-guilty-men-copy']
+   ('bath & body works vanilla ease daily nourishing body lotion', 'single') ['bath-body-works-vanilla-ease-daily-nourishing-body-lotion-1', 'bath-body-works-vanilla-ease-daily-nourishing-body-lotion']
+   ('amouage guidance', 'single') ['amouage-guidance-box', 'amouage-guidance-o']
+   ('bacarate gentle fluidity', 'single') ['bacarate-gentle-fluidity', 'bacarate-gentle-fluidity-o']
+   ('baccarat oud silk mood', 'single') ['baccarat-oud', 'baccarat-oud-silk-mood']
+   ('badea oud pink', 'single') ['badea-oud-pink', 'badea-oud-pink-o']
+   ('montale black oud', 'single') ['black-oud', 'montale-black-oud-o']
+   ('hugo boss the scent edt', 'single') ['hugo-boss-the-scent-edt', 'hugo-boss-the-scent-edt-o']
+   ('kayali vanille candy', 'single') ['kayali-vanille-candy', 'kayali-vanille-candy-o-1']
+   ('lissey de miyaki le super', 'single') ['lissey-de-miyaki-le-super', 'lissey-de-miyaki-le-super-o']
+   ('oceana edp', 'single') ['oceana-edp', 'oceana-edp-o']
+   ('a thousand wishes body lotions', 'single') ['a-thousand-wishes-body-lotions-1', 'a-thousand-wishes-body-lotions']
+   ('if you musk bath & body works', 'single') ['if-you-musk-bath-body-works-1', 'if-you-musk-bath-body-works']
+   ('polo black', 'single') ['polo-black-o', 'polo-black-1']
+   ('hermes eau d orange vert', 'single') ['hermes-eau-d-orange-vert', 'hermes-eau-d-orange-vert-o']
+   ('byredo mojave ghost', 'single') ['byredo-mojave-ghost', 'byredo-mojave-ghost-o']
+   ('tf soleil blanc', 'single') ['tf-soleil-blanc', 'tf-soleil-blanc-o']
+   ('creed himalaya', 'single') ['creed-himalaya', 'creed-himalaya-o']
+   ('creed centaurus', 'single') ['creed-centaurus', 'creed-centaurus-o']
+   ('creed carmina', 'single') ['creed-carmina', 'creed-carmina-o']
+   ('byredo super cedar', 'single') ['byredo-super-cedar', 'byredo-super-cedar-o']
+   ('byredo outimortel', 'single') ['byredo-outimortel', 'byredo-outimortel-o']
+   ('byredo gypsy water', 'single') ['byredo-gypsy-water', 'byredo-gypsy-water-o']
+   ("byredo bal d'afrique", 'single') ['byredo-bal-dafrique', 'byredo-bal-dafrique-o']
+--- price anomalies (refills)
+   jeroboam-your-oudness-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   lattafa-sheikh-al-shuyukh-luxe-edition {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   asgharali-al-qurrashi-blend {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   hareem-al-sultan {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   al-sultan {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   fuggazzi-vanilla-haze {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   ajmal {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   hfc-oud-collection-soft-oud-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   shaima-hijazi-shaima-hijazi-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   oud-roses {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   paco-rabanne-1-million-gold-parfum-intense {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   nectar-oud-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   montale-paris-oud-sapparot-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   amira {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   khaltat-khaltat {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   lattafa-khamrah-oudkhan {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   dolce-gabbana-velvet-zafferano {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   hawaas-elixir {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   oud-helwa-ghobar-dahabe-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   chopard-oud-malaki-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   creed-oud-zarian {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   creed-eladara {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   abdul-samad-al-qurashi-bakhour-al-oud-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   blush-noire-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   armaf-beach-party-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   ajmal-amir-one {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   maison-francis-kurkdjian-oud-satin-mood-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   versace-pour-homme-oud-noir-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   rasasi-oud-al-mubakhar-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   xerjoff-alexandria-ii {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   orto-parisi-megamare-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   reminiscence-oud-mood-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   christian-logic-paris-oud-ispahan {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   product {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gucci-oud-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   primera-perfumes-lion-oud-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   chanel-le-lion {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   jo-malone-london-oud-bergamot-cologne-intense {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   hugo-boss-boss-bottled-oud-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gissah-imperial-valley {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gucci-intense-oud {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gissah-martinique-osmanthus {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gissah-la-luna {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   gissah-calabria-light-fragrance {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   dolce-gabbana-velvet-desert-oud-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   christian-dior-bois-d-argent {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   thameen-blue-heart-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   lattafa-ameer-al-oudh-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   emporio-armani-stronger-with-you-sandalwood {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   goldfield-banks-australia-tales-of-amber {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   by-kilian-old-fashioned {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   bdk-parfums-vanille-caviar-eau-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   maison-mataha-caf-des-d-lices-extrait-de-parfum {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   diptyque-tam-dao-eau-de-toilette {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   maison-crivelli-safran-secret {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   whatsapp-image-2026-10-07-at-2-38-20-pm_ad37835d {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   prada-infusion-de-santal-chai {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   alrehab-choco-musk-pistachio {'100ml': '12.00', '50ml': '9.00', '30ml': '6.00'}
+   lacoste-vert-m {'100ml': '12.00', '50ml': '8.00', '30ml': '8.00'}
+   lacoste-pour-elle-natural {'100ml': '6.00', '50ml': '8.00', '30ml': '8.00'}
+   la-colle-noir-dior {'100ml': '12.00', '50ml': '8.00', '30ml': '8.00'}
+--- option name lowercase size: 695
+sold out 90 ['hugo-boss-bottled-beyond-eau-de-parfum', 'badea-al-oud-black', 'laverne-fragrance-gift-set', 'ibraq-diamond-collection-gift-set', 'ana-abyda-pink', 'badea-oud-pink', 'mohra', 'black-opium-shine-on', 'givenchy-equivoque', 'dg-velvet-amber-skin', 'cars-perfume-eau-de-toilette', 'toy-story-eau-de-toilette-by-pixars-toy-story']
+partially sold out 3 ['lacoste-vert-m', 'azzaro-chrome', '1001-roses-lancome']
+originals size info in title Counter({'no size in title': 1728, 'title has ml': 300})
+single-variant price buckets [(30, 1112), (40, 274), (10, 238), (20, 171), (50, 94), (0, 32), (60, 29), (70, 18), (90, 17), (80, 14), (120, 7), (100, 7)]
+  word bacarate 3
+  word baccarate 4
+  word irresistble 7
+  word miyaki 7
+  word issey 4
+  word tubees 39
+  word bakhour 5
+  word oudgasm 6
+  word valentino 28
+  word armani 41
+  word eau 154
+  word parfum 166
+  word edp 168
+  word edt 41
+empty desc by kind Counter({'single': 247, 'refill': 64}) ['create-your-own-perfume-50ml', 'jeroboam-your-oudness-extrait-de-parfum', 'lattafa-sheikh-al-shuyukh-luxe-edition', 'asgharali-al-qurrashi-blend', 'hareem-al-sultan', 'al-sultan', 'fuggazzi-vanilla-haze', 'ajmal', 'hfc-oud-collection-soft-oud-eau-de-parfum', 'shaima-hijazi-shaima-hijazi-eau-de-parfum', 'oud-roses', 'paco-rabanne-1-million-gold-parfum-intense']
+mojibake (replacement char) 0 []
+empty type by kind 6 581
+
+== third pass
+MISSPELL miyaki -> Miyake 7 ['LISSEY DE MIYAKI LE SUPER', 'LE SEL DEAUSY ISSEY MIYAKI', 'le Sel deausy issey miyaki', 'ISSEY MIYAKI POUR FEMME']
+MISSPELL bacarate -> Baccarat 3 ['BACARATE GENTLE FLUIDITY', 'BACARATE ROUGE', 'BACARATE GENTLE FLUIDITY']
+MISSPELL baccarate -> Baccarat 4 ['BACCARATE ROUGE 200ML', 'BACCARATE OUD', 'BACCARATE 724', 'BACCARATE CIEL DE GUM']
+MISSPELL irresistble -> Irresistible 7 ['VERY IRRESISTBLE', 'GIVENCHY IRRESISTBLE NUDE VELVET', 'GIVENCHY IRRESISTBLE EDT', 'VERY IRRESISTBLE']
+MISSPELL tomford -> Tom Ford 17 ['TOMFORD VELVET ORCHID', 'TOMFORD VANILLE FATALE', 'TOMFORD VANILLA SEX', 'TOMFORD TUSCAN LEATHER']
+titles naming a recognisable brand (heuristic list) 857 of 2659
+title styles Counter({'ALL CAPS': 1853, 'Mixed case': 729, 'Brand - Name': 77})
+titles containing REFILL 0  containing ORIGINAL 1
+refill titles with stray size suffix []
+tags differing only by case/space 8 [('bergamot', ['Bergamot', 'bergamot']), ('le labo', ['Le Labo', 'le Labo']), ('pink pepper', ['Pink Pepper', 'pink pepper']), ('orange blossom', ['Orange Blossom', 'orange blossom']), ('apple', ['Apple', 'apple']), ('pineapple', ['Pineapple', 'pineapple']), ('mandarin', ['Mandarin', 'mandarin']), ('calabrian bergamot', ['Calabrian Bergamot', 'Calabrian bergamot'])]
+products without tags 654
+handles with copy suffix 93
+create-your-own product listed ['create-your-own-perfume-50ml']
+
+== Collection membership (full pagination of /collections/<h>/products.json, 2026-11-07)
+original-package: 1167 products, all single-variant
+refill-bottles: 632 products (1 single-variant: cartier-pasha-copy)
+Products in neither collection: 860 of 2659 (32%)
+  product_type of those 860: (empty) 329, Perfume 124, Original Package 56, Gift Set 43, Floral Fruity 29, Oriental Woody 19, Woody Spicy 17, Body Mist 15, Floral Fruity Gourmand 15, Refill Musk 14, Oriental Spicy 14, Bath & Body 13, ...
+  56 products typed "Original Package" are NOT in the Original Package collection (so Buy 2 Get 1 does not apply), e.g.
+    original-dg-king-edp-intense (DG KING EDP INTENSE, $35), original-guerlain-habit-rouge-spirit ($35), original-boss-bottled-unlimited ($35),
+    original-karl-ikonik ($35), original-montale-intense-black-oud ($35), original-tf-metallic ($35), original-tam-dao-diptyque-34 ($25),
+    original-boss-elegant-vetivier ($39), original-libre-parfum-d-peau ($25), original-le-labo-bergamote-22 ($35), original-desir-du-coeur-n10 ($35), dg-layl-sehri ($35)
+  Examples of other single-size products in neither: faan-qasida-* (8), swiss-arabian-essence-of-casablanca-extrait-de-parfum, afnan-* gift sets
