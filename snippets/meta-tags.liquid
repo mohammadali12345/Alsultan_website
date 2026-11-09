@@ -1,5 +1,10 @@
 {%- liquid
   assign og_title = page_title | default: shop.name
+  # 2026-11-09: the homepage share title matches its <title> (layout/theme.liquid) while the Admin
+  # homepage title is just the store name; a title set in Admin wins.
+  if request.page_type == 'index' and og_title == shop.name
+    assign og_title = shop.name | append: ' – Perfumes & Refills in Lebanon'
+  endif
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
