@@ -1,0 +1,33 @@
+{
+ "products": 2659,
+ "priority": {
+  "P1": 346,
+  "P2": 647,
+  "P3": 1666
+ },
+ "files": {
+  "01-all-products-master.csv": 2659,
+  "02-titles.csv": 2400,
+  "03-descriptions-body-html.csv": 399,
+  "04-images-alt.csv": 2659,
+  "05-brands-vendor.csv": 1877,
+  "06-collections-assignment.csv": 860,
+  "07-variants-pricing.csv": 718,
+  "08-duplicate-products.csv": 88,
+  "09-urls-redirects.csv": 2,
+  "10-seo-metadata-sample-200.csv": 200,
+  "11-collection-records.csv": 63
+ },
+ "alt_text_coverage": "2659 products checked",
+ "areas": {
+  "title": 2400,
+  "description": 399,
+  "images": 2659,
+  "brand": 1877,
+  "collections": 860,
+  "product type empty": 587,
+  "no tags": 654,
+  "variants/pricing": 718,
+  "url": 95
+ }
+}

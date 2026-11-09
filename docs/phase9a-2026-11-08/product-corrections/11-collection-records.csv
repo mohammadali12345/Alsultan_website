@@ -1,0 +1,64 @@
+﻿handle,url,title,products,has_description,has_image,actions
+original-package,https://al-sultancosmetics.com/collections/original-package,Original Package,1171,no,yes,add 80–150 words of unique intro copy
+women,https://al-sultancosmetics.com/collections/women,Women,697,no,yes,add 80–150 words of unique intro copy
+30-ml,https://al-sultancosmetics.com/collections/30-ml,30 ML,634,no,no,"add 80–150 words of unique intro copy; add a cover image; size filter, duplicates Refill Bottles"
+refill-bottles,https://al-sultancosmetics.com/collections/refill-bottles,Refill Bottles,634,no,yes,add 80–150 words of unique intro copy
+100-ml,https://al-sultancosmetics.com/collections/100-ml,100 ml,633,no,no,"add 80–150 words of unique intro copy; add a cover image; size filter, duplicates Refill Bottles"
+50-ml,https://al-sultancosmetics.com/collections/50-ml,50 ml,633,no,no,"add 80–150 words of unique intro copy; add a cover image; size filter, duplicates Refill Bottles"
+men,https://al-sultancosmetics.com/collections/men,Men,522,no,yes,add 80–150 words of unique intro copy
+gift-set,https://al-sultancosmetics.com/collections/gift-set,Gift Set,101,no,yes,add 80–150 words of unique intro copy
+laverne-assaf,https://al-sultancosmetics.com/collections/laverne-assaf,Laverne & Assaf,93,yes,no,add a cover image; overlaps Laverne/Assaf collections
+assaf,https://al-sultancosmetics.com/collections/assaf,ASSAF,81,no,yes,add 80–150 words of unique intro copy
+bath-and-body,https://al-sultancosmetics.com/collections/bath-and-body,Bath & Body,75,yes,yes,
+lattafa,https://al-sultancosmetics.com/collections/lattafa,Lattafa,75,no,yes,add 80–150 words of unique intro copy
+ibraq,https://al-sultancosmetics.com/collections/ibraq,Ibraq,63,no,yes,add 80–150 words of unique intro copy
+oud-perfume-refill,https://al-sultancosmetics.com/collections/oud-perfume-refill,Oud Perfume Refills,58,yes,no,add a cover image
+body-splash,https://al-sultancosmetics.com/collections/body-splash,Body Mist,52,no,no,add 80–150 words of unique intro copy; add a cover image; overlaps Bath & Body
+kids,https://al-sultancosmetics.com/collections/kids,Kids,50,no,no,add 80–150 words of unique intro copy; add a cover image
+lavern,https://al-sultancosmetics.com/collections/lavern,LAVERN,50,yes,no,add a cover image; overlaps Laverne/Assaf collections
+al-hambra,https://al-sultancosmetics.com/collections/al-hambra,Al Hambra,40,no,no,add 80–150 words of unique intro copy; add a cover image
+tubees,https://al-sultancosmetics.com/collections/tubees,TUBBEES,39,no,no,add 80–150 words of unique intro copy; add a cover image
+armaf,https://al-sultancosmetics.com/collections/armaf,Armaf,37,no,no,add 80–150 words of unique intro copy; add a cover image
+afnan,https://al-sultancosmetics.com/collections/afnan,Afnan,36,no,yes,add 80–150 words of unique intro copy
+new_lavern_assaf,https://al-sultancosmetics.com/collections/new_lavern_assaf,New_Lavern_Assaf,33,no,no,add 80–150 words of unique intro copy; add a cover image; overlaps Laverne/Assaf collections; handle has underscores; fix title/handle casing or characters
+guerlain,https://al-sultancosmetics.com/collections/guerlain,Guerlain,23,no,no,add 80–150 words of unique intro copy; add a cover image
+summer-feel-fresh,https://al-sultancosmetics.com/collections/summer-feel-fresh,Summer – Feel Fresh,22,no,no,add 80–150 words of unique intro copy; add a cover image
+rayhan,https://al-sultancosmetics.com/collections/rayhan,Rayhaan,18,no,no,add 80–150 words of unique intro copy; add a cover image
+swiss-arabian,https://al-sultancosmetics.com/collections/swiss-arabian,Swiss Arabian,18,no,no,add 80–150 words of unique intro copy; add a cover image
+penhaligons,https://al-sultancosmetics.com/collections/penhaligons,Penhaligon's,17,no,no,add 80–150 words of unique intro copy; add a cover image
+body-lotion,https://al-sultancosmetics.com/collections/body-lotion,Body Lotion,14,no,no,add 80–150 words of unique intro copy; add a cover image
+creed,https://al-sultancosmetics.com/collections/creed,Creed,14,no,no,add 80–150 words of unique intro copy; add a cover image
+musk-collection,https://al-sultancosmetics.com/collections/musk-collection,Musk Collection,14,no,no,add 80–150 words of unique intro copy; add a cover image
+kayali,https://al-sultancosmetics.com/collections/kayali,Kayali,13,no,no,add 80–150 words of unique intro copy; add a cover image
+khan-elsabon,https://al-sultancosmetics.com/collections/khan-elsabon,Khan Elsabon,12,no,no,add 80–150 words of unique intro copy; add a cover image
+rasasi,https://al-sultancosmetics.com/collections/rasasi,RASASI,12,yes,no,add a cover image
+ajmal,https://al-sultancosmetics.com/collections/ajmal,Ajmal,11,no,no,add 80–150 words of unique intro copy; add a cover image
+kilian,https://al-sultancosmetics.com/collections/kilian,Kilian,11,no,no,add 80–150 words of unique intro copy; add a cover image
+lancome,https://al-sultancosmetics.com/collections/lancome,Lancome,11,no,no,add 80–150 words of unique intro copy; add a cover image
+offer-gift-sets,https://al-sultancosmetics.com/collections/offer-gift-sets,Offer Gift Sets,9,no,no,add 80–150 words of unique intro copy; add a cover image; duplicates Gift Set
+reef,https://al-sultancosmetics.com/collections/reef,Reef,9,no,yes,add 80–150 words of unique intro copy
+body-cream,https://al-sultancosmetics.com/collections/body-cream,Body Cream,8,no,no,add 80–150 words of unique intro copy; add a cover image
+qasida,https://al-sultancosmetics.com/collections/qasida,Qasida,8,no,no,add 80–150 words of unique intro copy; add a cover image
+best-items-sellers,https://al-sultancosmetics.com/collections/best-items-sellers,best items sellers,7,no,no,add 80–150 words of unique intro copy; add a cover image; odd title; make it an automated Best Sellers
+french-avenue,https://al-sultancosmetics.com/collections/french-avenue,French Avenue,7,no,no,add 80–150 words of unique intro copy; add a cover image
+gissah,https://al-sultancosmetics.com/collections/gissah,Gissah,7,yes,no,add a cover image
+givenchy,https://al-sultancosmetics.com/collections/givenchy,Givenchy,7,no,no,add 80–150 words of unique intro copy; add a cover image
+virde,https://al-sultancosmetics.com/collections/virde,Orto Parisi,7,no,no,add 80–150 words of unique intro copy; add a cover image
+d-g,https://al-sultancosmetics.com/collections/d-g,D&G,6,no,no,add 80–150 words of unique intro copy; add a cover image
+elezz-for-oud,https://al-sultancosmetics.com/collections/elezz-for-oud,Elezz For Oud,6,no,no,add 80–150 words of unique intro copy; add a cover image
+burberry,https://al-sultancosmetics.com/collections/burberry,Burberry,5,no,no,add 80–150 words of unique intro copy; add a cover image
+don,https://al-sultancosmetics.com/collections/don,Don,5,no,no,add 80–150 words of unique intro copy; add a cover image
+ysl,https://al-sultancosmetics.com/collections/ysl,YSL,4,no,no,add 80–150 words of unique intro copy; add a cover image
+baccarat,https://al-sultancosmetics.com/collections/baccarat,Baccarat,3,no,no,add 80–150 words of unique intro copy; add a cover image
+chloe,https://al-sultancosmetics.com/collections/chloe,Chloe,3,no,no,add 80–150 words of unique intro copy; add a cover image
+marc-jacobs,https://al-sultancosmetics.com/collections/marc-jacobs,Marc Jacobs,3,no,no,add 80–150 words of unique intro copy; add a cover image
+noor-stars,https://al-sultancosmetics.com/collections/noor-stars,Noor Stars,3,no,no,add 80–150 words of unique intro copy; add a cover image
+victorias-secret,https://al-sultancosmetics.com/collections/victorias-secret,Victoria's Secret,3,no,no,add 80–150 words of unique intro copy; add a cover image
+cartier,https://al-sultancosmetics.com/collections/cartier,Cartier,2,no,no,add 80–150 words of unique intro copy; add a cover image
+diptyque,https://al-sultancosmetics.com/collections/diptyque,Diptyque,2,no,no,add 80–150 words of unique intro copy; add a cover image
+giorgio-armani,https://al-sultancosmetics.com/collections/giorgio-armani,Giorgio Armani,2,no,no,add 80–150 words of unique intro copy; add a cover image
+hugo-boss,https://al-sultancosmetics.com/collections/hugo-boss,Hugo Boss,2,no,no,add 80–150 words of unique intro copy; add a cover image
+montblanc,https://al-sultancosmetics.com/collections/montblanc,MONTBLANC,2,no,no,add 80–150 words of unique intro copy; add a cover image
+dior,https://al-sultancosmetics.com/collections/dior,Dior,1,no,no,add 80–150 words of unique intro copy; add a cover image; holds 1 product while ~30 products mention Dior: make it automated by vendor after the brand fix
+featured,https://al-sultancosmetics.com/collections/featured,Featured,0,no,no,empty: hide (theme now sets noindex); add 80–150 words of unique intro copy; add a cover image
+mandatory-fees,https://al-sultancosmetics.com/collections/mandatory-fees,Mandatory Fees,0,no,no,empty: hide (theme now sets noindex); add 80–150 words of unique intro copy; add a cover image

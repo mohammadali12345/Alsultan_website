@@ -1,0 +1,20 @@
+axe-core, WCAG 2.0/2.1/2.2 A+AA, dev theme 166458294370, 2026-11-08. Theme nodes vs third-party app nodes (WhatsApp widgets).
+Before (audit 2026-11-07, live): 20 theme colour-contrast nodes (home 390: 14, home 1350: 5, contact 390: 1); 34 app nodes.
+
+After (dev):
+390  /                              color-contrast theme:13 app:2  -> remaining: product-rail cards and "Why" step numbers while faded by their focus animation
+                                                                     (.pc__product-title/price at 2.9/2.0:1 when off-centre; .why-al-sultan__num 1.24:1 mid-scroll)
+390  /pages/contact                 theme:0 app:2   (breadcrumb fixed; was 2.54:1)
+390  /pages/about-us                theme:0 app:2
+390  /products/sauvage-o            theme:0 app:2
+390  /collections/original-package  theme:0 app:2
+390  /pages/create-your-own-perfume theme:0 app:2
+1350 /                              theme:4 app:2   -> .pc__index-label, .why-al-sultan__num (inactive steps faded via group opacity), .sin__center-label
+1350 /pages/contact                 theme:0 app:2
+1350 /products/sauvage-o            theme:0 app:2
+1350 /collections/original-package  theme:0 app:2
+1350 /pages/create-your-own-perfume theme:0 app:2
+
+Fixed: video-section call to action (.vss__cta, gold on burgundy, was ~2.6:1 -> 5.8:1); contact/about breadcrumb current page.
+Not changed (design decision, needs approval): focus/fade effects on the homepage product rail, "Why Al Sultan" steps and the numbers section label.
+Only rule violated anywhere: color-contrast. No missing names, labels, ARIA or landmark violations.

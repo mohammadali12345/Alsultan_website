@@ -1,0 +1,206 @@
+{
+ "live /": {
+  "status": 200,
+  "title": "Al Sultan Cosmetics",
+  "h1": [
+   ""
+  ],
+  "canonical": "/",
+  "robots": null,
+  "ogTitle": "Al Sultan Cosmetics",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/",
+  "twitter": "summary_large_image",
+  "ld": "Organization+WebSite",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "live /products/sauvage-o": {
+  "status": 200,
+  "title": "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan Cosmetics",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "canonical": "/products/sauvage-o",
+  "robots": null,
+  "ogTitle": "Sauvage by Dior | Aromatic Fresh Spicy Scent",
+  "ogImage": "sauvage-o.webp",
+  "ogUrl": "/products/sauvage-o",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization+ProductGroup",
+  "ldBlocks": 3,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "live /products/sauvage": {
+  "status": 200,
+  "title": "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan Cosmetics",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "canonical": "/products/sauvage",
+  "robots": null,
+  "ogTitle": "Sauvage Perfume | Calabrian Bergamot & Ambroxan",
+  "ogImage": "sauvage_cae05ce0-1f20-49d0-86eb-a930cad46d67.webp",
+  "ogUrl": "/products/sauvage",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization+ProductGroup",
+  "ldBlocks": 3,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "live /collections/original-package": {
+  "status": 200,
+  "title": "Original Package – Al Sultan Cosmetics",
+  "h1": [
+   "Collection: \n      Original Package"
+  ],
+  "canonical": "/collections/original-package",
+  "robots": null,
+  "ogTitle": "Original Package",
+  "ogImage": "ChatGPT_Image_Aug_27_2026_07_41_13_PM.png",
+  "ogUrl": "/collections/original-package",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "live /pages/create-your-own-perfume": {
+  "status": 200,
+  "title": "Create Your Own Perfume – Al Sultan Cosmetics",
+  "h1": [
+   "Create Your Signature Scent"
+  ],
+  "canonical": "/pages/create-your-own-perfume",
+  "robots": null,
+  "ogTitle": "Create Your Own Perfume",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/pages/create-your-own-perfume",
+  "twitter": "summary_large_image",
+  "ld": "Organization",
+  "ldBlocks": 1,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "live /collections/30-ml": {
+  "status": 200,
+  "title": "30 ML – Al Sultan Cosmetics",
+  "h1": [
+   "Collection: \n      30 ML"
+  ],
+  "canonical": "/collections/30-ml",
+  "robots": null,
+  "ogTitle": "30 ML",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/collections/30-ml",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "dev /": {
+  "status": 200,
+  "title": "Al Sultan Cosmetics – Perfumes & Refills in Lebanon",
+  "h1": [
+   "Al Sultan Cosmetics – Perfumes, Arabic Perfumes & Perfume Refills in Lebanon [visually-hidden]"
+  ],
+  "canonical": "/",
+  "robots": null,
+  "ogTitle": "Al Sultan Cosmetics",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/",
+  "twitter": "summary_large_image",
+  "ld": "Organization+WebSite",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "dev /products/sauvage-o": {
+  "status": 200,
+  "title": "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "canonical": "/products/sauvage-o",
+  "robots": null,
+  "ogTitle": "Sauvage by Dior | Aromatic Fresh Spicy Scent",
+  "ogImage": "sauvage-o.webp",
+  "ogUrl": "/products/sauvage-o",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization+ProductGroup",
+  "ldBlocks": 3,
+  "ldInvalid": 0,
+  "crumbs": "Home / Original Package / SAUVAGE"
+ },
+ "dev /products/sauvage": {
+  "status": 200,
+  "title": "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "canonical": "/products/sauvage",
+  "robots": null,
+  "ogTitle": "Sauvage Perfume | Calabrian Bergamot & Ambroxan",
+  "ogImage": "sauvage_cae05ce0-1f20-49d0-86eb-a930cad46d67.webp",
+  "ogUrl": "/products/sauvage",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization+ProductGroup",
+  "ldBlocks": 3,
+  "ldInvalid": 0,
+  "crumbs": "Home / Refill Bottles / SAUVAGE"
+ },
+ "dev /collections/original-package": {
+  "status": 200,
+  "title": "Original Package – Al Sultan Cosmetics",
+  "h1": [
+   "Collection: \n      Original Package"
+  ],
+  "canonical": "/collections/original-package",
+  "robots": null,
+  "ogTitle": "Original Package",
+  "ogImage": "ChatGPT_Image_Aug_27_2026_07_41_13_PM.png",
+  "ogUrl": "/collections/original-package",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "dev /pages/create-your-own-perfume": {
+  "status": 200,
+  "title": "Create Your Own Perfume – Al Sultan Cosmetics",
+  "h1": [
+   "Create Your Signature Scent"
+  ],
+  "canonical": "/pages/create-your-own-perfume",
+  "robots": null,
+  "ogTitle": "Create Your Own Perfume",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/pages/create-your-own-perfume",
+  "twitter": "summary_large_image",
+  "ld": "Organization",
+  "ldBlocks": 1,
+  "ldInvalid": 0,
+  "crumbs": null
+ },
+ "dev /collections/30-ml": {
+  "status": 200,
+  "title": "30 ML – Al Sultan Cosmetics",
+  "h1": [
+   "Collection: \n      30 ML"
+  ],
+  "canonical": "/collections/30-ml",
+  "robots": null,
+  "ogTitle": "30 ML",
+  "ogImage": "AL_SULTAN_BURGUNDY_ENGLISH-removebg-preview_51bad95e-a3c1-4dd0-808c-0fb844d1e1aa.webp",
+  "ogUrl": "/collections/30-ml",
+  "twitter": "summary_large_image",
+  "ld": "BreadcrumbList+Organization",
+  "ldBlocks": 2,
+  "ldInvalid": 0,
+  "crumbs": null
+ }
+}

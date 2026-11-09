@@ -1,0 +1,150 @@
+SEO validation, live (143709175906) vs dev (166458294370), 2026-11-08. Only fields that differ are listed, plus h1 / structured data / robots.
+
+## / | status 200 200
+   title : LIVE "Al Sultan Cosmetics" 
+            DEV  "Al Sultan Cosmetics – Perfumes & Refills in Lebanon"
+   robots : same null
+   h1 : LIVE ["[img:logo]"] 
+         DEV  ["Al Sultan Cosmetics – Perfumes, Arabic Perfumes & Perfume Refills in Lebanon"]
+   ld : same {"Organization":1,"WebSite":1}
+
+## /pages/about-us | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "About us – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : same null
+   h1 : same ["About us"]
+   ld : same {"Organization":1}
+
+## /pages/contact | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "Contact – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : same null
+   h1 : same ["Contact"]
+   ld : same {"Organization":1}
+
+## /pages/about | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "About – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["About"]
+   ld : same {"Organization":1}
+
+## /pages/contact-us | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "ContactUs – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["ContactUs"]
+   ld : same {"Organization":1}
+
+## /pages/valentine-landing-page | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "Valentine Landing Page – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["Valentine Landing Page"]
+   ld : same {"Organization":1}
+
+## /pages/search-results-page | status 200 200
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["Search Results"]
+   ld : same {"Organization":1}
+
+## /policies/refund-policy | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "How the Al Sultan Cosmetics refund policy works for orders delivered across Lebanon."
+   robots : same null
+   h1 : same ["Refund policy"]
+   ld : same {"Organization":1}
+
+## /policies/privacy-policy | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "How the Al Sultan Cosmetics privacy policy works for orders delivered across Lebanon."
+   robots : same null
+   h1 : same ["Privacy policy"]
+   ld : same {"Organization":1}
+
+## /collections/original-package | status 200 200
+   desc : LIVE "Shop Original Package at Al Sultan Cosmetics: 1167 products, delivered across Lebanon, with WhatsApp support." 
+           DEV  "Shop Original Package at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+   robots : same null
+   h1 : same ["Collection: \n      Original Package"]
+   ld : same {"BreadcrumbList":1,"Organization":1}
+
+## /collections/30-ml | status 200 200
+   desc : LIVE "Shop 30 ML at Al Sultan Cosmetics: 632 products, delivered across Lebanon, with WhatsApp support." 
+           DEV  "Shop 30 ML at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+   robots : same null
+   h1 : same ["Collection: \n      30 ML"]
+   ld : same {"BreadcrumbList":1,"Organization":1}
+
+## /collections/featured | status 200 200
+   desc : LIVE "Shop Featured at Al Sultan Cosmetics: 0 products, delivered across Lebanon, with WhatsApp support." 
+           DEV  "Shop Featured at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["Collection: \n      Featured"]
+   ld : same {"BreadcrumbList":1,"Organization":1}
+
+## /collections/summer-feel-fresh/summer | status 200 200
+   desc : LIVE "Shop Summer – Feel Fresh at Al Sultan Cosmetics: 22 products, delivered across Lebanon, with WhatsApp support." 
+           DEV  "Shop Summer – Feel Fresh at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["Collection: \n      Summer – Feel Fresh"]
+   ld : same {"BreadcrumbList":1,"Organization":1}
+
+## /blogs/news | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "News – Al Sultan Cosmetics: fragrance news and guides."
+   robots : LIVE null 
+             DEV  "noindex, follow"
+   h1 : same ["News"]
+   ld : same {"Organization":1}
+
+## /products/sauvage | status 200 200
+   title : LIVE "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan Cosmetics" 
+            DEV  "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan"
+   robots : same null
+   h1 : same ["SAUVAGE"]
+   ld : same {"BreadcrumbList":1,"Organization":1,"ProductGroup":1}
+   vendorLine : LIVE "Al Sultan Cosmetics" 
+                 DEV  null
+   crumbs : LIVE null 
+             DEV  "Home / Refill Bottles / SAUVAGE"
+
+## /products/sauvage-o | status 200 200
+   title : LIVE "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan Cosmetics" 
+            DEV  "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan"
+   robots : same null
+   h1 : same ["SAUVAGE"]
+   ld : same {"BreadcrumbList":1,"Organization":1,"ProductGroup":1}
+   vendorLine : LIVE "Al Sultan Cosmetics" 
+                 DEV  null
+   crumbs : LIVE null 
+             DEV  "Home / Original Package / SAUVAGE"
+
+## /products/oud-abyad (path rewritten by the shell; checked separately: gallery alt live "" -> dev "OUD ABYAD") | status ERR page.evaluate: TypeError: Failed to fetch
+    at https://al- ERR page.evaluate: TypeError: Failed to fetch
+    at https://al-
+  error ERR page.evaluate: TypeError: Failed to fetch
+    at https://al- ERR page.evaluate: TypeError: Failed to fetch
+    at https://al-
+
+## /pages/create-your-own-perfume | status 200 200
+   desc : LIVE "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality." 
+           DEV  "Create Your Own Perfume – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support."
+   robots : same null
+   h1 : same ["Create Your Signature Scent"]
+   ld : same {"Organization":1}
+   stageSSR : LIVE false 
+               DEV  true
+
+## /collections/lattafa | status 200 200
+   desc : LIVE "Shop Lattafa at Al Sultan Cosmetics: 75 products, delivered across Lebanon, with WhatsApp support." 
+           DEV  "Shop Lattafa at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+   robots : same null
+   h1 : same ["Collection: \n      Lattafa"]
+   ld : same {"BreadcrumbList":1,"Organization":1}

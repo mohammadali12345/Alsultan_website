@@ -1,0 +1,712 @@
+{
+ "live /": {
+  "status": 200,
+  "title": "Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/",
+  "h1": [
+   "[img:logo]"
+  ],
+  "ld": {
+   "Organization": 1,
+   "WebSite": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/about-us": {
+  "status": 200,
+  "title": "About us – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/about-us",
+  "h1": [
+   "About us"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/contact": {
+  "status": 200,
+  "title": "Contact – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/contact",
+  "h1": [
+   "Contact"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/about": {
+  "status": 200,
+  "title": "About – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/about",
+  "h1": [
+   "About"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/contact-us": {
+  "status": 200,
+  "title": "ContactUs – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/contact-us",
+  "h1": [
+   "ContactUs"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/valentine-landing-page": {
+  "status": 200,
+  "title": "Valentine Landing Page – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/valentine-landing-page",
+  "h1": [
+   "Valentine Landing Page"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /pages/search-results-page": {
+  "status": 200,
+  "title": "Search Results – Al Sultan Cosmetics",
+  "desc": "Search Results",
+  "robots": null,
+  "canonical": "/pages/search-results-page",
+  "h1": [
+   "Search Results"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /policies/refund-policy": {
+  "status": 200,
+  "title": "Refund policy – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/policies/refund-policy",
+  "h1": [
+   "Refund policy"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /policies/privacy-policy": {
+  "status": 200,
+  "title": "Privacy policy – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/policies/privacy-policy",
+  "h1": [
+   "Privacy policy"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /collections/original-package": {
+  "status": 200,
+  "title": "Original Package – Al Sultan Cosmetics",
+  "desc": "Shop Original Package at Al Sultan Cosmetics: 1167 products, delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/original-package",
+  "h1": [
+   "Collection: \n      Original Package"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /collections/30-ml": {
+  "status": 200,
+  "title": "30 ML – Al Sultan Cosmetics",
+  "desc": "Shop 30 ML at Al Sultan Cosmetics: 632 products, delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/30-ml",
+  "h1": [
+   "Collection: \n      30 ML"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /collections/featured": {
+  "status": 200,
+  "title": "Featured – Al Sultan Cosmetics",
+  "desc": "Shop Featured at Al Sultan Cosmetics: 0 products, delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/featured",
+  "h1": [
+   "Collection: \n      Featured"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /collections/summer-feel-fresh/summer": {
+  "status": 200,
+  "title": "Summer – Feel Fresh – tagged \"Summer\" – Al Sultan Cosmetics",
+  "desc": "Shop Summer – Feel Fresh at Al Sultan Cosmetics: 22 products, delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/summer-feel-fresh/summer",
+  "h1": [
+   "Collection: \n      Summer – Feel Fresh"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /blogs/news": {
+  "status": 200,
+  "title": "News – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/blogs/news",
+  "h1": [
+   "News"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /products/sauvage": {
+  "status": 200,
+  "title": "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan Cosmetics",
+  "desc": "Explore Sauvage by Dior, where Calabrian Bergamot, Sichuan Pepper, and Ambroxan create a modern Aromatic Fresh Spicy fragrance.",
+  "robots": null,
+  "canonical": "/products/sauvage",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1,
+   "ProductGroup": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": "Al Sultan Cosmetics",
+  "vendorLine": "Al Sultan Cosmetics",
+  "crumbs": null,
+  "mainAlt": "Sauvage perfume by Dior",
+  "stageSSR": false
+ },
+ "live /products/sauvage-o": {
+  "status": 200,
+  "title": "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan Cosmetics",
+  "desc": "Shop Sauvage by Dior, a Aromatic Fresh Spicy perfume perfect for Spring, Summer, Fall, featuring Calabrian Bergamot, Sichuan Pepper, and Ambroxan.",
+  "robots": null,
+  "canonical": "/products/sauvage-o",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1,
+   "ProductGroup": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": "Al Sultan Cosmetics",
+  "vendorLine": "Al Sultan Cosmetics",
+  "crumbs": null,
+  "mainAlt": "Sauvage perfume by Dior",
+  "stageSSR": false
+ },
+ "live C:/Program Files/Git/products/oud-abyad": {
+  "status": "ERR page.evaluate: TypeError: Failed to fetch\n    at https://al-"
+ },
+ "live /pages/create-your-own-perfume": {
+  "status": 200,
+  "title": "Create Your Own Perfume – Al Sultan Cosmetics",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/pages/create-your-own-perfume",
+  "h1": [
+   "Create Your Signature Scent"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "live /collections/lattafa": {
+  "status": 200,
+  "title": "Lattafa – Al Sultan Cosmetics",
+  "desc": "Shop Lattafa at Al Sultan Cosmetics: 75 products, delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/lattafa",
+  "h1": [
+   "Collection: \n      Lattafa"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /": {
+  "status": 200,
+  "title": "Al Sultan Cosmetics – Perfumes & Refills in Lebanon",
+  "desc": "Premium perfumes and signature fragrances backed by 10+ years of expertise. Experience scent, elegance, and lasting quality.",
+  "robots": null,
+  "canonical": "/",
+  "h1": [
+   "Al Sultan Cosmetics – Perfumes, Arabic Perfumes & Perfume Refills in Lebanon"
+  ],
+  "ld": {
+   "Organization": 1,
+   "WebSite": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/about-us": {
+  "status": 200,
+  "title": "About us – Al Sultan Cosmetics",
+  "desc": "About us – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/pages/about-us",
+  "h1": [
+   "About us"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/contact": {
+  "status": 200,
+  "title": "Contact – Al Sultan Cosmetics",
+  "desc": "Contact – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/pages/contact",
+  "h1": [
+   "Contact"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/about": {
+  "status": 200,
+  "title": "About – Al Sultan Cosmetics",
+  "desc": "About – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": "noindex, follow",
+  "canonical": "/pages/about",
+  "h1": [
+   "About"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/contact-us": {
+  "status": 200,
+  "title": "ContactUs – Al Sultan Cosmetics",
+  "desc": "ContactUs – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": "noindex, follow",
+  "canonical": "/pages/contact-us",
+  "h1": [
+   "ContactUs"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/valentine-landing-page": {
+  "status": 200,
+  "title": "Valentine Landing Page – Al Sultan Cosmetics",
+  "desc": "Valentine Landing Page – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": "noindex, follow",
+  "canonical": "/pages/valentine-landing-page",
+  "h1": [
+   "Valentine Landing Page"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /pages/search-results-page": {
+  "status": 200,
+  "title": "Search Results – Al Sultan Cosmetics",
+  "desc": "Search Results",
+  "robots": "noindex, follow",
+  "canonical": "/pages/search-results-page",
+  "h1": [
+   "Search Results"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /policies/refund-policy": {
+  "status": 200,
+  "title": "Refund policy – Al Sultan Cosmetics",
+  "desc": "How the Al Sultan Cosmetics refund policy works for orders delivered across Lebanon.",
+  "robots": null,
+  "canonical": "/policies/refund-policy",
+  "h1": [
+   "Refund policy"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /policies/privacy-policy": {
+  "status": 200,
+  "title": "Privacy policy – Al Sultan Cosmetics",
+  "desc": "How the Al Sultan Cosmetics privacy policy works for orders delivered across Lebanon.",
+  "robots": null,
+  "canonical": "/policies/privacy-policy",
+  "h1": [
+   "Privacy policy"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /collections/original-package": {
+  "status": 200,
+  "title": "Original Package – Al Sultan Cosmetics",
+  "desc": "Shop Original Package at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/original-package",
+  "h1": [
+   "Collection: \n      Original Package"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /collections/30-ml": {
+  "status": 200,
+  "title": "30 ML – Al Sultan Cosmetics",
+  "desc": "Shop 30 ML at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/30-ml",
+  "h1": [
+   "Collection: \n      30 ML"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /collections/featured": {
+  "status": 200,
+  "title": "Featured – Al Sultan Cosmetics",
+  "desc": "Shop Featured at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.",
+  "robots": "noindex, follow",
+  "canonical": "/collections/featured",
+  "h1": [
+   "Collection: \n      Featured"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /collections/summer-feel-fresh/summer": {
+  "status": 200,
+  "title": "Summer – Feel Fresh – tagged \"Summer\" – Al Sultan Cosmetics",
+  "desc": "Shop Summer – Feel Fresh at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.",
+  "robots": "noindex, follow",
+  "canonical": "/collections/summer-feel-fresh/summer",
+  "h1": [
+   "Collection: \n      Summer – Feel Fresh"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /blogs/news": {
+  "status": 200,
+  "title": "News – Al Sultan Cosmetics",
+  "desc": "News – Al Sultan Cosmetics: fragrance news and guides.",
+  "robots": "noindex, follow",
+  "canonical": "/blogs/news",
+  "h1": [
+   "News"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ },
+ "dev /products/sauvage": {
+  "status": 200,
+  "title": "Sauvage Perfume | Calabrian Bergamot & Ambroxan – Al Sultan",
+  "desc": "Explore Sauvage by Dior, where Calabrian Bergamot, Sichuan Pepper, and Ambroxan create a modern Aromatic Fresh Spicy fragrance.",
+  "robots": null,
+  "canonical": "/products/sauvage",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1,
+   "ProductGroup": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": "Al Sultan Cosmetics",
+  "vendorLine": null,
+  "crumbs": "Home / Refill Bottles / SAUVAGE",
+  "mainAlt": "Sauvage perfume by Dior",
+  "stageSSR": false
+ },
+ "dev /products/sauvage-o": {
+  "status": 200,
+  "title": "Sauvage by Dior | Aromatic Fresh Spicy Scent – Al Sultan",
+  "desc": "Shop Sauvage by Dior, a Aromatic Fresh Spicy perfume perfect for Spring, Summer, Fall, featuring Calabrian Bergamot, Sichuan Pepper, and Ambroxan.",
+  "robots": null,
+  "canonical": "/products/sauvage-o",
+  "h1": [
+   "SAUVAGE"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1,
+   "ProductGroup": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": "Al Sultan Cosmetics",
+  "vendorLine": null,
+  "crumbs": "Home / Original Package / SAUVAGE",
+  "mainAlt": "Sauvage perfume by Dior",
+  "stageSSR": false
+ },
+ "dev C:/Program Files/Git/products/oud-abyad": {
+  "status": "ERR page.evaluate: TypeError: Failed to fetch\n    at https://al-"
+ },
+ "dev /pages/create-your-own-perfume": {
+  "status": 200,
+  "title": "Create Your Own Perfume – Al Sultan Cosmetics",
+  "desc": "Create Your Own Perfume – Al Sultan Cosmetics. Perfumes and refills delivered across Lebanon, with WhatsApp support.",
+  "robots": null,
+  "canonical": "/pages/create-your-own-perfume",
+  "h1": [
+   "Create Your Signature Scent"
+  ],
+  "ld": {
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": true
+ },
+ "dev /collections/lattafa": {
+  "status": 200,
+  "title": "Lattafa – Al Sultan Cosmetics",
+  "desc": "Shop Lattafa at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.",
+  "robots": null,
+  "canonical": "/collections/lattafa",
+  "h1": [
+   "Collection: \n      Lattafa"
+  ],
+  "ld": {
+   "BreadcrumbList": 1,
+   "Organization": 1
+  },
+  "ldInvalid": 0,
+  "productBrand": null,
+  "vendorLine": null,
+  "crumbs": null,
+  "mainAlt": null,
+  "stageSSR": false
+ }
+}
