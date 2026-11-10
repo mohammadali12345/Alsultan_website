@@ -1,0 +1,20 @@
+PASS preview is the development theme — 166458294370
+PASS #1 title tag on one line (home) — "Al Sultan Cosmetics – Perfumes &amp; Refills in Lebanon"
+PASS #3 descriptive homepage title — Al Sultan Cosmetics – Perfumes &amp; Refills in Lebanon
+PASS #6 one h1 on home, semantic and visually hidden; logo not a heading — [["Al Sultan Cosmetics – Perfumes, Arabic Perfumes & Perfume Refills in Lebanon","visually-hidden"]]
+PASS #16 homepage og:title matches the title — Al Sultan Cosmetics – Perfumes & Refills in Lebanon
+PASS #2 long title uses the short suffix — AFNAN SET SUPREMACY POUR HOMME (100ML EDP+SG100ML+AFTERSHAVE BALM 100M – Al Sultan
+PASS #4 collection descriptions have no product counts — Shop Kids at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support.
+PASS #4 page and policy descriptions are their own — How the Al Sultan Cosmetics refund policy works for orders delivered across Lebanon.
+PASS #5 noindex on thin pages; size and main collections indexable — {"/collections/featured":"noindex, follow","/pages/contact-us":"noindex, follow","/collections/30-ml":"","/collections/50-ml":"","/collections/100-ml":"","/collections/original-package":"","/pages/about-us":""}
+PASS #7 visible product breadcrumbs — Home Original Package SAUVAGE
+PASS #8 no store-name vendor line on a designer product
+PASS #9 alt-text fallback on a product with empty alt — ["OUD ABYAD"]
+PASS #10 collection label and title below the header (phone) — {"headerBottom":117,"eyebrowTop":156,"titleBottom":238,"imgTop":327,"overflow":0}
+PASS #11 video CTA bright gold; contact breadcrumb at full opacity — cta rgb(214, 152, 48), crumb opacity 1
+PASS #12 header lifts above the filter pill while search is open — {"open":true,"z":"10","closeW":48}
+PASS #14 search close button at least 44 px wide — 48 px
+PASS #13 ticker repeats hidden from keyboard and screen readers; first copies remain — {"items":12,"hidden":3,"tabbable":0,"firstHidden":0}
+PASS #15 builder stage scene is in the page HTML — {"inHtml":true,"imgs":5,"plaque":true}
+
+18/18 checks passed

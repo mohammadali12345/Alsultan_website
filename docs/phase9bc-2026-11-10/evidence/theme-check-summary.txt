@@ -1,0 +1,4 @@
+shopify theme check (whole theme, 2026-11-10)
+Offenses by check: [["MatchingTranslations", 10740], ["TranslationKeyExists", 827], ["ImgWidthAndHeight", 5], ["UnusedAssign", 5], ["AssetPreload", 4], ["DeprecatedFilter", 4], ["UndefinedObject", 4], ["MissingTemplate", 3], ["RemoteAsset", 2], ["VariableName", 2], ["ValidSchemaTranslations", 2], ["LiquidHTMLSyntaxError", 1], ["OrphanedSnippet", 1]]
+New files (als-delivery-info.liquid, als-collection-links.liquid, settings_schema.json additions): 0 offenses.
+All other offenses are pre-existing (same on the live code): mostly MatchingTranslations/TranslationKeyExists for locale files.
