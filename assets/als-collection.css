@@ -615,18 +615,45 @@
   }
 }
 
-/* With the copy back in place, it sat on top of the product photography on phones (the count and
-   breadcrumb crossed the bottles). On phones the banner is taller and the photo fills its lower
-   part, so the heading reads on the ivory wash and the bottles show in full underneath. */
+/* 2026-11-10 (Phase 9B): phones see products sooner. The 2026-11-08 fix gave the banner a fixed
+   560px with the photo in its lower 62%, which kept the heading clear of the photo but pushed the
+   first product about 1.5 screens down at 390px. The banner now follows its content: heading block
+   in normal flow, then the photo as a 180px band underneath (never under the text, even with a
+   collection description). Desktop and image-less banners are unchanged. */
 @media screen and (max-width: 749px) {
   .als-col-banner:not(.als-col-banner--plain) {
-    min-height: 560px !important;
+    min-height: 0 !important;
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .als-col-banner:not(.als-col-banner--plain) .collection-banner__content {
+    order: 1;
+    align-self: center;
+    width: 100%;
+    padding-top: 2.8rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .als-col-banner:not(.als-col-banner--plain) .collection-banner__picture {
+    order: 2;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
   }
 
   .als-col-banner:not(.als-col-banner--plain) .collection-banner__bg-image {
-    top: auto;
-    bottom: 0;
-    height: 62%;
-    object-position: 50% 70%;
+    top: 0;
+    bottom: auto;
+    height: 100%;
+    object-position: 50% 60%;
+  }
+
+  /* The legibility wash only needs to cover the heading block now. */
+  .als-col-banner:not(.als-col-banner--plain)::before {
+    height: 100%;
+    background: radial-gradient(90% 60% at 50% 20%, rgba(250, 248, 243, 0.9), rgba(250, 248, 243, 0.55) 60%, transparent 85%);
   }
 }
