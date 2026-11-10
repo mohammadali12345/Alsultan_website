@@ -49,7 +49,9 @@
 
 ## 2. Procedure (each step only after its approval)
 1. **Theme slot:** the library is at 20 of 20. A fresh backup needs one old backup deleted, and its exact ID approved.
-   - Candidates **not yet checked:** `166739312738` "pre-photo-fix" or `166740721762` "pre-v2-ribbed". Before asking for approval, pull one in full and confirm 0 unique files, as was done for 166730465378.
+   - **Done 2026-11-10:** deleted `166739312738` "Backup-live-pre-photo-fix-2026-10-29" after the owner approved this exact ID. It was re-confirmed as unpublished. 0 unique files: 438 of its 443 files are in Git history, and the other 5 matched live.
+   - **Fresh backup done 2026-11-10:** `167098744930` "Backup-live-pre-phase9b-2026-11-10". A full pull is identical to live (459 files, line endings ignored).
+   - **Conflict re-check done 2026-11-10:** live is identical to the post-9A pull (459 files). The 9 existing files equal `c09ced4`, and the 2 new snippets are absent.
 2. **Fresh backup:**
    - Run `shopify theme duplicate --theme 143709175906 --name Backup-live-pre-phase9b-YYYY-MM-DD`.
    - Verify it against a full live pull (`diff -rq`, line endings ignored).

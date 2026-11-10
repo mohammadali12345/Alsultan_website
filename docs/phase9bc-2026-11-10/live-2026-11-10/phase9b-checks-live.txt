@@ -1,0 +1,9 @@
+PASS development theme
+PASS schema /products/sauvage-o: valid JSON-LD, no store-name brand, no "Default Title" — brand=undefined types=BreadcrumbList+Organization+ProductGroup variants=1 offers ok=true
+PASS schema /products/sauvage: valid JSON-LD, no store-name brand, no "Default Title" — brand=undefined types=BreadcrumbList+Organization+ProductGroup variants=3 offers ok=true
+PASS home: slideshow CSS no longer loaded — 36 blocking: base.css,design-tokens.css,als-product-cards.css,motion-global.css,als-motion-advanced.css,als-mobile-motion.css,als-boutique.css,component-cart-drawer.css,component-price.css,gsc-instafeed-widget.css,style.css,quantity-popover.css,component-card.css,component-slider.css,component-list-social.css,section-header.css,component-list-menu.css,component-search.css,component-menu-drawer.css,section-header.css,luxury-hero-slider.css,section-collection-gateway.css,section-create-your-perfume-cta.css,section-video-text.css,section-product-carousel.css,section-why-al-sultan.css,section-sultan-in-numbers.css,section-testimonials-slider.css,component-newsletter.css,newsletter-section.css,section-footer.css,component-newsletter.css,component-list-menu.css,component-list-payment.css,component-list-social.css,style.css
+PASS home: cart look CSS non-blocking, drawer + price CSS still blocking
+PASS cart page: cart CSS still render-blocking
+PASS product page: slideshow CSS still available for its slider
+PASS collection: hidden h2 before the card h3s — h2:Original Package – products | h3:KAYALI VANILLE 28
+PASS drawer hidden while closed; premium drawer styles applied after load — {"closedVis":"hidden","borderLeft":"3px solid","sheets":["all"]}

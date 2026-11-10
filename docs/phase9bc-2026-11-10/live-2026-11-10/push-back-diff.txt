@@ -1,0 +1,11 @@
+Files livepre9b/assets/als-boutique.css and livepost9b/assets/als-boutique.css differ
+Files livepre9b/assets/als-collection.css and livepost9b/assets/als-collection.css differ
+Files livepre9b/config/settings_schema.json and livepost9b/config/settings_schema.json differ
+Files livepre9b/layout/theme.liquid and livepost9b/layout/theme.liquid differ
+Files livepre9b/sections/announcement-bar.liquid and livepost9b/sections/announcement-bar.liquid differ
+Files livepre9b/sections/main-cart-footer.liquid and livepost9b/sections/main-cart-footer.liquid differ
+Files livepre9b/sections/main-collection-product-grid.liquid and livepost9b/sections/main-collection-product-grid.liquid differ
+Files livepre9b/sections/main-product.liquid and livepost9b/sections/main-product.liquid differ
+Only in livepost9b/snippets: als-collection-links.liquid
+Only in livepost9b/snippets: als-delivery-info.liquid
+Files livepre9b/snippets/cart-drawer.liquid and livepost9b/snippets/cart-drawer.liquid differ
