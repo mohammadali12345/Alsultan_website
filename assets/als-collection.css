@@ -657,3 +657,51 @@
     background: radial-gradient(90% 60% at 50% 20%, rgba(250, 248, 243, 0.9), rgba(250, 248, 243, 0.55) 60%, transparent 85%);
   }
 }
+
+/* ── Collection-page internal links (Phase 9C, 2026-11-10) ─────────────────────
+   snippets/als-collection-links.liquid: categories and brands A–Z at the foot of the page. */
+.als-col-links {
+  display: grid;
+  gap: 2.4rem;
+  margin-top: 4.8rem;
+  margin-bottom: 4.8rem;
+  padding-top: 3.2rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.3);
+}
+.als-col-links__title {
+  margin: 0 0 1.2rem;
+  font-family: var(--alsc-sans, inherit);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6b4a1f;
+}
+.als-col-links__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.als-col-links__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0 1.6rem;
+  border: 1px solid rgba(92, 26, 40, 0.18);
+  border-radius: 2.2rem;
+  background: #fffdf8;
+  color: #3a2328;
+  font-size: 1.35rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.als-col-links__chip:hover { border-color: #b8862b; background: #fbf4e6; }
+.als-col-links__chip:focus-visible { outline: 2px solid #5c1a28; outline-offset: 2px; }
+@media screen and (max-width: 749px) {
+  .als-col-links { margin-top: 3.2rem; gap: 2rem; }
+  .als-col-links__chip { min-height: 4rem; padding: 0 1.3rem; font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .als-col-links__chip { transition: none; } }

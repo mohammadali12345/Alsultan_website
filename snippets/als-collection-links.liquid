@@ -1,0 +1,44 @@
+{%- comment -%}
+  Collection-page internal links (Phase 9C, 2026-11-10): "Shop by brand" A–Z and the main
+  shopping categories, at the foot of every collection page.
+  - Links only to existing collections with at least 3 products; the current one is left out.
+  - Labels are each collection's own title. No new pages; nothing is renamed or merged.
+  - Overlapping collections (laverne-assaf, new_lavern_assaf) are deliberately not listed.
+  The handle lists are the one thing to edit when brand collections change.
+{%- endcomment -%}
+{%- liquid
+  assign als_brand_handles = 'afnan,ajmal,al-hambra,armaf,assaf,baccarat,burberry,chloe,creed,d-g,dior,elezz-for-oud,french-avenue,gissah,givenchy,guerlain,ibraq,kayali,khan-elsabon,kilian,lancome,lattafa,lavern,marc-jacobs,noor-stars,penhaligons,qasida,rasasi,rayhan,reef,swiss-arabian,victorias-secret,virde,ysl' | split: ','
+  assign als_cat_handles = 'original-package,refill-bottles,oud-perfume-refill,musk-collection,gift-set,women,men,kids,body-splash,bath-and-body' | split: ','
+  assign als_here = collection.handle
+-%}
+<nav class="als-col-links page-width" aria-label="More collections">
+  <div class="als-col-links__group">
+    <h2 class="als-col-links__title">Shop by category</h2>
+    <ul class="als-col-links__list" role="list">
+      {%- for h in als_cat_handles -%}
+        {%- assign c = collections[h] -%}
+        {%- if c and c.handle != als_here and c.all_products_count >= 3 -%}
+          <li><a href="{{ c.url }}" class="als-col-links__chip">{{ c.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="als-col-links__group">
+    <h2 class="als-col-links__title">Shop by brand</h2>
+    <ul class="als-col-links__list als-col-links__list--brands" role="list">
+      {%- assign als_sorted = '' -%}
+      {%- for h in als_brand_handles -%}
+        {%- assign c = collections[h] -%}
+        {%- if c and c.handle != als_here and c.all_products_count >= 3 -%}
+          {%- capture als_row -%}{{ c.title | downcase | strip }}|{{ c.url }}|{{ c.title | escape }}{%- endcapture -%}
+          {%- assign als_sorted = als_sorted | append: als_row | append: '^^' -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign als_rows = als_sorted | split: '^^' | sort -%}
+      {%- for r in als_rows -%}
+        {%- assign p = r | split: '|' -%}
+        <li><a href="{{ p[1] }}" class="als-col-links__chip">{{ p[2] }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</nav>
