@@ -1,0 +1,77 @@
+{%- comment -%}
+  Delivery information (Phase 9B, 2026-11-10). Product page and cart.
+  Renders nothing unless Theme settings › Delivery information is switched on; each line
+  shows only when its field is filled. No delivery fact is written in code: fee, time,
+  cut-off, threshold, returns line and policy link all come from the owner's settings.
+
+  Usage: {% render 'als-delivery-info', context: 'product' %} or context: 'cart'
+{%- endcomment -%}
+{%- liquid
+  assign als_d_fee = settings.als_delivery_fee | strip
+  assign als_d_time = settings.als_delivery_time | strip
+  assign als_d_cut = settings.als_delivery_cutoff | strip
+  assign als_d_ret = settings.als_delivery_returns | strip
+  assign als_d_free = settings.als_delivery_free_over | default: 0 | times: 100
+  assign als_d_any = false
+  if als_d_fee != blank or als_d_time != blank or als_d_cut != blank or als_d_ret != blank or als_d_free > 0
+    assign als_d_any = true
+  endif
+  # An empty cart already invites the shopper back to the shop; no delivery panel there.
+  if context == 'cart' and cart.item_count == 0
+    assign als_d_any = false
+  endif
+-%}
+{%- if settings.als_delivery_enabled and als_d_any -%}
+  <div class="als-delivery als-delivery--{{ context | default: 'product' }}" data-als-delivery>
+    {%- if context == 'cart' and als_d_free > 0 and cart.item_count > 0 -%}
+      {%- liquid
+        assign als_d_left = als_d_free | minus: cart.total_price
+        assign als_d_pct = cart.total_price | times: 100 | divided_by: als_d_free
+        if als_d_pct > 100
+          assign als_d_pct = 100
+        endif
+      -%}
+      <div class="als-delivery__free">
+        <p class="als-delivery__free-text" aria-live="polite">
+          {%- if als_d_left > 0 -%}
+            Add <strong>{{ als_d_left | money }}</strong> more for free delivery
+          {%- else -%}
+            <strong>Free delivery</strong> on this order
+          {%- endif -%}
+        </p>
+        <div
+          class="als-delivery__bar"
+          role="progressbar"
+          aria-label="Progress to free delivery"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{ als_d_pct }}"
+        >
+          <span style="width: {{ als_d_pct }}%"></span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <ul class="als-delivery__list">
+      {%- if als_d_fee != blank -%}
+        <li><span class="als-delivery__k">Delivery</span><span class="als-delivery__v">{{ als_d_fee | escape }}</span></li>
+      {%- endif -%}
+      {%- if als_d_free > 0 and context != 'cart' -%}
+        <li><span class="als-delivery__k">Free delivery</span><span class="als-delivery__v">On orders from {{ als_d_free | money_without_trailing_zeros }}</span></li>
+      {%- endif -%}
+      {%- if als_d_time != blank -%}
+        <li><span class="als-delivery__k">Arrives</span><span class="als-delivery__v">{{ als_d_time | escape }}</span></li>
+      {%- endif -%}
+      {%- if als_d_cut != blank -%}
+        <li><span class="als-delivery__k">Dispatch</span><span class="als-delivery__v">{{ als_d_cut | escape }}</span></li>
+      {%- endif -%}
+      {%- if als_d_ret != blank -%}
+        <li><span class="als-delivery__k">Returns</span><span class="als-delivery__v">{{ als_d_ret | escape }}</span></li>
+      {%- endif -%}
+    </ul>
+
+    {%- if settings.als_delivery_policy_link != blank -%}
+      <a class="als-delivery__more" href="{{ settings.als_delivery_policy_link }}">Delivery details</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

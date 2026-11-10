@@ -502,6 +502,7 @@
 
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
           {%- render 'als-cart-offers' -%}
+          {%- render 'als-delivery-info', context: 'cart' -%}
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">

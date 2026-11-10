@@ -1451,5 +1451,56 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Delivery information",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown on product pages and in the cart only when switched on. Leave a field empty to hide that line. Use only confirmed facts: the shipping policy should say the same."
+      },
+      {
+        "type": "checkbox",
+        "id": "als_delivery_enabled",
+        "label": "Show delivery information",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "als_delivery_fee",
+        "label": "Delivery fee",
+        "info": "Example: $5 anywhere in Lebanon"
+      },
+      {
+        "type": "text",
+        "id": "als_delivery_time",
+        "label": "Delivery time",
+        "info": "Example: Beirut 1–2 working days; other areas 2–4"
+      },
+      {
+        "type": "text",
+        "id": "als_delivery_cutoff",
+        "label": "Order cut-off",
+        "info": "Example: Orders before 2 pm leave the same day"
+      },
+      {
+        "type": "number",
+        "id": "als_delivery_free_over",
+        "label": "Free delivery from (store currency)",
+        "info": "Leave empty if there is no free-delivery threshold. When set, the cart shows how much is left."
+      },
+      {
+        "type": "text",
+        "id": "als_delivery_returns",
+        "label": "Returns line",
+        "info": "Example: Unopened items can be returned within 7 days"
+      },
+      {
+        "type": "url",
+        "id": "als_delivery_policy_link",
+        "label": "Shipping policy link",
+        "info": "Shown as 'Delivery details' when set."
+      }
+    ]
   }
 ]

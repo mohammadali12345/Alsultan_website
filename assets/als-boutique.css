@@ -1302,3 +1302,27 @@ body .page-banner__breadcrumbs span {
 .shopify-section-group-header-group:has(details-modal.header__search details[open]) {
   z-index: 10;
 }
+
+/* ── Delivery information (Phase 9B, 2026-11-10) ──────────────────────────────
+   snippets/als-delivery-info.liquid; hidden unless switched on in Theme settings. */
+.als-delivery {
+  margin: 1.6rem 0 0;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 1.2rem;
+  background: #fffdf8;
+  color: #3a2328;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+.als-delivery__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.als-delivery__list li { display: grid; grid-template-columns: 8.4rem 1fr; gap: 1rem; align-items: baseline; }
+.als-delivery__k { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b4a1f; }
+.als-delivery__v { color: #3a2328; }
+.als-delivery__more { display: inline-block; margin-top: 1rem; min-height: 2.4rem; color: #5c1a28; text-decoration: underline; text-underline-offset: 0.3rem; }
+.als-delivery__free { margin-bottom: 1.2rem; }
+.als-delivery__free-text { margin: 0 0 0.6rem; }
+.als-delivery__bar { height: 0.6rem; border-radius: 0.3rem; background: rgba(92, 26, 40, 0.12); overflow: hidden; }
+.als-delivery__bar span { display: block; height: 100%; background: linear-gradient(90deg, #b8862b, #d69830); transition: width 0.4s ease; }
+.als-delivery--cart { margin: 1.2rem 0; }
+@media (prefers-reduced-motion: reduce) { .als-delivery__bar span { transition: none; } }
