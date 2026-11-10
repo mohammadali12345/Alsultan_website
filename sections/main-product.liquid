@@ -887,8 +887,19 @@
       endif
     -%}
 
+    {%- liquid
+      # 2026-11-10 (audit #7): Shopify's product schema reports the vendor as the brand. On most
+      # products the vendor is the store itself, so Dior's Sauvage was marked "brand: Al Sultan
+      # Cosmetics". Brand is optional for Google; a wrong one is worse, so it is left out only when
+      # the vendor is the store name. Real vendor brands are kept. Single-variant products also lose
+      # Shopify's " - Default Title" suffix in the variant name. Product data is unchanged.
+      assign als_ld = product | structured_data
+      assign als_shop_json = shop.name | json
+      assign als_store_brand = '"brand":{"@type":"Brand","name":' | append: als_shop_json | append: '},'
+      assign als_ld = als_ld | replace: als_store_brand, '' | replace: ' - Default Title"', '"'
+    -%}
     <script type="application/ld+json">
-      {{ product | structured_data }}
+      {{ als_ld }}
     </script>
   </div>
 </product-info>

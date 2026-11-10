@@ -161,6 +161,12 @@
             class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
           >
             <div class="loading-overlay gradient"></div>
+            {%- comment -%}
+              2026-11-10 (Phase 9B, accessibility): product cards are h3; on phones the facet h2s sit in
+              the closed filter drawer, so the outline jumped from the page h1 to h3. A hidden h2 names
+              the grid for screen-reader heading navigation. No visual change.
+            {%- endcomment -%}
+            <h2 class="visually-hidden">{{ collection.title | escape }} – products</h2>
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
