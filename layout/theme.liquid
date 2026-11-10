@@ -60,8 +60,11 @@
       if als_desc == blank
         case request.page_type
           when 'collection'
-            if collection.description != blank
-              assign als_desc = collection.description | strip_html | strip_newlines | truncate: 155
+            # 2026-11-10: a description holding only markup (no text) used to give an empty meta
+            # description (seen on rasasi, lavern); it now falls back like a missing one.
+            assign als_col_text = collection.description | strip_html | strip_newlines | strip
+            if als_col_text.size > 40
+              assign als_desc = als_col_text | truncate: 155
             else
               assign als_desc = 'Shop ' | append: collection.title | append: ' at ' | append: shop.name | append: '. Delivery across Lebanon, cash on delivery and WhatsApp support.'
             endif
