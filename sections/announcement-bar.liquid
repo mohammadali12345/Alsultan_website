@@ -1,4 +1,12 @@
-{{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  2026-11-10 (Phase 9B): the slideshow stylesheet is only needed when the bar rotates several
+  announcements (or for the product page's complementary-products slider, which reuses its
+  classes). With no announcement blocks it was a render-blocking request on every page for
+  nothing; every rule in it is scoped to .slideshow.
+{%- endcomment -%}
+{%- if section.blocks.size > 1 or request.page_type == 'product' -%}
+  {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
 {%- liquid

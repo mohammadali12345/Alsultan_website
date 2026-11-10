@@ -361,12 +361,26 @@
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
+      {%- comment -%}
+        2026-11-10 (Phase 9B): the closed drawer is hidden by base.css and kept off-screen by
+        component-cart-drawer.css, which stays render-blocking, as does component-price.css (product
+        cards use it). The drawer's look (cart-premium, cart, totals, discounts: ~22 KB) is only
+        needed once it opens, so outside the cart page it no longer blocks first paint.
+      {%- endcomment -%}
       {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
-      {{ 'component-cart.css' | asset_url | stylesheet_tag }}
-      {{ 'component-totals.css' | asset_url | stylesheet_tag }}
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
-      {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
-      {{ 'cart-premium.css' | asset_url | stylesheet_tag }}
+      {%- if request.page_type == 'cart' -%}
+        {{ 'component-cart.css' | asset_url | stylesheet_tag }}
+        {{ 'component-totals.css' | asset_url | stylesheet_tag }}
+        {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+        {{ 'cart-premium.css' | asset_url | stylesheet_tag }}
+      {%- else -%}
+        {%- assign als_cart_css = 'component-cart.css,component-totals.css,component-discounts.css,cart-premium.css' | split: ',' -%}
+        {%- for als_css in als_cart_css -%}
+          <link rel="stylesheet" href="{{ als_css | asset_url }}" media="print" onload="this.media='all'">
+          <noscript>{{ als_css | asset_url | stylesheet_tag }}</noscript>
+        {%- endfor -%}
+      {%- endif -%}
     {%- elsif request.page_type == 'cart' -%}
       {{ 'cart-premium.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
