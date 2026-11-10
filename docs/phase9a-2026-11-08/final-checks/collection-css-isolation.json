@@ -1,0 +1,434 @@
+[
+ {
+  "k": "L",
+  "r": 0,
+  "theme": 143709175906,
+  "ttfb": 226,
+  "fcp": 2008,
+  "lcp": 2340,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 544,
+  "imgEnd": 1854,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 2
+ },
+ {
+  "k": "L+",
+  "r": 0,
+  "theme": 143709175906,
+  "ttfb": 226,
+  "fcp": 1700,
+  "lcp": 2700,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 608,
+  "imgEnd": 2568,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D",
+  "r": 0,
+  "theme": 166458294370,
+  "ttfb": 241,
+  "fcp": 1628,
+  "lcp": 4064,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 641,
+  "imgEnd": 3518,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D-",
+  "r": 0,
+  "theme": 166458294370,
+  "ttfb": 218,
+  "fcp": 1636,
+  "lcp": 4452,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 582,
+  "imgEnd": 4084,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D-",
+  "r": 1,
+  "theme": 166458294370,
+  "ttfb": 207,
+  "fcp": 1684,
+  "lcp": 4136,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 616,
+  "imgEnd": 3616,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D",
+  "r": 1,
+  "theme": 166458294370,
+  "ttfb": 235,
+  "fcp": 1616,
+  "lcp": 4436,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 597,
+  "imgEnd": 3720,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "L+",
+  "r": 1,
+  "theme": 143709175906,
+  "ttfb": 211,
+  "fcp": 1556,
+  "lcp": 4424,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 1115,
+  "imgEnd": 4180,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "L",
+  "r": 1,
+  "theme": 143709175906,
+  "ttfb": 198,
+  "fcp": 1964,
+  "lcp": 2248,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 452,
+  "imgEnd": 1769,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 2
+ },
+ {
+  "k": "L",
+  "r": 2,
+  "theme": 143709175906,
+  "ttfb": 200,
+  "fcp": 1512,
+  "lcp": 4916,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 509,
+  "imgEnd": 3924,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 4
+ },
+ {
+  "k": "L+",
+  "r": 2,
+  "theme": 143709175906,
+  "ttfb": 241,
+  "fcp": 1656,
+  "lcp": 4212,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 517,
+  "imgEnd": 3517,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D",
+  "r": 2,
+  "theme": 166458294370,
+  "ttfb": 221,
+  "fcp": 6496,
+  "lcp": 6880,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 687,
+  "imgEnd": 1995,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D-",
+  "r": 2,
+  "theme": 166458294370,
+  "ttfb": 246,
+  "fcp": 1716,
+  "lcp": 3000,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 672,
+  "imgEnd": 2735,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D-",
+  "r": 3,
+  "theme": 166458294370,
+  "ttfb": 444,
+  "fcp": 2268,
+  "lcp": 2684,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 780,
+  "imgEnd": 2128,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D",
+  "r": 3,
+  "theme": 166458294370,
+  "ttfb": 217,
+  "fcp": 3072,
+  "lcp": 3456,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 547,
+  "imgEnd": 2939,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "L+",
+  "r": 3,
+  "theme": 143709175906,
+  "ttfb": 383,
+  "fcp": 1720,
+  "lcp": 3524,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 715,
+  "imgEnd": 2628,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "L",
+  "r": 3,
+  "theme": 143709175906,
+  "ttfb": 215,
+  "fcp": 1576,
+  "lcp": 3260,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 482,
+  "imgEnd": 2539,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 2
+ },
+ {
+  "k": "L",
+  "r": 4,
+  "theme": 143709175906,
+  "ttfb": 1397,
+  "fcp": 3664,
+  "lcp": 4432,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 2556,
+  "imgEnd": 4358,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 3
+ },
+ {
+  "k": "L+",
+  "r": 4,
+  "theme": 143709175906,
+  "ttfb": 218,
+  "fcp": 2144,
+  "lcp": 2964,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 662,
+  "imgEnd": 2035,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D",
+  "r": 4,
+  "theme": 166458294370,
+  "ttfb": 258,
+  "fcp": 1708,
+  "lcp": 4212,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 604,
+  "imgEnd": 3721,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "D-",
+  "r": 4,
+  "theme": 166458294370,
+  "ttfb": 361,
+  "fcp": 1832,
+  "lcp": 3668,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 648,
+  "imgEnd": 2501,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D-",
+  "r": 5,
+  "theme": 166458294370,
+  "ttfb": 256,
+  "fcp": 1656,
+  "lcp": 2992,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 577,
+  "imgEnd": 2169,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "D",
+  "r": 5,
+  "theme": 166458294370,
+  "ttfb": 194,
+  "fcp": 2716,
+  "lcp": 4452,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 1423,
+  "imgEnd": 3295,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 2
+ },
+ {
+  "k": "L+",
+  "r": 5,
+  "theme": 143709175906,
+  "ttfb": 673,
+  "fcp": 2136,
+  "lcp": 4508,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 142964,
+  "imgStart": 1080,
+  "imgEnd": 3807,
+  "imgW": "750",
+  "rect": [
+   329,
+   347
+  ],
+  "cands": 3
+ },
+ {
+  "k": "L",
+  "r": 5,
+  "theme": 143709175906,
+  "ttfb": 170,
+  "fcp": 1608,
+  "lcp": 5096,
+  "lcpEl": "IMG.collection-banner__bg-image",
+  "lcpSize": 164626,
+  "imgStart": 496,
+  "imgEnd": 3998,
+  "imgW": "750",
+  "rect": [
+   117,
+   400
+  ],
+  "cands": 4
+ }
+]

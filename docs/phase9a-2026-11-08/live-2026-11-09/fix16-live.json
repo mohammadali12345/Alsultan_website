@@ -1,0 +1,92 @@
+[
+ {
+  "n": "page is served by the live theme",
+  "pass": true,
+  "info": "143709175906"
+ },
+ {
+  "n": "#1 title tag on one line (home)",
+  "pass": true,
+  "info": "\"Al Sultan Cosmetics – Perfumes &amp; Refills in Lebanon\""
+ },
+ {
+  "n": "#3 descriptive homepage title",
+  "pass": true,
+  "info": "Al Sultan Cosmetics – Perfumes &amp; Refills in Lebanon"
+ },
+ {
+  "n": "#6 one h1 on home, semantic and visually hidden; logo not a heading",
+  "pass": true,
+  "info": "[[\"Al Sultan Cosmetics – Perfumes, Arabic Perfumes & Perfume Refills in Lebanon\",\"visually-hidden\"]]"
+ },
+ {
+  "n": "#16 homepage og:title matches the title",
+  "pass": true,
+  "info": "Al Sultan Cosmetics – Perfumes & Refills in Lebanon"
+ },
+ {
+  "n": "#2 long title uses the short suffix",
+  "pass": true,
+  "info": "AFNAN SET SUPREMACY POUR HOMME (100ML EDP+SG100ML+AFTERSHAVE BALM 100M – Al Sultan"
+ },
+ {
+  "n": "#4 collection descriptions have no product counts",
+  "pass": true,
+  "info": "Shop Kids at Al Sultan Cosmetics. Delivery across Lebanon, cash on delivery and WhatsApp support."
+ },
+ {
+  "n": "#4 page and policy descriptions are their own",
+  "pass": true,
+  "info": "How the Al Sultan Cosmetics refund policy works for orders delivered across Lebanon."
+ },
+ {
+  "n": "#5 noindex on thin pages; size and main collections indexable",
+  "pass": true,
+  "info": "{\"/collections/featured\":\"noindex, follow\",\"/pages/contact-us\":\"noindex, follow\",\"/collections/30-ml\":\"\",\"/collections/50-ml\":\"\",\"/collections/100-ml\":\"\",\"/collections/original-package\":\"\",\"/pages/about-us\":\"\"}"
+ },
+ {
+  "n": "#7 visible product breadcrumbs",
+  "pass": true,
+  "info": "Home Original Package SAUVAGE"
+ },
+ {
+  "n": "#8 no store-name vendor line on a designer product",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "n": "#9 alt-text fallback on a product with empty alt",
+  "pass": true,
+  "info": "[\"OUD ABYAD\"]"
+ },
+ {
+  "n": "#10 collection label and title below the header (phone)",
+  "pass": true,
+  "info": "{\"headerBottom\":117,\"eyebrowTop\":160,\"titleBottom\":243,\"imgTop\":329,\"overflow\":0}"
+ },
+ {
+  "n": "#11 video CTA bright gold; contact breadcrumb at full opacity",
+  "pass": true,
+  "info": "cta rgb(214, 152, 48), crumb opacity 1"
+ },
+ {
+  "n": "#12 header lifts above the filter pill while search is open",
+  "pass": true,
+  "info": "{\"open\":true,\"z\":\"10\",\"closeW\":48}"
+ },
+ {
+  "n": "#14 search close button at least 44 px wide",
+  "pass": true,
+  "info": "48 px"
+ },
+ {
+  "n": "#13 ticker repeats hidden from keyboard and screen readers; first copies remain",
+  "pass": true,
+  "info": "{\"items\":12,\"hidden\":3,\"tabbable\":0,\"firstHidden\":0}"
+ },
+ {
+  "n": "#15 builder stage scene is in the page HTML",
+  "pass": true,
+  "info": "{\"inHtml\":true,\"imgs\":5,\"plaque\":true}"
+ }
+]

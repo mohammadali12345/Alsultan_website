@@ -1,0 +1,53 @@
+PASS home hero + ticker offer, no countdown @390 — {"hero":true,"ticker":"sultanTickerScroll, alsTickerIn","offer":true,"countdown":0,"rails":2,"carousels":40,"newsletter":true,"wa":true}
+PASS home drift rails present (touch) @390 — 2 drift rails
+PASS newsletter form @390
+PASS WhatsApp widget @390
+PASS rail card links to a product @390 — /products/kayali-vanille-28-o
+PASS mobile menu opens @390 — {"open":true,"links":50,"cls":true}
+PASS mobile menu closes @390
+PASS predictive search results @390 — 21 results
+PASS Original Package: cards, offer card, filter, sort @390 — {"cards":16,"card":true,"filter":true,"sort":true,"more":true}
+PASS sort by price ascending @390 — 6,6,6,6,6
+PASS Refill card unchanged @390
+PASS PDP variant switch changes variant @390 — 3 sizes, 42316102271074 -> 42316102238306
+PASS refill PDP keeps Refill note @390
+FAIL original PDP: no Default Title, offer note, review badge @390 — {"picker":false,"dt":false,"note":true,"badge":false}
+PASS PDP zoom viewer opens @390
+PASS sticky add-to-cart appears @390
+FAIL Judge.me review widget renders @390
+PASS cart drawer opens with item and offer reminder @390 — {"open":true,"items":1,"reminder":"Add 2 more Original Package items and the lowest-priced is free. Shop originals"}
+PASS drawer quantity change re-renders reminder @390 — {"qty":"2","reminder":"Add 1 more Original Package item and the lowest-priced is free. Shop originals"}
+PASS checkout handoff @390 — https://al-sultancosmetics.com/checkouts/cn/…/en-lb
+PASS home hero + ticker offer, no countdown @1350 — {"hero":true,"ticker":"sultanTickerScroll, alsTickerIn","offer":true,"countdown":0,"rails":0,"carousels":40,"newsletter":true,"wa":true}
+PASS home carousels present, no drift (mouse) @1350 — 40 carousel nodes, 0 drift rails
+PASS newsletter form @1350
+PASS WhatsApp widget @1350
+PASS rail card links to a product @1350 — /products/kayali-vanille-28-o
+PASS desktop nav links @1350
+PASS predictive search results @1350 — 21 results
+PASS Original Package: cards, offer card, filter, sort @1350 — {"cards":16,"card":true,"filter":true,"sort":true,"more":true}
+PASS sort by price ascending @1350 — 6,6,6,6,6
+PASS Refill card unchanged @1350
+PASS PDP variant switch changes variant @1350 — 3 sizes, 42316102271074 -> 42316102238306
+PASS refill PDP keeps Refill note @1350
+FAIL original PDP: no Default Title, offer note, review badge @1350 — {"picker":false,"dt":false,"note":true,"badge":false}
+PASS PDP zoom viewer opens @1350
+FAIL Judge.me review widget renders @1350
+INCONCLUSIVE cart drawer opens with item and offer reminder @1350 — Shopify HTTP 429 on /cart/add; {"open":false,"items":0}
+INCONCLUSIVE drawer quantity change re-renders reminder @1350 — Shopify HTTP 429 on /cart/add; {}
+NOTE checkout click @1350: locator.click: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for locator('cart-drawer [name=checkout]:visible').fi
+INCONCLUSIVE checkout handoff @1350 — Shopify HTTP 429 on /cart/add; https://al-sultancosmetics.com/products/sauvage-o
+NOTE bot check on /cart, waited
+PASS no horizontal overflow / — 320–1350
+NOTE bot check on /collections/original-package, waited
+PASS no horizontal overflow /collections/original-package — 320–1350
+PASS no horizontal overflow /products/sauvage-o — 320–1350
+PASS no horizontal overflow /products/musk-al-tahara — 320–1350
+PASS no horizontal overflow /pages/about-us — 320–1350
+PASS no horizontal overflow /cart — 320–1350
+PASS no page errors @390
+PASS no page errors @1350
+
+39/49 passed

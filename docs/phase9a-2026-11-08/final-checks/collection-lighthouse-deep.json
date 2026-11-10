@@ -1,0 +1,366 @@
+[
+ {
+  "path": "/collections/original-package",
+  "env": "A_live",
+  "run": 0,
+  "perf": 0.38,
+  "fcp": 2303,
+  "lcp": 6025,
+  "si": 8151,
+  "tbt": 8923,
+  "cls": 0,
+  "phases": {
+   "TTFB": 812,
+   "Load Delay": 1188,
+   "Load Time": 1822,
+   "Render Delay": 2203
+  },
+  "node": {
+   "rect": {
+    "top": 117,
+    "bottom": 517,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 400
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 976,
+   "end": 1868,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 251,
+  "totalKB": 2708,
+  "nReq": 241,
+  "rb": [
+   "style.css",
+   "component-search.css",
+   "base.css",
+   "als-product-cards.css",
+   "als-boutique.css",
+   "quantity-popover.css"
+  ],
+  "bench": 887
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "B_dev",
+  "run": 0,
+  "perf": 0.33,
+  "fcp": 2791,
+  "lcp": 6988,
+  "si": 10534,
+  "tbt": 8191,
+  "cls": 0,
+  "phases": {
+   "TTFB": 1669,
+   "Load Delay": 1733,
+   "Load Time": 1831,
+   "Render Delay": 1755
+  },
+  "node": {
+   "rect": {
+    "top": 329,
+    "bottom": 677,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 347
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 2152,
+   "end": 3312,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 746,
+  "totalKB": 2729,
+  "nReq": 206,
+  "rb": [
+   "style.css",
+   "component-slideshow.css",
+   "als-mobile-motion.css",
+   "component-cart-drawer.css"
+  ],
+  "bench": 798
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "B_dev",
+  "run": 1,
+  "perf": 0.32,
+  "fcp": 2611,
+  "lcp": 9594,
+  "si": 10212,
+  "tbt": 8465,
+  "cls": 0.033,
+  "phases": {
+   "TTFB": 793,
+   "Load Delay": 2401,
+   "Load Time": 1494,
+   "Render Delay": 4906
+  },
+  "node": {
+   "rect": {
+    "top": 329,
+    "bottom": 677,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 347
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 1438,
+   "end": 2113,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 499,
+  "totalKB": 3235,
+  "nReq": 247,
+  "rb": [
+   "style.css",
+   "component-card.css",
+   "component-cart-drawer.css",
+   "als-mobile-motion.css"
+  ],
+  "bench": 1035
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "A_live",
+  "run": 1,
+  "perf": 0.3,
+  "fcp": 3229,
+  "lcp": 11438,
+  "si": 10425,
+  "tbt": 10942,
+  "cls": 0,
+  "phases": {
+   "TTFB": 1151,
+   "Load Delay": 514,
+   "Load Time": 4945,
+   "Render Delay": 4829
+  },
+  "node": {
+   "rect": {
+    "top": 117,
+    "bottom": 517,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 400
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 669,
+   "end": 2664,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 262,
+  "totalKB": 2611,
+  "nReq": 213,
+  "rb": [
+   "style.css",
+   "base.css",
+   "cart-premium.css",
+   "section-header.css",
+   "als-mobile-motion.css"
+  ],
+  "bench": 1453
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "A_live",
+  "run": 2,
+  "perf": 0.47,
+  "fcp": 2958,
+  "lcp": 3477,
+  "si": 10355,
+  "tbt": 5038,
+  "cls": 0.023,
+  "phases": {
+   "TTFB": 1551,
+   "Load Delay": 125,
+   "Load Time": 1068,
+   "Render Delay": 733
+  },
+  "node": {
+   "rect": {
+    "top": 117,
+    "bottom": 517,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 400
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 1956,
+   "end": 3203,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 1311,
+  "totalKB": 2117,
+  "nReq": 189,
+  "rb": [
+   "style.css",
+   "component-menu-drawer.css",
+   "quantity-popover.css"
+  ],
+  "bench": 1204
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "B_dev",
+  "run": 2,
+  "perf": 0.36,
+  "fcp": 2617,
+  "lcp": 5690,
+  "si": 9993,
+  "tbt": 10650,
+  "cls": 0.033,
+  "phases": {
+   "TTFB": 740,
+   "Load Delay": 761,
+   "Load Time": 908,
+   "Render Delay": 3281
+  },
+  "node": {
+   "rect": {
+    "top": 329,
+    "bottom": 677,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 347
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 1124,
+   "end": 1809,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 468,
+  "totalKB": 3183,
+  "nReq": 231,
+  "rb": [
+   "style.css",
+   "component-slider.css",
+   "component-price.css",
+   "als-mobile-motion.css"
+  ],
+  "bench": 706
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "B_dev",
+  "run": 3,
+  "perf": 0.29,
+  "fcp": 4322,
+  "lcp": 6295,
+  "si": 15872,
+  "tbt": 5008,
+  "cls": 0,
+  "phases": {
+   "TTFB": 2735,
+   "Load Delay": 0,
+   "Load Time": 2904,
+   "Render Delay": 656
+  },
+  "node": {
+   "rect": {
+    "top": 329,
+    "bottom": 677,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 347
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 1545,
+   "end": 7472,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 711,
+  "totalKB": 2379,
+  "nReq": 177,
+  "rb": [
+   "style.css",
+   "component-slideshow.css",
+   "component-cart-drawer.css",
+   "als-mobile-motion.css"
+  ],
+  "bench": 803
+ },
+ {
+  "path": "/collections/original-package",
+  "env": "A_live",
+  "run": 3,
+  "perf": 0.44,
+  "fcp": 2805,
+  "lcp": 3810,
+  "si": 17283,
+  "tbt": 5817,
+  "cls": 0.025,
+  "phases": {
+   "TTFB": 3411,
+   "Load Delay": 0,
+   "Load Time": 0,
+   "Render Delay": 399
+  },
+  "node": {
+   "rect": {
+    "top": 117,
+    "bottom": 517,
+    "left": 0,
+    "right": 412,
+    "width": 412,
+    "height": 400
+   },
+   "snippet": "<img src=\"https://al-sultancosmetics.com/cdn/shop/files/Artboard_9.png?v=1773065444&amp;…\" alt=\"\" srcset=\"//al-sultancosmetics.com/cdn/shop/files/OG_Packaging_j"
+  },
+  "img": {
+   "url": "v=1773065444&width=750",
+   "start": 3949,
+   "end": 5761,
+   "kb": 106,
+   "prio": "High"
+  },
+  "docTTFB": 2660,
+  "totalKB": 1488,
+  "nReq": 155,
+  "rb": [
+   "style.css",
+   "section-header.css",
+   "cart-premium.css",
+   "als-boutique.css",
+   "base.css",
+   "als-product-cards.css"
+  ],
+  "bench": 697
+ }
+]

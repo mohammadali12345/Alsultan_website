@@ -1,0 +1,1256 @@
+[
+ {
+  "path": "/blogs/news",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 500,
+   "robots": ""
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/collections/100-ml",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "631"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "631"
+  }
+ },
+ {
+  "path": "/collections/30-ml",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "632"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "632"
+  }
+ },
+ {
+  "path": "/collections/50-ml",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "631"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "631"
+  }
+ },
+ {
+  "path": "/collections/afnan",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "36"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "36"
+  }
+ },
+ {
+  "path": "/collections/ajmal",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "11"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "11"
+  }
+ },
+ {
+  "path": "/collections/al-hambra",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "40"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "40"
+  }
+ },
+ {
+  "path": "/collections/all",
+  "inSitemap": false,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2659"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2659"
+  }
+ },
+ {
+  "path": "/collections/armaf",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "37"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "37"
+  }
+ },
+ {
+  "path": "/collections/assaf",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "78"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "78"
+  }
+ },
+ {
+  "path": "/collections/baccarat",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "3"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "3"
+  }
+ },
+ {
+  "path": "/collections/bath-and-body",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "75"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "75"
+  }
+ },
+ {
+  "path": "/collections/best-items-sellers",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "7"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "7"
+  }
+ },
+ {
+  "path": "/collections/body-cream",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "8"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "8"
+  }
+ },
+ {
+  "path": "/collections/body-lotion",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "14"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "14"
+  }
+ },
+ {
+  "path": "/collections/body-splash",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "52"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "52"
+  }
+ },
+ {
+  "path": "/collections/burberry",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "5"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "5"
+  }
+ },
+ {
+  "path": "/collections/cartier",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2"
+  }
+ },
+ {
+  "path": "/collections/chloe",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "3"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "3"
+  }
+ },
+ {
+  "path": "/collections/creed",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "14"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "14"
+  }
+ },
+ {
+  "path": "/collections/d-g",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "6"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "6"
+  }
+ },
+ {
+  "path": "/collections/dior",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "1"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "1"
+  }
+ },
+ {
+  "path": "/collections/diptyque",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2"
+  }
+ },
+ {
+  "path": "/collections/don",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "5"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "5"
+  }
+ },
+ {
+  "path": "/collections/elezz-for-oud",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "6"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "6"
+  }
+ },
+ {
+  "path": "/collections/featured",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/collections/french-avenue",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "7"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "7"
+  }
+ },
+ {
+  "path": "/collections/gift-set",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "99"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "99"
+  }
+ },
+ {
+  "path": "/collections/giorgio-armani",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2"
+  }
+ },
+ {
+  "path": "/collections/gissah",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "7"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "7"
+  }
+ },
+ {
+  "path": "/collections/givenchy",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "7"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "7"
+  }
+ },
+ {
+  "path": "/collections/guerlain",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "23"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "23"
+  }
+ },
+ {
+  "path": "/collections/hugo-boss",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2"
+  }
+ },
+ {
+  "path": "/collections/ibraq",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "61"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "61"
+  }
+ },
+ {
+  "path": "/collections/kayali",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "13"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "13"
+  }
+ },
+ {
+  "path": "/collections/khan-elsabon",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "12"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "12"
+  }
+ },
+ {
+  "path": "/collections/kids",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "50"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "50"
+  }
+ },
+ {
+  "path": "/collections/kilian",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "11"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "11"
+  }
+ },
+ {
+  "path": "/collections/lancome",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "11"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "11"
+  }
+ },
+ {
+  "path": "/collections/lattafa",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "75"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "75"
+  }
+ },
+ {
+  "path": "/collections/lavern",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "49"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "49"
+  }
+ },
+ {
+  "path": "/collections/laverne-assaf",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "90"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "90"
+  }
+ },
+ {
+  "path": "/collections/mandatory-fees",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/collections/marc-jacobs",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "3"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "3"
+  }
+ },
+ {
+  "path": "/collections/men",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "519"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "519"
+  }
+ },
+ {
+  "path": "/collections/montblanc",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "2"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "2"
+  }
+ },
+ {
+  "path": "/collections/musk-collection",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "14"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "14"
+  }
+ },
+ {
+  "path": "/collections/new_lavern_assaf",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "33"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "33"
+  }
+ },
+ {
+  "path": "/collections/noor-stars",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "3"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "3"
+  }
+ },
+ {
+  "path": "/collections/offer-gift-sets",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "9"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "9"
+  }
+ },
+ {
+  "path": "/collections/original-package",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "1167"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "1167"
+  }
+ },
+ {
+  "path": "/collections/original-package/lattafa",
+  "inSitemap": false,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "1167"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906",
+   "count": "1167"
+  }
+ },
+ {
+  "path": "/collections/oud-perfume-refill",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "58"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "58"
+  }
+ },
+ {
+  "path": "/collections/penhaligons",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "17"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "17"
+  }
+ },
+ {
+  "path": "/collections/qasida",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "8"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "8"
+  }
+ },
+ {
+  "path": "/collections/qasida/qasida",
+  "inSitemap": false,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "8"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906",
+   "count": "8"
+  }
+ },
+ {
+  "path": "/collections/rasasi",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "12"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "12"
+  }
+ },
+ {
+  "path": "/collections/rayhan",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "18"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "18"
+  }
+ },
+ {
+  "path": "/collections/reef",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "9"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "9"
+  }
+ },
+ {
+  "path": "/collections/refill-bottles",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "632"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "632"
+  }
+ },
+ {
+  "path": "/collections/summer-feel-fresh",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "22"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "22"
+  }
+ },
+ {
+  "path": "/collections/summer-feel-fresh/summer",
+  "inSitemap": false,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "22"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906",
+   "count": "22"
+  }
+ },
+ {
+  "path": "/collections/swiss-arabian",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "18"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "18"
+  }
+ },
+ {
+  "path": "/collections/tubees",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "39"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "39"
+  }
+ },
+ {
+  "path": "/collections/victorias-secret",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "3"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "3"
+  }
+ },
+ {
+  "path": "/collections/virde",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "7"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "7"
+  }
+ },
+ {
+  "path": "/collections/women",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "693"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "693"
+  }
+ },
+ {
+  "path": "/collections/ysl",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218",
+   "count": "4"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906",
+   "count": "4"
+  }
+ },
+ {
+  "path": "/pages/about",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/about-us",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/contact",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/contact-us",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/create-your-own-perfume",
+  "inSitemap": true,
+  "inNav": true,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/search-results-page",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ },
+ {
+  "path": "/pages/valentine-landing-page",
+  "inSitemap": true,
+  "inNav": false,
+  "dev": {
+   "status": 200,
+   "robots": "",
+   "theme": "167070597218"
+  },
+  "live": {
+   "status": 200,
+   "robots": "noindex, follow",
+   "theme": "143709175906"
+  }
+ }
+]
