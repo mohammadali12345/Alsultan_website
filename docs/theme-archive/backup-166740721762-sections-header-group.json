@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-4",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "custom_liquid_6PbwcG": {
+      "type": "custom-liquid",
+      "name": "sultan-moving-announcement.liquid",
+      "settings": {
+        "custom_liquid": "<link rel=\"stylesheet\" href=\"{{ 'section-header.css' | asset_url }}\" media=\"all\">\n\n<div class=\"sultan-ticker\" role=\"region\" aria-label=\"Store announcements\">\n\n  <div class=\"sultan-ticker__track\">\n\n    <!-- FIRST GROUP -->\n    <div class=\"sultan-ticker__group\">\n\n      <!-- OFFER + COUNTDOWN -->\n      <span class=\"sultan-ticker__item\">\n        BUY 2 GET 1 FREE — ORIGINAL PACKAGE —\n        <span class=\"sultan-countdown__time\">\n          05D 00H 00M 00S\n        </span>\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- REFILL PAIR OFFER -->\n      <a class=\"sultan-ticker__item als-ticker__promo\" href=\"/collections/refill-bottles\">\n        BUY ANY 2 REFILL BOTTLES &amp; SAVE $2 &mdash; MIX ANY SIZE, ANY FRAGRANCE\n      </a>\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- DELIVERY -->\n      <span class=\"sultan-ticker__item\">\n        DELIVERY ALL AROUND LEBANON\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- OFFER + COUNTDOWN -->\n      <span class=\"sultan-ticker__item\">\n        BUY 2 GET 1 FREE — ORIGINAL PACKAGE —\n        <span class=\"sultan-countdown__time\">\n          05D 00H 00M 00S\n        </span>\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- REFILL PAIR OFFER -->\n      <a class=\"sultan-ticker__item als-ticker__promo\" href=\"/collections/refill-bottles\">\n        BUY ANY 2 REFILL BOTTLES &amp; SAVE $2 &mdash; MIX ANY SIZE, ANY FRAGRANCE\n      </a>\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- DELIVERY -->\n      <span class=\"sultan-ticker__item\">\n        DELIVERY ALL AROUND LEBANON\n      </span>\n\n    </div>\n\n\n    <!-- DUPLICATE GROUP FOR SEAMLESS LOOP -->\n    <div class=\"sultan-ticker__group\" aria-hidden=\"true\">\n\n      <!-- OFFER + COUNTDOWN -->\n      <span class=\"sultan-ticker__item\">\n        BUY 2 GET 1 FREE — ORIGINAL PACKAGE —\n        <span class=\"sultan-countdown__time\">\n          05D 00H 00M 00S\n        </span>\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- REFILL PAIR OFFER -->\n      <a class=\"sultan-ticker__item als-ticker__promo\" href=\"/collections/refill-bottles\" tabindex=\"-1\">\n        BUY ANY 2 REFILL BOTTLES &amp; SAVE $2 &mdash; MIX ANY SIZE, ANY FRAGRANCE\n      </a>\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- DELIVERY -->\n      <span class=\"sultan-ticker__item\">\n        DELIVERY ALL AROUND LEBANON\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- OFFER + COUNTDOWN -->\n      <span class=\"sultan-ticker__item\">\n        BUY 2 GET 1 FREE — ORIGINAL PACKAGE —\n        <span class=\"sultan-countdown__time\">\n          05D 00H 00M 00S\n        </span>\n      </span>\n\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- REFILL PAIR OFFER -->\n      <a class=\"sultan-ticker__item als-ticker__promo\" href=\"/collections/refill-bottles\" tabindex=\"-1\">\n        BUY ANY 2 REFILL BOTTLES &amp; SAVE $2 &mdash; MIX ANY SIZE, ANY FRAGRANCE\n      </a>\n      <span class=\"sultan-ticker__separator\" aria-hidden=\"true\"></span>\n\n      <!-- DELIVERY -->\n      <span class=\"sultan-ticker__item\">\n        DELIVERY ALL AROUND LEBANON\n      </span>\n\n    </div>\n\n  </div>\n\n</div>\n\n\n<script>\n(function () {\n\n  /* ==========================================\n     SULTAN COSMETICS\n     REPEATING 5-DAY COUNTDOWN\n     ========================================== */\n\n  const SECOND = 1000;\n  const MINUTE = 60 * SECOND;\n  const HOUR   = 60 * MINUTE;\n  const DAY    = 24 * HOUR;\n\n  // Countdown length\n  const cycleDuration = 5 * DAY;\n\n  /*\n    Starting reference point.\n    This makes every customer see the SAME timer.\n\n    Lebanon time: UTC+3\n  */\n  const cycleStart =\n    new Date('2026-09-28T00:00:00+03:00').getTime();\n\n\n  function updateSultanCountdown() {\n\n    const now = Date.now();\n\n    /*\n      Calculate how much time has passed\n      since our original starting point.\n    */\n    const elapsed = now - cycleStart;\n\n    /*\n      Find where we currently are\n      inside the repeating 5-day cycle.\n    */\n    const positionInCycle =\n      ((elapsed % cycleDuration) + cycleDuration)\n      % cycleDuration;\n\n    /*\n      Calculate remaining time.\n\n      When the 5 days finish,\n      this automatically starts again.\n    */\n    let remaining =\n      cycleDuration - positionInCycle;\n\n\n    /* DAYS */\n    const days = Math.floor(\n      remaining / DAY\n    );\n\n\n    /* HOURS */\n    const hours = Math.floor(\n      (remaining % DAY) / HOUR\n    );\n\n\n    /* MINUTES */\n    const minutes = Math.floor(\n      (remaining % HOUR) / MINUTE\n    );\n\n\n    /* SECONDS */\n    const seconds = Math.floor(\n      (remaining % MINUTE) / SECOND\n    );\n\n\n    /*\n      Example:\n      04D 12H 35M 09S\n    */\n    const formatted =\n      String(days).padStart(2, '0') + 'D ' +\n      String(hours).padStart(2, '0') + 'H ' +\n      String(minutes).padStart(2, '0') + 'M ' +\n      String(seconds).padStart(2, '0') + 'S';\n\n\n    /*\n      Update ALL countdowns inside\n      both ticker groups.\n    */\n    document\n      .querySelectorAll('.sultan-countdown__time')\n      .forEach(function(timer) {\n\n        timer.textContent = formatted;\n\n      });\n\n  }\n\n\n  // Run immediately\n  updateSultanCountdown();\n\n\n  // Update every second\n  setInterval(\n    updateSultanCountdown,\n    1000\n  );\n\n})();\n</script>",
+        "color_scheme": "scheme-4",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "header": {
+      "type": "header",
+      "custom_css": [
+        "span {font-weight: 530;}",
+        ".menu-drawer__account {display: none !important;}"
+      ],
+      "settings": {
+        "logo_position": "middle-center",
+        "mobile_logo_position": "center",
+        "menu": "menu2",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": false,
+        "margin_bottom": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "custom_liquid_6PbwcG",
+    "header"
+  ]
+}
