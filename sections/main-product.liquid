@@ -192,6 +192,7 @@
                 {%- elsif als_is_original -%}
                   {%- render 'als-trio-offer', variant: 'note' -%}
                 {%- endif -%}
+                {%- render 'als-black-friday', context: 'product', product: product -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>

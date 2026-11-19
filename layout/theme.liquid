@@ -130,6 +130,7 @@
     {%- endif -%}
 
     {{ content_for_header }}
+    {%- render 'als-black-friday', context: 'head' -%}
 
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
@@ -522,5 +523,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- render 'als-black-friday', context: 'body' -%}
   </body>
 </html>

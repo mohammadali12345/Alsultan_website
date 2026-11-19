@@ -1,0 +1,471 @@
+{%- comment -%}
+  Black Friday 2026: "The Noir Accord".
+  The three offers are presented as the notes of a fragrance: Top (Original Package),
+  Heart (Arabian Perfumes) and Base (Refills). Each vial is filled to its discount.
+
+  Contexts:
+    head        Inline gate. It decides on the visitor's clock, against fixed
+                Lebanon-time instants, whether the campaign is on. It then adds
+                html.als-bf-on and loads the CSS and JS. Pages may be cached, so
+                the server's 'now' is not trusted for the exact switch.
+    body        Inert <template> holding the seal and the accord dialog.
+    product     Note under the price. Needs `product`.
+    collection  Banner on the three campaign collections. Needs `collection`.
+    cart        One line above the cart totals.
+
+  Nothing ships on the published theme unless "Discounts are configured and
+  verified" is on and the date window is close. Other themes (dev, previews) ship
+  the markup so it can be reviewed with ?als_bf=preview. It stays hidden
+  without that.
+{%- endcomment -%}
+{%- liquid
+  assign bf_role = theme.role | default: 'main'
+  assign bf_start = settings.als_bf_start | date: '%s' | plus: 0
+  assign bf_end = settings.als_bf_end | date: '%s' | plus: 0
+  assign bf_now = 'now' | date: '%s' | plus: 0
+  assign bf_open = bf_start | minus: 86400
+  assign bf_close = bf_end | plus: 86400
+  assign bf_ship = false
+  if bf_role != 'main'
+    assign bf_ship = true
+  elsif settings.als_bf_enabled and bf_now >= bf_open and bf_now <= bf_close
+    assign bf_ship = true
+  endif
+  if bf_start == 0 or bf_end == 0
+    assign bf_ship = false
+  endif
+-%}
+{%- if bf_ship -%}
+  {%- liquid
+    assign bf_o = collections[settings.als_bf_original_handle]
+    assign bf_a = blank
+    if settings.als_bf_arabian_handle != blank
+      assign bf_a = collections[settings.als_bf_arabian_handle]
+    endif
+    assign bf_r = collections[settings.als_bf_refill_handle]
+    assign bf_preview = false
+    if bf_role != 'main'
+      assign bf_preview = true
+    endif
+    assign bf_brands = settings.als_bf_arabian_brands | remove: ' ' | split: ','
+    assign bf_refill_pages = settings.als_bf_refill_pages | remove: ' ' | split: ','
+    assign bf_last = bf_end | minus: 1 | date: '%-d %B'
+    assign bf_range = bf_start | date: '%-d' | append: '–' | append: bf_last
+    assign bf_prefix = settings.als_bf_discount_prefix | default: 'Black Friday'
+    assign bf_op = settings.als_bf_original_pct | default: 45
+    assign bf_ap = settings.als_bf_arabian_pct | default: 20
+    assign bf_rp = settings.als_bf_refill_pct | default: 10
+    assign bf_max = bf_op
+    if bf_ap > bf_max
+      assign bf_max = bf_ap
+    endif
+    if bf_rp > bf_max
+      assign bf_max = bf_rp
+    endif
+  -%}
+  {%- case context -%}
+    {%- when 'head' -%}
+      <style>
+        .als-bf-ctx{display:none}
+        html.als-bf-on .als-bf-ctx{display:flex}
+        html.als-bf-on.als-bf-quiet .als-offer,html.als-bf-on.als-bf-quiet .als-cart-offers,html.als-bf-on.als-bf-quiet .als-cart-empty,html.als-bf-on.als-bf-quiet .als-ticker__promo,html.als-bf-on.als-bf-quiet .als-ticker__promo+.sultan-ticker__separator{display:none!important}
+        .als-bf-tag{gap:14px;align-items:center;margin:14px 0 4px;padding:12px 16px 12px 14px;background:#0e0608;color:#f3e7cf;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(229,184,78,.28)}
+        .als-bf-tag__text{display:flex;flex-direction:column;gap:2px;min-width:0;font-family:var(--als-font-body,'Jost',sans-serif);font-size:13px;line-height:1.4;letter-spacing:.02em}
+        .als-bf-tag__k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#e5b84e}
+        .als-bf-tag__v{font-family:var(--als-font-display,'Cormorant Garamond',serif);font-size:20px;line-height:1.15;color:#fff7e8}
+        .als-bf-tag__v em{font-style:italic;color:#e5b84e}
+        .als-bf-tag__m{color:rgba(243,231,207,.72);font-size:12px}
+        .als-bf-vial{position:relative;flex:none;width:12px;height:38px;border-radius:6px 6px 4px 4px;box-shadow:inset 0 0 0 1px rgba(229,184,78,.55);overflow:hidden;background:rgba(255,255,255,.04)}
+        .als-bf-vial::after{content:"";position:absolute;inset:auto 0 0;height:100%;background:linear-gradient(180deg,#f4d48a,#c8952a 60%,#9a6a14);transform-origin:50% 100%;transform:scaleY(var(--lvl,.4))}
+        .als-bfc{width:100%;justify-content:center;box-sizing:border-box;padding:0 max(16px,env(safe-area-inset-left,0px));margin:6px auto 26px}
+        .als-bfc__box{position:relative;box-sizing:border-box;width:100%;max-width:1180px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pct copy vial";align-items:center;column-gap:44px;padding:38px 52px;color:#f3e7cf;border-radius:3px;overflow:hidden;isolation:isolate;
+          background:repeating-linear-gradient(135deg,rgba(229,184,78,.04) 0 1px,transparent 1px 10px),radial-gradient(120% 150% at 0% 0%,#3d1621 0%,#170a0e 46%,#0b0506 100%);
+          box-shadow:0 34px 60px -40px rgba(14,6,8,.6),inset 0 0 0 1px rgba(229,184,78,.34),inset 0 0 0 8px #0e0608,inset 0 0 0 9px rgba(229,184,78,.16);
+          animation:als-bfc-rise .9s cubic-bezier(.2,.8,.2,1) both}
+        .als-bfc__box::before{content:"";position:absolute;inset:-40% auto -40% -30%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,232,178,.10),transparent);transform:skewX(-14deg);animation:als-bfc-sheen 2.6s .5s cubic-bezier(.2,.8,.2,1) both;pointer-events:none;z-index:-1}
+        .als-bfc__c{position:absolute;width:22px;height:22px;border:0 solid rgba(229,184,78,.75)}
+        .als-bfc__c--tl{top:16px;left:16px;border-top-width:1px;border-left-width:1px}.als-bfc__c--tr{top:16px;right:16px;border-top-width:1px;border-right-width:1px}
+        .als-bfc__c--bl{bottom:16px;left:16px;border-bottom-width:1px;border-left-width:1px}.als-bfc__c--br{bottom:16px;right:16px;border-bottom-width:1px;border-right-width:1px}
+        .als-bfc__pct{grid-area:pct;display:flex;align-items:flex-start;gap:6px;line-height:.78}
+        .als-bfc__num{font:300 clamp(92px,10vw,138px)/.78 var(--als-font-display,'Cormorant Garamond',Georgia,serif);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;letter-spacing:-.045em;color:#e5b84e;background:linear-gradient(180deg,#fdebb8 0%,#e8bd55 46%,#a5741a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+        .als-bfc__unit{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:.35em}
+        .als-bfc__sym{font:300 46px/.8 var(--als-font-display,'Cormorant Garamond',Georgia,serif);color:#e5b84e}
+        .als-bfc__off{font:500 11px/1 var(--als-font-body,'Jost',sans-serif);letter-spacing:.34em;color:#f3e7cf}
+        .als-bfc__copy{grid-area:copy;min-width:0;display:flex;flex-direction:column;gap:10px;font-family:var(--als-font-body,'Jost',sans-serif)}
+        .als-bfc__eyebrow{margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#e5b84e}
+        .als-bfc__eyebrow span+span::before{content:"·";margin-right:10px;color:rgba(229,184,78,.6)}
+        .als-bfc__title{margin:0;font:400 clamp(30px,3.4vw,44px)/1.04 var(--als-font-display,'Cormorant Garamond',Georgia,serif);color:#fff7e8;letter-spacing:.005em;text-wrap:balance}
+        .als-bfc__title em{font-style:italic;color:#e5b84e}
+        .als-bfc__line{margin:0;max-width:52ch;font-size:14px;font-weight:300;line-height:1.6;letter-spacing:.02em;color:rgba(243,231,207,.82)}
+        .als-bfc__meta{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,231,207,.62)}
+        .als-bfc__open{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(229,184,78,.6);color:#f3e7cf;font:500 10.5px/1 var(--als-font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .25s ease}
+        .als-bfc__open:hover,.als-bfc__open:focus-visible{background:rgba(229,184,78,.14);outline:none}.als-bfc__open:focus-visible{box-shadow:inset 0 0 0 1px #e5b84e,0 0 0 2px #e5b84e}
+        .als-bfc__vial{grid-area:vial;position:relative;width:26px;height:118px;margin-top:10px;border-radius:12px 12px 8px 8px;box-shadow:inset 0 0 0 1px rgba(229,184,78,.65);background:rgba(255,255,255,.035)}
+        .als-bfc__vial::before{content:"";position:absolute;top:-11px;left:50%;width:12px;height:9px;margin-left:-6px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#f2d48a,#a8771b)}
+        .als-bfc__fill{position:absolute;inset:3px;overflow:hidden;border-radius:9px 9px 5px 5px}
+        .als-bfc__fill::after{content:"";position:absolute;inset:auto 0 0;height:100%;background:linear-gradient(180deg,#fbe3a6 0,#e5b84e 2px,#c8952a 55%,#8f600e);transform-origin:50% 100%;transform:scaleY(var(--lvl,.45));animation:als-bfc-fill 1.6s .35s cubic-bezier(.2,.8,.2,1) both}
+        .als-bfc__ticks{position:absolute;inset:14px -9px 10px auto;width:6px;background:repeating-linear-gradient(180deg,rgba(229,184,78,.55) 0 1px,transparent 1px 10%)}
+        @keyframes als-bfc-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        @keyframes als-bfc-sheen{from{left:-30%}to{left:130%}}
+        @keyframes als-bfc-fill{from{transform:scaleY(0)}}
+        @media (max-width:749px){
+          .als-bfc{margin:2px auto 18px}
+          .als-bfc__box{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"eye eye vial" "pct title vial" "pct line line" "meta meta meta" "btn btn btn";column-gap:16px;row-gap:8px;align-items:center;padding:24px 22px 22px}
+          .als-bfc__copy{display:contents}
+          .als-bfc__eyebrow{grid-area:eye;font-size:9.5px;letter-spacing:.24em}
+          .als-bfc__title{grid-area:title;font-size:26px;align-self:end}
+          .als-bfc__line{grid-area:line;font-size:13px;line-height:1.5;align-self:start}
+          .als-bfc__meta{grid-area:meta;margin-top:6px;font-size:9.5px;letter-spacing:.12em;gap:4px 12px}
+          .als-bfc__copy>div{grid-area:btn;margin-top:6px}
+          .als-bfc__pct{grid-area:pct;align-self:center;gap:3px}
+          .als-bfc__num{font-size:68px}.als-bfc__sym{font-size:24px}.als-bfc__unit{gap:6px}.als-bfc__off{font-size:9px;letter-spacing:.26em}
+          .als-bfc__vial{grid-area:vial;align-self:start;height:52px;width:14px;margin:8px 4px 0 0;border-radius:7px 7px 5px 5px}
+          .als-bfc__vial::before{top:-7px;width:8px;height:6px;margin-left:-4px}
+          .als-bfc__fill{inset:2px;border-radius:5px 5px 3px 3px}
+          .als-bfc__ticks{display:none}
+          .als-bfc__c{width:14px;height:14px}.als-bfc__c--tl,.als-bfc__c--tr{top:10px}.als-bfc__c--bl,.als-bfc__c--br{bottom:10px}.als-bfc__c--tl,.als-bfc__c--bl{left:10px}.als-bfc__c--tr,.als-bfc__c--br{right:10px}
+          .als-bfc__open{min-height:44px;padding:0 18px}
+        }
+        @media (prefers-reduced-motion:reduce){.als-bfc__box,.als-bfc__box::before,.als-bfc__fill::after{animation:none}.als-bfc__box::before{display:none}}
+        .als-bf-cartline{gap:12px;align-items:center;margin:0 0 12px;padding:11px 14px;border-radius:10px;background:#0e0608;color:#f3e7cf;font:400 12.5px/1.45 var(--als-font-body,'Jost',sans-serif);letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(229,184,78,.25)}
+        .als-bf-cartline .als-bf-vial{height:30px;width:10px}
+        .als-bf-cartline b{font-weight:500;color:#e5b84e;letter-spacing:.2em;text-transform:uppercase;font-size:10px;margin-right:6px}
+        .als-bf-cartline strong{font-weight:500;color:#fff7e8}
+      </style>
+      <script>
+        (function () {
+          try {
+            var C = {
+              s: {{ bf_start | times: 1000 }},
+              e: {{ bf_end | times: 1000 }},
+              on: {{ settings.als_bf_enabled | json }},
+              role: {{ bf_role | json }},
+              quiet: {{ settings.als_bf_hide_regular | json }},
+              css: {{ 'als-black-friday.css' | asset_url | json }},
+              js: {{ 'als-black-friday.js' | asset_url | json }}
+            };
+            var role = (window.Shopify && Shopify.theme && Shopify.theme.role) || C.role;
+            var now = Date.now(), mode = '', ss = window.sessionStorage;
+            if (role !== 'main') {
+              var q = location.search, m;
+              if ((m = q.match(/[?&]als_bf=(preview|sim|off)/))) {
+                if (m[1] === 'off') { ss.removeItem('als_bf_mode'); ss.removeItem('als_bf_now'); }
+                else ss.setItem('als_bf_mode', m[1]);
+              }
+              if ((m = q.match(/[?&]als_bf_now=([^&]+)/))) ss.setItem('als_bf_now', decodeURIComponent(m[1]));
+              mode = ss.getItem('als_bf_mode') || '';
+              var sim = Date.parse(ss.getItem('als_bf_now') || '');
+              if (mode === 'sim' && sim) now = sim;
+            }
+            var inWindow = now >= C.s && now < C.e;
+            var active = (role === 'main' ? C.on : (mode === 'sim' || (mode === '' && C.on))) && inWindow;
+            if (mode === 'preview') active = true;
+            var BF = window.alsBF = { active: active, start: C.s, end: C.e, now: now, clockOffset: now - Date.now(), preview: role !== 'main' && !!mode };
+            var on = function () {
+              BF.active = true;
+              var h = document.documentElement;
+              h.classList.add('als-bf-on');
+              if (C.quiet) h.classList.add('als-bf-quiet');
+              var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C.css; document.head.appendChild(l);
+              var s = document.createElement('script'); s.src = C.js; s.defer = true; document.head.appendChild(s);
+            };
+            if (active) return on();
+            // A page left open across the start switches on by itself at the exact moment.
+            var eligible = role === 'main' ? C.on : (mode === 'sim' || (mode === '' && C.on));
+            if (eligible && now < C.s && C.s - now < 864e5) setTimeout(on, C.s - now);
+          } catch (e) {}
+        })();
+      </script>
+
+    {%- when 'body' -%}
+      <template id="als-bf-tpl">
+        <div class="als-bf" data-als-bf>
+          <button
+            class="als-bf-seal"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="als-bf-dialog"
+            aria-expanded="false"
+            data-als-bf-open
+          >
+            <span class="als-bf-seal__disc" aria-hidden="true">
+              <svg class="als-bf-seal__ring" viewBox="0 0 100 100" focusable="false">
+                <defs>
+                  <path id="als-bf-arc" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"></path>
+                </defs>
+                <text>
+                  <textPath href="#als-bf-arc" textLength="230">
+                    BLACK FRIDAY · THE NOIR ACCORD · UP TO {{ bf_max }}% ·
+                  </textPath>
+                </text>
+              </svg>
+              <span class="als-bf-seal__vials">
+                <span class="als-bf-vial" style="--lvl:{{ bf_op | divided_by: 100.0 }}"></span>
+                <span class="als-bf-vial" style="--lvl:{{ bf_ap | divided_by: 100.0 }}"></span>
+                <span class="als-bf-vial" style="--lvl:{{ bf_rp | divided_by: 100.0 }}"></span>
+              </span>
+            </span>
+            <span class="als-bf-seal__label">
+              <span class="als-bf-seal__eyebrow">Black Friday<span class="als-bf-seal__sep"> · </span><span data-als-bf-until>until Friday</span></span>
+              <span class="als-bf-seal__line als-bf-seal__line--long">Three offers, up to <em>{{ bf_max }}%</em> off</span>
+              <span class="als-bf-seal__line als-bf-seal__line--short">Up to <em>{{ bf_max }}%</em> off</span>
+            </span>
+          </button>
+        </div>
+        <dialog class="als-bf-dialog" id="als-bf-dialog" aria-labelledby="als-bf-title" aria-describedby="als-bf-lede">
+          <div class="als-bf-sheet">
+            <span class="als-bf-grip" aria-hidden="true"></span>
+            <button class="als-bf-close" type="button" data-als-bf-close aria-label="Close Black Friday offers">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <p class="als-bf-eyebrow"><span>Black Friday</span><span aria-hidden="true">·</span><span data-als-bf-range>23–27 November</span></p>
+            <h2 class="als-bf-title" id="als-bf-title" tabindex="-1">The Noir <em>Accord</em></h2>
+            <p class="als-bf-lede" id="als-bf-lede">Three notes, for five days only. {{ settings.als_bf_mechanism | escape }}</p>
+            <ol class="als-bf-notes">
+              {%- liquid
+                assign bf_rows = 'top,heart,base' | split: ','
+              -%}
+              {%- for tier in bf_rows -%}
+                {%- liquid
+                  case tier
+                    when 'top'
+                      assign c = bf_o
+                      assign pct = bf_op
+                      assign name = 'Original Package'
+                      assign label = 'Top note'
+                    when 'heart'
+                      assign c = bf_a
+                      assign pct = bf_ap
+                      assign name = 'Arabian Perfumes'
+                      assign label = 'Heart note'
+                    when 'base'
+                      assign c = bf_r
+                      assign pct = bf_rp
+                      assign name = 'Refills'
+                      assign label = 'Base note'
+                  endcase
+                  assign lvl = pct | divided_by: 100.0
+                -%}
+                <li class="als-bf-note-row" style="--i:{{ forloop.index0 }}">
+                  <a
+                    class="als-bf-note"
+                    {% if c != blank and c.url != blank %}
+                      href="{{ c.url }}"
+                    {% else %}
+                      aria-disabled="true" data-als-bf-missing="{{ tier }}"
+                    {% endif %}
+                  >
+                    <span class="als-bf-note__vial" style="--lvl:{{ lvl }}" aria-hidden="true">
+                      <span class="als-bf-note__liquid"></span>
+                    </span>
+                    <span class="als-bf-note__body">
+                      <span class="als-bf-note__tier">{{ label }}</span>
+                      <span class="als-bf-note__name">{{ name }}</span>
+                      {%- if c != blank and c.all_products_count > 0 -%}
+                        <span class="als-bf-note__meta">{{ c.all_products_count | default: 0 }} pieces</span>
+                      {%- endif -%}
+                    </span>
+                    <span class="als-bf-note__pct">
+                      <span class="als-bf-note__num">{{ pct }}<span class="als-bf-note__sign">%</span></span>
+                      <span class="als-bf-note__off">off</span>
+                    </span>
+                    <svg class="als-bf-note__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ol>
+            <div class="als-bf-foot">
+              <p class="als-bf-clock" aria-live="off">
+                <span class="als-bf-clock__k">Closes in</span>
+                <span class="als-bf-clock__v" data-als-bf-clock>5 days</span>
+              </p>
+              <p class="als-bf-when" data-als-bf-when>Friday 27 November, midnight · Beirut time</p>
+              {%- if settings.als_bf_terms != blank -%}
+                <p class="als-bf-terms">{{ settings.als_bf_terms | escape }}</p>
+              {%- endif -%}
+            </div>
+            <p class="als-bf-preview" data-als-bf-preview hidden>Preview on a development theme. Not live.</p>
+          </div>
+        </dialog>
+      </template>
+
+    {%- when 'product' -%}
+      {%- comment -%}
+        One note, for the one discount this product receives. Priority follows the
+        discounts: Original Package (45) > Arabian Perfumes (20) > Refills (10).
+        On the live theme the Arabian note follows only the Arabian discount
+        collection. Previews fall back to the brand collections so the design can
+        be reviewed before that collection exists.
+      {%- endcomment -%}
+      {%- liquid
+        assign hit = ''
+        for c in product.collections
+          if c.handle == settings.als_bf_original_handle
+            assign hit = 'o'
+            break
+          endif
+        endfor
+        assign in_refill = false
+        for c in product.collections
+          if c.handle == settings.als_bf_refill_handle
+            assign in_refill = true
+            break
+          endif
+        endfor
+        if hit == ''
+          for c in product.collections
+            if settings.als_bf_arabian_handle != blank and c.handle == settings.als_bf_arabian_handle
+              assign hit = 'a'
+              break
+            elsif settings.als_bf_arabian_handle == blank and bf_preview and in_refill == false and bf_brands contains c.handle
+              assign hit = 'a'
+              break
+            endif
+          endfor
+        endif
+        if hit == ''
+          for c in product.collections
+            if c.handle == settings.als_bf_refill_handle
+              assign hit = 'r'
+              break
+            endif
+          endfor
+        endif
+      -%}
+      {%- if hit != '' -%}
+        {%- liquid
+          case hit
+            when 'o'
+              assign pct = bf_op
+              assign name = 'Original Package'
+            when 'a'
+              assign pct = bf_ap
+              assign name = 'Arabian Perfumes'
+            when 'r'
+              assign pct = bf_rp
+              assign name = 'Refills'
+          endcase
+        -%}
+        <div class="als-bf-ctx als-bf-tag" data-als-bf-ctx="product" data-als-bf-tier="{{ hit }}">
+          <span class="als-bf-vial" style="--lvl:{{ pct | divided_by: 100.0 }}" aria-hidden="true"></span>
+          <span class="als-bf-tag__text">
+            <span class="als-bf-tag__k">Black Friday · {{ name }}</span>
+            <span class="als-bf-tag__v"><em>{{ pct }}% off</em> this piece</span>
+            <span class="als-bf-tag__m">{{ settings.als_bf_mechanism | escape }} {{ bf_range }} · Beirut time.</span>
+          </span>
+        </div>
+      {%- endif -%}
+
+    {%- when 'collection' -%}
+      {%- liquid
+        assign hit = ''
+        assign h = collection.handle
+        if h == settings.als_bf_original_handle
+          assign hit = 'o'
+        elsif settings.als_bf_arabian_handle != blank and h == settings.als_bf_arabian_handle
+          assign hit = 'a'
+        elsif bf_brands contains h
+          if settings.als_bf_arabian_handle != blank or bf_preview
+            assign hit = 'b'
+          endif
+        elsif h == settings.als_bf_refill_handle or bf_refill_pages contains h
+          assign hit = 'r'
+        endif
+        assign ctitle = collection.title | escape
+      -%}
+      {%- if hit != '' -%}
+        {%- liquid
+          case hit
+            when 'o'
+              assign pct = bf_op
+              assign tier = 'Top note'
+              assign title = 'Original <em>Package</em>'
+              assign line = 'Every original in this collection at ' | append: bf_op | append: '% off.'
+            when 'a'
+              assign pct = bf_ap
+              assign tier = 'Heart note'
+              assign title = 'Arabian <em>Perfumes</em>'
+              assign line = 'Every piece in this collection at ' | append: bf_ap | append: '% off: ten Arabian houses, from Lattafa to Ajmal.'
+            when 'b'
+              assign pct = bf_ap
+              assign tier = 'Heart note'
+              assign line = 'Eligible ' | append: ctitle | append: ' perfumes at ' | append: bf_ap | append: '% off. Each one shows the Black Friday note on its page.'
+            when 'r'
+              assign pct = bf_rp
+              assign tier = 'Base note'
+              assign title = '<em>Refills</em>'
+              assign line = 'Every refill, any size, any fragrance, at ' | append: bf_rp | append: '% off.'
+          endcase
+        -%}
+        <section class="als-bf-ctx als-bfc" data-als-bf-ctx="collection" data-als-bf-tier="{{ hit }}" aria-labelledby="als-bfc-title">
+          <div class="als-bfc__box" style="--lvl:{{ pct | divided_by: 100.0 }}">
+            <span class="als-bfc__c als-bfc__c--tl" aria-hidden="true"></span>
+            <span class="als-bfc__c als-bfc__c--tr" aria-hidden="true"></span>
+            <span class="als-bfc__c als-bfc__c--bl" aria-hidden="true"></span>
+            <span class="als-bfc__c als-bfc__c--br" aria-hidden="true"></span>
+            <div class="als-bfc__pct" aria-hidden="true">
+              <span class="als-bfc__num">{{ pct }}</span>
+              <span class="als-bfc__unit"><span class="als-bfc__sym">%</span><span class="als-bfc__off">OFF</span></span>
+            </div>
+            <div class="als-bfc__copy">
+              <p class="als-bfc__eyebrow"><span>Black Friday</span><span>{{ tier }}</span></p>
+              <h2 class="als-bfc__title" id="als-bfc-title"><span class="visually-hidden">Black Friday: {{ pct }}% off </span>
+                {%- if hit == 'b' -%}{{ ctitle }} · <em>Arabian Perfumes</em>{%- else -%}{{ title }}{%- endif -%}
+              </h2>
+              <p class="als-bfc__line">{{ line }}</p>
+              <p class="als-bfc__meta"><span>{{ bf_range }} · Beirut time</span><span>{{ settings.als_bf_mechanism | escape }}</span>{% if hit == "b" %}<span>Original Package pieces: {{ bf_op }}%</span>{% endif %}</p>
+              <div><button class="als-bfc__open" type="button" data-als-bf-open aria-haspopup="dialog" aria-controls="als-bf-dialog">See all three offers</button></div>
+            </div>
+            <span class="als-bfc__vial" aria-hidden="true"><span class="als-bfc__fill"></span><span class="als-bfc__ticks"></span></span>
+          </div>
+        </section>
+      {%- endif -%}
+
+    {%- when 'cart' -%}
+      {%- liquid
+        assign bf_saved = 0
+        for app in cart.discount_applications
+          if app.title contains bf_prefix
+            assign bf_saved = bf_saved | plus: app.total_allocated_amount
+          endif
+        endfor
+      -%}
+      <p class="als-bf-ctx als-bf-cartline" data-als-bf-ctx="cart" data-als-bf-saved="{{ bf_saved }}">
+        <span class="als-bf-vial" style="--lvl:{{ bf_max | divided_by: 100.0 }}" aria-hidden="true"></span>
+        <span>
+          <b>Black Friday</b>
+          {% if bf_saved > 0 -%}
+            You are saving <strong>{{ bf_saved | money }}</strong> on this order.
+          {%- else %}
+            {{ bf_op }}% Original Package · {{ bf_ap }}% Arabian Perfumes · {{ bf_rp }}% Refills. {{ settings.als_bf_mechanism | escape }}
+          {%- endif -%}
+        </span>
+      </p>
+  {%- endcase -%}
+{%- endif -%}
+
+{%- comment -%}
+  Buy 2 Get 1 and Refill Pair messages. Their discounts are set to expire at
+  "Regular offers end" (default: the moment Black Friday starts) and are not
+  restarted automatically, so from that moment every message about them is hidden
+  until the owner clears that field. Unticking "Regular offers are active" hides
+  them immediately. Runs on every page; it does not depend on the campaign switch.
+{%- endcomment -%}
+{%- if context == 'head' -%}
+  {%- assign ro_end = settings.als_regular_offers_end | date: '%s' | plus: 0 -%}
+  {%- if settings.als_regular_offers_active == false or ro_end > 0 -%}
+    <style>html.als-regular-off .als-offer,html.als-regular-off .als-cart-offers,html.als-regular-off .als-cart-empty,html.als-regular-off .als-ticker__promo,html.als-regular-off .als-ticker__promo+.sultan-ticker__separator{display:none!important}</style>
+    <script>
+      (function () {
+        try {
+          var off = {{ settings.als_regular_offers_active | json }} === false;
+          var end = {{ ro_end | times: 1000 }};
+          var now = (window.alsBF && window.alsBF.now) || Date.now();
+          var hide = function () { document.documentElement.classList.add('als-regular-off'); };
+          if (off || (end && now >= end)) hide();
+          else if (end && end - now < 864e5) setTimeout(hide, end - now);
+        } catch (e) {}
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

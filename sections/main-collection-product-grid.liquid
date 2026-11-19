@@ -50,6 +50,7 @@
     {%- if collection.handle == 'original-package' -%}
       {%- render 'als-trio-offer' -%}
     {%- endif -%}
+    {%- render 'als-black-friday', context: 'collection', collection: collection -%}
     <div
       class="als-col-discover page-width"
       data-als-col-discover

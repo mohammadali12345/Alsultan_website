@@ -501,6 +501,7 @@
         <!-- Subtotals -->
 
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+          {%- render 'als-black-friday', context: 'cart' -%}
           {%- render 'als-cart-offers' -%}
           {%- render 'als-delivery-info', context: 'cart' -%}
           <div>

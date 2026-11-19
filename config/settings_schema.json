@@ -1502,5 +1502,131 @@
         "info": "Shown as 'Delivery details' when set."
       }
     ]
+  },
+  {
+    "name": "Black Friday campaign",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The Noir Accord: a floating seal and three offer notes, shown only between the start and end below (Lebanon time). Turn it on only after the three Black Friday discounts exist in Shopify Discounts and a test cart shows each one correctly."
+      },
+      {
+        "type": "checkbox",
+        "id": "als_bf_enabled",
+        "label": "Discounts are configured and verified: show the campaign",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "als_bf_start",
+        "label": "Starts (ISO time with Lebanon offset)",
+        "default": "2026-11-23T00:00:00+02:00"
+      },
+      {
+        "type": "text",
+        "id": "als_bf_end",
+        "label": "Ends (ISO time with Lebanon offset)",
+        "default": "2026-11-28T00:00:00+02:00",
+        "info": "Midnight at the end of Friday 27 November, Beirut."
+      },
+      {
+        "type": "header",
+        "content": "Offers"
+      },
+      {
+        "type": "number",
+        "id": "als_bf_original_pct",
+        "label": "Original Package discount (%)",
+        "default": 45
+      },
+      {
+        "type": "text",
+        "id": "als_bf_original_handle",
+        "label": "Original Package collection handle",
+        "default": "original-package"
+      },
+      {
+        "type": "number",
+        "id": "als_bf_arabian_pct",
+        "label": "Arabian Perfumes discount (%)",
+        "default": 20
+      },
+      {
+        "type": "text",
+        "id": "als_bf_arabian_handle",
+        "label": "Arabian Perfumes collection handle",
+        "info": "Enter the handle of the collection the 20% discount uses (proposed: black-friday-arabian-perfumes). Until it is set, no product shows the 20% note on the live theme."
+      },
+      {
+        "type": "text",
+        "id": "als_bf_arabian_brands",
+        "label": "Arabian brand collection handles",
+        "default": "reef,afnan,assaf,ibraq,lattafa,swiss-arabian,lavern,laverne-assaf,new_lavern_assaf,ajmal,elezz-for-oud,qasida",
+        "info": "Brand pages that show the Heart note card for their eligible pieces. Comma-separated."
+      },
+      {
+        "type": "number",
+        "id": "als_bf_refill_pct",
+        "label": "Refills discount (%)",
+        "default": 10
+      },
+      {
+        "type": "text",
+        "id": "als_bf_refill_handle",
+        "label": "Refills collection handle",
+        "default": "refill-bottles"
+      },
+      {
+        "type": "text",
+        "id": "als_bf_refill_pages",
+        "label": "Other refill pages that show the Base note card",
+        "default": "oud-perfume-refill",
+        "info": "Only collections whose products are all inside the Refills collection."
+      },
+      {
+        "type": "text",
+        "id": "als_bf_discount_prefix",
+        "label": "Discount title prefix",
+        "default": "Black Friday",
+        "info": "The cart shows the savings of discounts whose title starts with this text."
+      },
+      {
+        "type": "header",
+        "content": "Wording"
+      },
+      {
+        "type": "text",
+        "id": "als_bf_mechanism",
+        "label": "How the discount is applied",
+        "default": "Applied automatically in your cart."
+      },
+      {
+        "type": "text",
+        "id": "als_bf_terms",
+        "label": "Terms line",
+        "default": "Black Friday offers cannot be combined with other promotions."
+      },
+      {
+        "type": "checkbox",
+        "id": "als_bf_hide_regular",
+        "label": "Hide Buy 2 Get 1 and Refill Pair messages during the campaign",
+        "default": true,
+        "info": "Hides them on the campaign dates only."
+      },
+      {
+        "type": "checkbox",
+        "id": "als_regular_offers_active",
+        "label": "Regular offers are active (Buy 2 Get 1, Refill Pair)",
+        "default": true,
+        "info": "Untick to hide every message about Buy 2 Get 1 and Refill Pair now (collection cards, product notes, cart reminders, empty cart, ticker)."
+      },
+      {
+        "type": "text",
+        "id": "als_regular_offers_end",
+        "label": "Regular offers end (ISO time with Lebanon offset)",
+        "default": "2026-11-23T00:00:00+02:00",
+        "info": "Use the same moment as the end date set on Buy 2 Get 1 and Refill Pair in Shopify Discounts. From then on their messages stay hidden until you clear this field (after restarting those discounts)."
+      }
+    ]
   }
 ]
