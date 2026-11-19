@@ -30,14 +30,17 @@ const CASES = [
   const ctx = await b.newContext(); const p = await ctx.newPage();
   await p.goto('https://al-sultancosmetics.com/robots.txt?preview_theme_id=', { waitUntil: 'load' });
   let fail = 0;
-  for (const c of CASES) {
+  const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number); // e.g. ONLY=1,5,6 (1-based)
+  for (const [ci, c] of CASES.entries()) {
+    if (ONLY.length && !ONLY.includes(ci + 1)) continue;
     const r = await p.evaluate(async ({ c, CODES }) => {
       const j = async (u, o) => { for (let a = 0; a < 6; a++) { const x = await fetch(u, o); const t = await x.text(); if (t.trim()[0] === '{') return JSON.parse(t); await new Promise((z) => setTimeout(z, 15000 * (a + 1))); } throw new Error('rate-limited: ' + u); };
       await fetch('/cart/clear.js', { method: 'POST' });
       const lines = [];
       for (const [h, q, tier, which] of c.items) { const pr = await j('/products/' + h + '.js'); const v = which === 'last' ? pr.variants[pr.variants.length - 1] : pr.variants.find((x) => x.available) || pr.variants[0]; lines.push({ id: v.id, quantity: q, tier, price: v.price, h }); }
       await j('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: lines.map((l) => ({ id: l.id, quantity: l.quantity })) }) });
-      for (const code of [...CODES, ...(c.extraCode ? [c.extraCode] : [])]) await fetch('/discount/' + encodeURIComponent(code) + '?redirect=/cart.js');
+      const codes = [...CODES, ...(c.extraCode ? [c.extraCode] : [])];
+      if (codes.length) await j('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ discount: codes.join(',') }) });
       const cart = await j('/cart.js');
       return { lines, cart: { orig: cart.original_total_price, total: cart.total_price, codes: (cart.discount_codes || []).map((d) => d.code + (d.applicable ? '' : ' (not applied)')), apps: cart.items.map((it) => it.handle + ':' + it.quantity + ':' + it.final_line_price + ':' + (it.line_level_discount_allocations || []).map((a) => a.discount_application.title + '=' + a.amount).join('+')), cartLevel: (cart.cart_level_discount_applications || []).map((a) => a.title + '=' + a.total_allocated_amount) } };
     }, { c, CODES });
