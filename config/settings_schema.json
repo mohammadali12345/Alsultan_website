@@ -1508,26 +1508,26 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "The Noir Accord: a floating seal and three offer notes, shown only between the start and end below (Lebanon time). Turn it on only after the three Black Friday discounts exist in Shopify Discounts and a test cart shows each one correctly."
+        "content": "The Noir Accord: collection cards, product and cart notes, the floating seal and a welcome invitation. It starts the moment you tick the switch below and ends automatically at the end time (Lebanon). Tick it only after the three Black Friday discounts are active in Shopify Discounts."
       },
       {
         "type": "checkbox",
         "id": "als_bf_enabled",
-        "label": "Discounts are configured and verified: show the campaign",
+        "label": "Discounts are active and verified: show the campaign",
         "default": false
       },
       {
         "type": "text",
         "id": "als_bf_start",
-        "label": "Starts (ISO time with Lebanon offset)",
-        "default": "2026-11-23T00:00:00+02:00"
+        "label": "Starts (optional, ISO time with Lebanon offset)",
+        "info": "Leave empty: the campaign starts as soon as the switch above is ticked."
       },
       {
         "type": "text",
         "id": "als_bf_end",
         "label": "Ends (ISO time with Lebanon offset)",
         "default": "2026-11-28T00:00:00+02:00",
-        "info": "Midnight at the end of Friday 27 November, Beirut."
+        "info": "Midnight at the end of Friday 27 November, Beirut. The campaign disappears by itself at this moment."
       },
       {
         "type": "header",
@@ -1609,23 +1609,16 @@
       {
         "type": "checkbox",
         "id": "als_bf_hide_regular",
-        "label": "Hide Buy 2 Get 1 and Refill Pair messages during the campaign",
+        "label": "Hide Buy 2 Get 1 and Refill Pair messages while the campaign runs",
         "default": true,
-        "info": "Hides them on the campaign dates only."
+        "info": "They are always hidden while the campaign is on."
       },
       {
         "type": "checkbox",
-        "id": "als_regular_offers_active",
-        "label": "Regular offers are active (Buy 2 Get 1, Refill Pair)",
-        "default": true,
-        "info": "Untick to hide every message about Buy 2 Get 1 and Refill Pair now (collection cards, product notes, cart reminders, empty cart, ticker)."
-      },
-      {
-        "type": "text",
-        "id": "als_regular_offers_end",
-        "label": "Regular offers end (ISO time with Lebanon offset)",
-        "default": "2026-11-23T00:00:00+02:00",
-        "info": "Use the same moment as the end date set on Buy 2 Get 1 and Refill Pair in Shopify Discounts. From then on their messages stay hidden until you clear this field (after restarting those discounts)."
+        "id": "als_regular_offers_paused",
+        "label": "Regular offers paused (Buy 2 Get 1, Refill Pair)",
+        "default": false,
+        "info": "Tick at launch, when those two discounts are deactivated. Every message about them stays hidden, also after Black Friday, until you untick this after restarting them."
       }
     ]
   }

@@ -20,18 +20,20 @@
 {%- endcomment -%}
 {%- liquid
   assign bf_role = theme.role | default: 'main'
-  assign bf_start = settings.als_bf_start | date: '%s' | plus: 0
+  assign bf_start = 0
+  if settings.als_bf_start != blank
+    assign bf_start = settings.als_bf_start | date: '%s' | plus: 0
+  endif
   assign bf_end = settings.als_bf_end | date: '%s' | plus: 0
   assign bf_now = 'now' | date: '%s' | plus: 0
-  assign bf_open = bf_start | minus: 86400
   assign bf_close = bf_end | plus: 86400
   assign bf_ship = false
   if bf_role != 'main'
     assign bf_ship = true
-  elsif settings.als_bf_enabled and bf_now >= bf_open and bf_now <= bf_close
+  elsif settings.als_bf_enabled and bf_now <= bf_close
     assign bf_ship = true
   endif
-  if bf_start == 0 or bf_end == 0
+  if bf_end == 0
     assign bf_ship = false
   endif
 -%}
@@ -50,7 +52,10 @@
     assign bf_brands = settings.als_bf_arabian_brands | remove: ' ' | split: ','
     assign bf_refill_pages = settings.als_bf_refill_pages | remove: ' ' | split: ','
     assign bf_last = bf_end | minus: 1 | date: '%-d %B'
-    assign bf_range = bf_start | date: '%-d' | append: '–' | append: bf_last
+    assign bf_range = 'Until ' | append: bf_last
+    if bf_start > 0
+      assign bf_range = bf_start | date: '%-d' | append: '–' | append: bf_last
+    endif
     assign bf_prefix = settings.als_bf_discount_prefix | default: 'Black Friday'
     assign bf_op = settings.als_bf_original_pct | default: 45
     assign bf_ap = settings.als_bf_arabian_pct | default: 20
@@ -107,7 +112,7 @@
               var sim = Date.parse(ss.getItem('als_bf_now') || '');
               if (mode === 'sim' && sim) now = sim;
             }
-            var inWindow = now >= C.s && now < C.e;
+            var inWindow = (!C.s || now >= C.s) && now < C.e;
             var active = (role === 'main' ? C.on : (mode === 'sim' || (mode === '' && C.on))) && inWindow;
             if (mode === 'preview') active = true;
             var BF = window.alsBF = { active: active, start: C.s, end: C.e, now: now, clockOffset: now - Date.now(), preview: role !== 'main' && !!mode };
@@ -122,7 +127,7 @@
             if (active) return on();
             // A page left open across the start switches on by itself at the exact moment.
             var eligible = role === 'main' ? C.on : (mode === 'sim' || (mode === '' && C.on));
-            if (eligible && now < C.s && C.s - now < 864e5) setTimeout(on, C.s - now);
+            if (eligible && C.s && now < C.s && C.s - now < 864e5) setTimeout(on, C.s - now);
           } catch (e) {}
         })();
       </script>
@@ -168,9 +173,9 @@
             <button class="als-bf-close" type="button" data-als-bf-close aria-label="Close Black Friday offers">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <p class="als-bf-eyebrow"><span>Black Friday</span><span aria-hidden="true">·</span><span data-als-bf-range>23–27 November</span></p>
+            <p class="als-bf-eyebrow"><span>Black Friday</span><span aria-hidden="true">·</span><span data-als-bf-range>{{ bf_range }}</span></p>
             <h2 class="als-bf-title" id="als-bf-title" tabindex="-1">The Noir <em>Accord</em></h2>
-            <p class="als-bf-lede" id="als-bf-lede">Three notes, for five days only. {{ settings.als_bf_mechanism | escape }}</p>
+            <p class="als-bf-lede" id="als-bf-lede">Three notes, until Friday 27 November. {{ settings.als_bf_mechanism | escape }}</p>
             <ol class="als-bf-notes">
               {%- liquid
                 assign bf_rows = 'top,heart,base' | split: ','
@@ -237,6 +242,46 @@
             <p class="als-bf-preview" data-als-bf-preview hidden>Preview on a development theme. Not live.</p>
           </div>
         </dialog>
+        {%- comment -%}
+          Welcome invitation: rises from the seal once per 24 hours, folds back into it after
+          ~6 s (paused while the visitor hovers, touches or focuses it). Non-modal: it never
+          takes focus by itself. Shown by als-black-friday.js only while the campaign is active.
+        {%- endcomment -%}
+        <div class="als-bfw" data-als-bfw role="dialog" aria-modal="false" aria-labelledby="als-bfw-title" aria-describedby="als-bfw-offers" hidden>
+          <div class="als-bfw__card">
+            <span class="als-bfw__frame" aria-hidden="true"></span>
+            <span class="als-bfw__sheen" aria-hidden="true"></span>
+            <button class="als-bfw__close" type="button" data-als-bfw-close aria-label="Close the Black Friday invitation">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <svg class="als-bfw__star" viewBox="0 0 100 100" width="26" height="26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>
+            <p class="als-bfw__eyebrow">Black Friday · An invitation</p>
+            <h2 class="als-bfw__title" id="als-bfw-title">The Noir <em>Accord</em></h2>
+            <ul class="als-bfw__offers" id="als-bfw-offers" role="list">
+              <li class="als-bfw__row als-bfw__row--top">
+                <span class="als-bf-vial" style="--lvl:{{ bf_op | divided_by: 100.0 }}" aria-hidden="true"></span>
+                <span class="als-bfw__pct">{{ bf_op }}<span>%</span></span>
+                <span class="als-bfw__what"><span class="als-bfw__off">off</span> Original Package</span>
+              </li>
+              <li class="als-bfw__row als-bfw__row--heart">
+                <span class="als-bf-vial" style="--lvl:{{ bf_ap | divided_by: 100.0 }}" aria-hidden="true"></span>
+                <span class="als-bfw__pct">{{ bf_ap }}<span>%</span></span>
+                <span class="als-bfw__what"><span class="als-bfw__off">off</span> Arabian Perfumes</span>
+              </li>
+              <li class="als-bfw__row als-bfw__row--base">
+                <span class="als-bf-vial" style="--lvl:{{ bf_rp | divided_by: 100.0 }}" aria-hidden="true"></span>
+                <span class="als-bfw__pct">{{ bf_rp }}<span>%</span></span>
+                <span class="als-bfw__what"><span class="als-bfw__off">off</span> Refills</span>
+              </li>
+            </ul>
+            <p class="als-bfw__when"><span data-als-bf-range>{{ bf_range }}</span> · Beirut time</p>
+            <button class="als-bfw__cta" type="button" data-als-bfw-explore>
+              Explore the offers
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="als-bfw__timer" aria-hidden="true"></span>
+          </div>
+        </div>
       </template>
 
     {%- when 'product' -%}
@@ -407,27 +452,11 @@
 {%- endif -%}
 
 {%- comment -%}
-  Buy 2 Get 1 and Refill Pair messages. Their discounts are set to expire at
-  "Regular offers end" (default: the moment Black Friday starts) and are not
-  restarted automatically, so from that moment every message about them is hidden
-  until the owner clears that field. Unticking "Regular offers are active" hides
-  them immediately. Runs on every page; it does not depend on the campaign switch.
+  Buy 2 Get 1 and Refill Pair messages. Those discounts are deactivated when Black Friday
+  launches and are not restarted automatically, so "Regular offers paused" hides every
+  message about them until the owner unticks it after restoring the discounts. While the
+  campaign runs they are also hidden by html.als-bf-quiet. Runs on every page.
 {%- endcomment -%}
-{%- if context == 'head' -%}
-  {%- assign ro_end = settings.als_regular_offers_end | date: '%s' | plus: 0 -%}
-  {%- if settings.als_regular_offers_active == false or ro_end > 0 -%}
-    <style>html.als-regular-off .als-offer,html.als-regular-off .als-cart-offers,html.als-regular-off .als-cart-empty,html.als-regular-off .als-ticker__promo,html.als-regular-off .als-ticker__promo+.sultan-ticker__separator{display:none!important}</style>
-    <script>
-      (function () {
-        try {
-          var off = {{ settings.als_regular_offers_active | json }} === false;
-          var end = {{ ro_end | times: 1000 }};
-          var now = (window.alsBF && window.alsBF.now) || Date.now();
-          var hide = function () { document.documentElement.classList.add('als-regular-off'); };
-          if (off || (end && now >= end)) hide();
-          else if (end && end - now < 864e5) setTimeout(hide, end - now);
-        } catch (e) {}
-      })();
-    </script>
-  {%- endif -%}
+{%- if context == 'head' and settings.als_regular_offers_paused -%}
+  <style>.als-offer,.als-cart-offers,.als-cart-empty,.als-ticker__promo,.als-ticker__promo+.sultan-ticker__separator{display:none!important}</style>
 {%- endif -%}

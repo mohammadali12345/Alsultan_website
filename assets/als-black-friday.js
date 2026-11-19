@@ -34,9 +34,11 @@
     try {
       var fmt = function (o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Beirut' }, o)); };
       var first = new Date(BF.start), last = new Date(BF.end - 1000);
-      var range = fmt({ day: 'numeric' }).format(first) + '–' + fmt({ day: 'numeric', month: 'long' }).format(last);
+      var range = BF.start
+        ? fmt({ day: 'numeric' }).format(first) + '–' + fmt({ day: 'numeric', month: 'long' }).format(last)
+        : 'Until ' + fmt({ day: 'numeric', month: 'long' }).format(last);
       var day = fmt({ weekday: 'long' }).format(last);
-      dlg.querySelector('[data-als-bf-range]').textContent = range;
+      document.querySelectorAll('[data-als-bf-range]').forEach(function (el) { el.textContent = range; });
       dlg.querySelector('[data-als-bf-when]').textContent = day + ' ' + fmt({ day: 'numeric', month: 'long' }).format(last) + ', midnight · Beirut time';
       root.querySelector('[data-als-bf-until]').textContent = 'until ' + day;
     } catch (e) {}
@@ -113,10 +115,75 @@
         peekTimer = setTimeout(unpeek, 6500);
       }, 1800);
     }
-    if (now() - seen > 864e5) {
+
+    // Welcome invitation: once per 24 hours, ~3 s after arrival, gone after ~6 s (paused while
+    // the visitor hovers, touches or focuses it). It never takes focus and never appears on
+    // cart, search, account or builder pages, or while a drawer, menu or the accord is open.
+    var wel = document.querySelector('[data-als-bfw]');
+    var WEL_MS = 6000, welTimer = 0, welLeft = WEL_MS, welStart = 0, welOpen = false;
+    var quietPage = /^\/(cart|checkout|checkouts|search|account|challenge|password)(\/|$)/.test(location.pathname) || !!document.querySelector('.perfume-builder');
+    function busy() {
+      return dlg.open || /overflow-hidden/.test(document.body.className) ||
+        !!document.querySelector('header-drawer details[open], menu-drawer details[open], cart-drawer.active, predictive-search[open], details[open] > .search-modal') ||
+        (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    }
+    function welArm() {
+      welStart = Date.now();
+      wel.classList.remove('is-paused');
+      clearTimeout(welTimer);
+      welTimer = setTimeout(function () { welClose(false); }, welLeft);
+    }
+    function welPause() {
+      if (!welOpen || wel.classList.contains('is-paused')) return;
+      clearTimeout(welTimer);
+      welLeft = Math.max(1200, welLeft - (Date.now() - welStart));
+      wel.classList.add('is-paused');
+    }
+    function welResume() {
+      if (!welOpen || wel.contains(document.activeElement)) return;
+      if (wel.classList.contains('is-paused')) welArm();
+    }
+    function welShow() {
+      if (!wel || welOpen || busy()) return false;
+      welOpen = true;
+      unpeek();
+      wel.hidden = false;
+      wel.style.setProperty('--bfw-ms', WEL_MS + 'ms');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { wel.classList.add('is-in'); }); });
+      store('als_bf_welcome', String(now()));
+      store('als_bf_seen', String(now()));
+      welLeft = WEL_MS;
+      welArm();
+      return true;
+    }
+    function welClose(byUser) {
+      if (!welOpen) return;
+      welOpen = false;
+      clearTimeout(welTimer);
+      var hadFocus = wel.contains(document.activeElement);
+      wel.classList.remove('is-in', 'is-paused');
+      wel.classList.add('is-out');
+      setTimeout(function () { wel.hidden = true; wel.classList.remove('is-out'); }, reduce ? 0 : 440);
+      if (hadFocus || byUser === 'key') { try { seal.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    if (wel) {
+      wel.addEventListener('pointerenter', welPause);
+      wel.addEventListener('pointerleave', welResume);
+      wel.addEventListener('touchstart', welPause, { passive: true });
+      wel.addEventListener('focusin', welPause);
+      wel.addEventListener('focusout', function () { setTimeout(welResume, 0); });
+      wel.querySelector('[data-als-bfw-close]').addEventListener('click', function () { welClose(true); });
+      wel.querySelector('[data-als-bfw-explore]').addEventListener('click', function () { welClose(true); open(); });
+      document.addEventListener('keydown', function (e) { if (welOpen && e.key === 'Escape' && !dlg.open) welClose('key'); });
+    }
+    var welcomeDue = wel && !quietPage && now() - Number(store('als_bf_welcome') || 0) > 864e5;
+    if (welcomeDue) {
+      setTimeout(function () { if (!welShow() && now() - seen > 864e5) peek(); }, 3000);
+    } else if (now() - seen > 864e5) {
       if (document.readyState === 'complete') peek();
       else window.addEventListener('load', peek, { once: true });
     }
+    window.alsBFWelcome = { show: welShow, close: welClose }; // for QA only
 
     // Collection cards: the key light drifts toward the pointer (fine pointers only, one rAF per frame).
     if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -152,6 +219,7 @@
       clearInterval(tickTimer);
       html.classList.remove('als-bf-on', 'als-bf-quiet');
       root.remove();
+      if (wel) { clearTimeout(welTimer); wel.remove(); }
       dlg.remove();
     }
     var remaining = BF.end - now();
