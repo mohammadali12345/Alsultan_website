@@ -19,7 +19,12 @@
       endif
     endfor
     if als_bc == nil
-      assign als_bc = product.collections.first
+      for c in product.collections
+        unless c.handle contains 'black-friday'
+          assign als_bc = c
+          break
+        endunless
+      endfor
     endif
   endif
 -%}

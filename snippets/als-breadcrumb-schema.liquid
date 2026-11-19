@@ -17,7 +17,12 @@
         endif
       endfor
       if als_crumb_collection == nil
-        assign als_crumb_collection = product.collections.first
+        for c in product.collections
+          unless c.handle contains 'black-friday'
+            assign als_crumb_collection = c
+            break
+          endunless
+        endfor
       endif
     endif
   elsif request.page_type == 'collection'
