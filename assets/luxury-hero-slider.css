@@ -32,6 +32,31 @@
   }
 }
 
+/* Banners with their text inside the image: the frame takes the image's own proportions on each
+   device, and the image is shown whole (no crop, no Ken Burns zoom). */
+.luxury-hero--fit .luxury-hero__viewport {
+  height: auto;
+  aspect-ratio: var(--lh-ar-d);
+}
+
+@media screen and (max-width: 749px) {
+  .luxury-hero--fit .luxury-hero__viewport {
+    height: auto;
+    aspect-ratio: var(--lh-ar-m);
+  }
+}
+
+/* also cancels the 8% parallax oversize from als-motion-advanced.css (two classes win) */
+.luxury-hero--fit .luxury-hero__media {
+  transform: none;
+}
+
+.luxury-hero--fit .luxury-hero__media-inner,
+.luxury-hero--fit .luxury-hero__slide.is-active .luxury-hero__media-inner {
+  transform: none;
+  animation: none;
+}
+
 /* ── Slides ── */
 .luxury-hero__slide {
   position: absolute;

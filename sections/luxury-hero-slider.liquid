@@ -47,9 +47,19 @@
   >
 {%- endif -%}
 
+{%- comment -%}
+  The banners carry their own text inside the image, so the slider takes the first slide's own
+  proportions on each device (desktop image / mobile image) and never crops or zooms them.
+{%- endcomment -%}
+{%- liquid
+  assign lh_first = section.blocks.first
+  assign lh_ar_d = lh_first.settings.image_desktop.aspect_ratio | default: lh_first.settings.image_mobile.aspect_ratio
+  assign lh_ar_m = lh_first.settings.image_mobile.aspect_ratio | default: lh_first.settings.image_desktop.aspect_ratio
+-%}
 <luxury-hero-slider
   id="LuxuryHero-{{ section.id }}"
-  class="luxury-hero{% if section.settings.dark_pagination %} luxury-hero--dark-controls{% endif %}"
+  class="luxury-hero{% if lh_ar_d %} luxury-hero--fit{% endif %}{% if section.settings.dark_pagination %} luxury-hero--dark-controls{% endif %}"
+  {%- if lh_ar_d %} style="--lh-ar-d: {{ lh_ar_d }}; --lh-ar-m: {{ lh_ar_m }};"{% endif %}
   data-autoplay="{% if section.settings.autoplay %}true{% else %}false{% endif %}"
   data-duration="{{ section.settings.slide_duration | times: 1000 | round }}"
   data-crossfade="{{ section.settings.crossfade_duration | round }}"

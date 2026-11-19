@@ -176,9 +176,20 @@
       wel.querySelector('[data-als-bfw-explore]').addEventListener('click', function () { welClose(true); open(); });
       document.addEventListener('keydown', function (e) { if (welOpen && e.key === 'Escape' && !dlg.open) welClose('key'); });
     }
-    var welcomeDue = wel && !quietPage && now() - Number(store('als_bf_welcome') || 0) > 864e5;
+    // ?als_bf_welcome=show shows the invitation on this visit regardless of the 24-hour memory
+    // (for showing it to someone; it changes nothing for customers).
+    var forceWelcome = /[?&]als_bf_welcome=show\b/.test(location.search);
+    var welcomeDue = wel && !quietPage && (forceWelcome || now() - Number(store('als_bf_welcome') || 0) > 864e5);
     if (welcomeDue) {
-      setTimeout(function () { if (!welShow() && now() - seen > 864e5) peek(); }, 3000);
+      // ~3 s after arrival. If a menu, drawer, search or form field is in use at that moment,
+      // wait for it to close (checked every second, up to 20 s) instead of skipping the visit.
+      var welTries = 0;
+      var welTry = function () {
+        if (welShow()) return;
+        if (++welTries < 20) { setTimeout(welTry, 1000); return; }
+        if (now() - seen > 864e5) peek();
+      };
+      setTimeout(welTry, 3000);
     } else if (now() - seen > 864e5) {
       if (document.readyState === 'complete') peek();
       else window.addEventListener('load', peek, { once: true });
