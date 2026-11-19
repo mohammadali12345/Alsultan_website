@@ -76,49 +76,86 @@ All three are **automatic**, **Amount off products**, **Percentage**, **no minim
   - an Arabian original gets 45%, not 45% + 20%;
   - an Arabian-brand refill, if included in the Arabian collection, gets 20%, not 20% + 10%.
 
-**Making the priority deterministic anyway (proposed):**
-- The Arabian collection **excludes every Original Package product** (43 products today). Original and Arabian then never overlap, whatever Shopify's rule.
-- **Arabian refills:** your priority order puts Arabian (20%) above Refills (10%). The overlap with Refill Bottles is left to best-value-wins, which gives 20%.
-- **Alternative if you want refills always at 10%:** exclude refills from the Arabian collection too. See the eligibility report for the counts.
+**Schedule:**
+- **Shopify end time:** Shopify sets end times to the minute, so **Nov 28, 12:00 AM** is the setting that keeps the offers active through 27 Nov 23:59:59.
+- **Before 23 Nov:** the discounts show as **Scheduled**. Customers can't use them before 23 Nov 00:00.
 
-**Codes during the campaign:**
-- WELCOME-10 and the Wheelio codes are **order** discounts that "can't combine with other discounts". The Black Friday discounts don't allow order combinations either.
-- So a customer who enters one of these codes gets **either** the code **or** the Black Friday prices, not both.
-- Which one Shopify keeps must be checked in a real checkout (section 5). Shopify normally keeps the better one, but that is not assumed here.
+**Priority without stacking (final):**
+- The Arabian collection contains **no Original Package product and no refill**. The three discounts therefore cover separate products, and no line can match two of them.
+- On top of that, Shopify's own rule for product discounts applies: "One per product (best value wins)".
+- Expected result:
+  - an Arabian original gets 45%;
+  - an Arabian-scent refill gets 10%;
+  - an Arabian perfume gets 20%.
 
-## 4. New collection: "Black Friday – Arabian Perfumes" (proposed)
+**WELCOME-10 and Wheelio codes:**
+- These are **order** discounts that "can't combine with other discounts". The Black Friday discounts don't allow order combinations either.
+- So a customer gets the code **or** the Black Friday prices, not both.
+- Which one Shopify keeps is **recorded** by the test kit (case 10). It is not assumed.
 
-- **Type:** manual collection, handle `black-friday-arabian-perfumes`. Manual, because brand names are not in the vendor field (for example Lattafa products have vendor "Al Sultan Cosmetics"), so a vendor-based smart collection would miss most of them.
-- **Contents:** the verified list in `arabian-eligibility.csv` (`include = yes`). No existing product or collection is changed. Products are only **added** to this new collection.
-- **Visibility:** published to the Online Store so it can be the 20% landing page and the Arabian note in the Noir Accord can link to it.
-- **Theme:** after creating it, enter its handle in Theme settings › Black Friday campaign › "Arabian Perfumes collection handle". Until then no product shows the 20% note on live.
+## 4. New collection: "Black Friday – Arabian Perfumes" (ready for approval)
 
-## 5. Tests before switching the campaign on
+- **Type:** manual collection, title **Black Friday – Arabian Perfumes**, handle `black-friday-arabian-perfumes`, published to the Online Store.
+- **Why manual:** the vendor field doesn't hold the brand (for example 308 Lattafa and other Arabian products have vendor "Al Sultan Cosmetics"), so a vendor rule would miss them.
+- **Members: 365 products,** listed in [bf-arabian-collection-members.csv](bf-arabian-collection-members.csv) with product IDs and the evidence for each:
+  - 355 are in the ten brands' own collections;
+  - 10 name the brand in their title (9 Lattafa, 1 Ibraq);
+  - sub-labels are included only where an outside source confirms the brand:
+    - Arrogate, Wild Colt, Frankel and Noble are Assaf;
+    - Laverne fragrances are sold by the distributor Tubees;
+    - Qasida is FAAN's line.
+- **Left out:**
+  - the 6 Arabian-brand products in Original Package, which get 45%;
+  - the 13 refills, which get 10%;
+  - 4 products **pending your confirmation** (Enable Rebel, Gris Erik, Morning Collection, Pegasus), listed in [bf-arabian-pending-owner.csv](bf-arabian-pending-owner.csv).
+- **No existing product or collection is changed;** products are only added to this new collection.
+- **Theme:** enter `black-friday-arabian-perfumes` in Theme settings › Black Friday campaign › "Arabian Perfumes collection handle".
 
-None of this can be tested without creating discounts, which needs your approval. Two options:
+## 5. Real calculation tests
 
-**A. Test before 23 November (recommended):**
-- Create the three discounts as **codes** (`BFTEST45`, `BFTEST20`, `BFTEST10`) with the same scope, value and combinations, limited to **1 use each and ending 22 Nov**.
-- Test a cart with those codes. No order is placed.
-- Then delete the three test codes. This deletion is the only one in the plan, and it removes only test codes created for this purpose.
-- **Limitation:** Buy 2 Get 1 and Refill Pair are still active then and can't combine, so the cart must avoid triggering them (one original only, one refill only), or the test waits until 23 Nov.
+**Shopify limits:**
+- An automatic discount can't be tried before its start date.
+- Making it active early would expose it to every customer.
 
-**B. Test at 00:05 on 23 November:** I run the full cart and checkout checks on the live store (no order placed) before you switch the campaign on.
+**Isolated method (recommended, needs approval):**
+1. Create three **test codes** that copy the automatic discounts exactly:
 
-**Checks:**
+   | Code | Value | Applies to | Combines with | Limits |
+   |---|---|---|---|---|
+   | `BFTEST45` | 45% | Original Package | Product discounts only | 3 uses, ends tonight 23:59 |
+   | `BFTEST20` | 20% | Black Friday – Arabian Perfumes | Product discounts only | 3 uses, ends tonight 23:59 |
+   | `BFTEST10` | 10% | Refill Bottles | Product discounts only | 3 uses, ends tonight 23:59 |
+
+   They work only for someone who types them, so customers aren't exposed.
+2. Run [discount-test-kit.js](discount-test-kit.js) with `CODES=BFTEST45,BFTEST20,BFTEST10`. It builds each cart, reads Shopify's own line discounts from the cart, opens the real checkout and reads Subtotal, Discount and Total. It never submits an order.
+3. Delete the three test codes. This removes only the codes created in step 1.
+
+**Limitation of the codes test:**
+- Buy 2 Get 1 and Refill Pair are still active until 23 Nov and can't combine. In the "3 originals" and "2 refills" carts, Shopify picks one offer, and the result is recorded.
+- The final check therefore repeats with the real automatic discounts at **00:05 on 23 Nov** (`CODES=` empty).
+
+**Kit status:**
+- **Baseline run today:** the kit builds carts and reads Shopify's cart and checkout. No orders, carts cleared.
+  - **1 original:** $35, and checkout showed $40 including $5 shipping.
+  - **3 originals:** Buy 2 Get 1 still gives $105 → $70.
+  - **1 Arabian perfume:** $27.
+- Shopify rate-limited the run after 3 of 10 carts. Retries are now built in.
+- **No Black Friday calculation has been verified yet.**
+
+**Cases and expected results (computed from live prices at run time):**
 
 | # | Cart | Expected |
 |---|---|---|
-| 1 | 1 Original Package item ($35) | −45% → $19.25 |
-| 2 | 1 Arabian perfume (not in Original Package) | −20% |
-| 3 | 1 refill (30 ml, $6) | −10% → $5.40 |
-| 4 | 1 original + 1 Arabian + 1 refill | each line its own %, nothing else |
-| 5 | 1 Arabian-brand original (e.g. Al Hambra) | 45% only |
-| 6 | 1 Arabian-brand refill, if any | 20% only |
-| 7 | 3 originals | 45% each; **no** Buy 2 Get 1 |
-| 8 | 2 refills | 10% each; **no** Refill Pair |
-| 9 | Case 4 + WELCOME-10 at checkout | record what Shopify keeps |
-| 10 | Checkout handoff | totals equal the cart; shipping unchanged; no order |
+| 1 | 1 Original Package item (Sauvage $35) | $19.25 |
+| 2 | 3 originals | 45% on each, no Buy 2 Get 1 on top |
+| 3 | 1 Arabian perfume (Angham $27) | $21.60 |
+| 4 | 1 refill 30 ml ($6) | $5.40 |
+| 5 | 2 refills | 10% each, no Refill Pair on top |
+| 6 | Original + Arabian + refill | each line at its own % |
+| 7 | Al Hambra × Lattafa original | 45% only |
+| 8 | Khamrah Oudkhan refill | 10% only |
+| 9 | Non-eligible product | no discount |
+| 10 | Case 6 + WELCOME-10 | record what Shopify keeps |
 
 ## 6. Order of operations (each step only after your approval)
 1. Create the "Black Friday – Arabian Perfumes" collection with the approved product list.

@@ -1,210 +1,170 @@
-# Black Friday 2026: The Noir Accord: launch report (19 November 2026)
+# Black Friday 2026: The Noir Accord: production readiness (19 Nov 2026)
 
-**Status:**
-- Built and tested on the development theme 166458294370.
-- Committed on branch `feat/black-friday-2026` (`ae68ae2`), **not pushed**.
-- **Nothing is live.** **No Shopify discount, collection or product was changed.**
+**Nothing is live.** No discount, collection, product or setting has been changed in Shopify. The theme work is on branch `feat/black-friday-2026`, verified on dev theme 166458294370.
 
-**Offers:**
+**Preview links (dev theme; `als_bf=preview` shows the campaign before its dates):**
 
-| Offer | Discount |
+| Page | Link |
 |---|---|
-| Original Package | 45% |
-| Arabian Perfumes | 20% |
-| Refills | 10% |
+| Original Package (45%) | https://al-sultancosmetics.com/collections/original-package?preview_theme_id=166458294370&als_bf=preview |
+| Arabian brand page (20%) | https://al-sultancosmetics.com/collections/lattafa?preview_theme_id=166458294370&als_bf=preview |
+| Refills (10%) | https://al-sultancosmetics.com/collections/refill-bottles?preview_theme_id=166458294370&als_bf=preview |
+| Product notes | https://al-sultancosmetics.com/products/sauvage-o?preview_theme_id=166458294370&als_bf=preview (45%) and `/products/angham-o` (20%) |
+| Exit preview | add `&als_bf=off` |
 
-**Campaign window:** 23 Nov 00:00 → 28 Nov 00:00, Beirut time.
+**Screenshots:** `final-screens/`, real renders: phone 375 px and desktop 1440 px.
 
-**Review on dev:** `https://al-sultancosmetics.com/?preview_theme_id=166458294370&als_bf=preview`. Use `&als_bf=off` to leave preview. Both flags are ignored by the live theme.
+## 1. Design
+Three cards, one family, each with its own personality:
 
-## 1–2. Screenshots (`screens-v2/`, real renders of the dev theme)
-
-| What | Phone (390 px) | Desktop (1440 px) |
+| Card | Palette | Detail |
 |---|---|---|
-| Original Package card (45%) | `phone-card-original.png` | `desktop-card-original.png` |
-| Arabian card (20%, Lattafa brand page) | `phone-card-arabian-brand.png` | `desktop-card-arabian-brand.png` |
-| Refills card (10%) | `phone-card-refills-lining-figures.jpg` (final numerals) | `desktop-card-refills.png` |
-| The Noir Accord, open | `phone-accord-open.png` | `desktop-accord-open.jpg` |
-| Product notes (45 / 20 / 10) | `phone-product-*.png` | `desktop-product-*.png` |
-| Cart page | `phone-cart.png` | — |
+| **Original Package · 45%**, the hero | Black lacquer | A warm gold key light, metallic gold numeral, gold pill button, gold vial |
+| **Arabian Perfumes · 20%** | Deep wine | Champagne-gold numeral and button, ambient rose light, the logo's eight-point star etched faintly behind the numeral, champagne vial |
+| **Refills · 10%** | Ivory and champagne | Burgundy type, deep-gold numeral, burgundy pill button, soft daylight |
 
-Notes on the screenshots:
-- **Preview strip:** the Noir Accord shows a "Preview… Not live" strip that never appears on live.
-- **Countdown:** it counts from today.
-- **Arabian landing card:** the Arabian collection page card uses the same design with "Arabian Perfumes · every piece". It renders once the proposed collection exists. The Lattafa page shows the brand-page version.
-- **Refills screenshot:** `desktop-card-refills.png` and `phone-card-refills.png` were taken before the numeral fix ("10" in Cormorant's light "1" read like "IO"). The `.jpg` shows the fix.
+**Shared by all three:**
+- 30 px rounded corners (24 px on phones) with an inset rounded hairline frame;
+- layered shadows;
+- a vial filled to the discount.
 
-### Creative decisions
-- **The collection card is a perfume box:**
-  - a black-burgundy lacquer panel with a fine guilloché texture;
-  - a double hairline frame and four gold corner marks, like foil on a carton;
-  - a large gold-gradient numeral with "% OFF" set beside it;
-  - on the right, a graduated vial filled to the discount (a 10-step scale for desktop).
-- **Motion:**
-  - the card rises in once;
-  - one soft sheen crosses it;
-  - the vial fills over 1.6 s.
-  - Nothing loops, and `prefers-reduced-motion` turns all of it off.
-- **Size on a phone:** the card is about 260 px tall, with the numeral beside the title and the vial in the corner. The products start soon after it.
-- **Mixed collections:** the ten brand pages carry the Heart note card. It says "Eligible Lattafa perfumes at 20% off. Each one shows the Black Friday note on its page", plus "Original Package pieces: 45%". It never claims that every product on the page is 20% off. The product page note always states the one discount that product gets.
-- **The Noir Accord:**
-  - updated to 45/20/10;
-  - the floating seal stays bottom-left, the only free corner;
-  - it rises above the sticky Add to Cart bar and hides behind open drawers;
-  - its first-visit label never reaches the WhatsApp button.
-- **No ticker and no announcement bar:** the ticker's two offer items are hidden, and only "Delivery all around Lebanon" remains.
+**Motion:**
+- one entrance and one sheen pass, then still;
+- on desktop the key light drifts toward the pointer.
+- Reduced-motion users get none of it.
 
-## 3. Exact Shopify discount changes required
-See [discount-plan.md](discount-plan.md):
-- **Existing discounts:** all of them, verified in Admin.
-- **New discounts:** the three new automatic discounts, with every field.
-- **Combinations:** product discounts on; order and shipping discounts off.
-- **Arabian collection:** a new manual collection, "Black Friday – Arabian Perfumes".
-- **Test plan.**
-- **Order of operations.**
+**Phone heights:**
 
-## 4. Arabian Perfumes eligibility ([arabian-eligibility.csv](arabian-eligibility.csv))
-
-**Method:**
-- Read-only export of the storefront catalog: 2,657 products and 31 collections (19 Nov).
-- Signals: the brand collections, the vendor field, and brand names with spelling variants in the title (Latafa/Lattafa, Lavern/Laverne, El Ezz/Elezz).
-- **Key finding:** the vendor field is "Al Sultan Cosmetics" for 308 of them, so vendor alone can't define eligibility.
-
-| Result | Products | Discount they get |
-|---|---|---|
-| **Eligible: include in the new collection** | **359** | 20% |
-| Eligible if you confirm: brand in the title but missing from the brand collection (9 Lattafa, 1 Ibraq) | 10 | 20% once confirmed |
-| In Original Package (3 Lattafa × Al Hambra, Ajmal Amber Wood, 2 Frankel sets) | 6 | **45%** |
-| Store refills of Arabian scents (incl. 2 designer refills, Kayali Sweet Diamond and Versace Yellow Diamond, listed in the **Ibraq** collection) | 13 | **10%** |
-
-**Eligible products per brand:**
-
-| Brand | Eligible products |
+| Card | Height |
 |---|---|
-| Afnan | 36 |
-| Ajmal | 11 |
-| Assaf | 24 |
-| Assaf and Laverne (in both collections) | 52 |
-| Elezz for Oud | 6 |
-| Ibraq | 59 |
-| Lattafa | 76 |
+| Original Package | 290 px |
+| Arabian | 313 px |
+| Refills | 272 px |
+
+None scrolls sideways.
+
+**The Noir Accord:**
+- each note row and its vial take their card's colours (gold, wine-champagne, ivory), and so do the seal's three vials;
+- the sheet has rounder corners and deeper light;
+- the seal stays bottom-left, away from WhatsApp, Share, cart and the sticky Add to Cart bar.
+
+## 2. Arabian Perfumes eligibility (ready for approval)
+[bf-arabian-collection-members.csv](bf-arabian-collection-members.csv): **365 verified products** with product IDs and evidence. Brand counts:
+
+| Brand | Products |
+|---|---|
+| Lattafa | 85 |
+| Ibraq | 60 |
 | Laverne | 58 |
-| Qasida | 8 |
-| Reef | 9 |
+| Assaf + Laverne (in both collections) | 52 |
+| Afnan | 36 |
+| Assaf | 20 |
 | Swiss Arabian | 19 |
-| Afnan and Reef (in both collections) | 1 |
+| Ajmal | 11 |
+| Reef | 9 |
+| Qasida | 8 |
+| Elezz for Oud | 6 |
+| Afnan + Reef (in both collections) | 1 |
 
-**Flags in the CSV `notes` column:**
-- **Sub-labels:** 43 eligible products have a sub-label as vendor (Frankel, Arrogate, Enable, Noble, Wild Colt, Tubees, FAAN, Sets). They are included because the store lists them under Assaf, Laverne or Qasida. Please confirm.
-- **Gift sets:** 66 eligible products are gift sets of these brands.
-- **Sold out:** 10 eligible products are currently sold out.
+**Outside sources confirmed** the sub-labels:
+- Arrogate, Wild Colt, Frankel and Noble are Assaf;
+- the "Tubees" Laverne items are Laverne fragrances;
+- FAAN Qasida is Qasida.
 
-**Recommendations:**
-- **Arabian refills stay at 10%.** They are the store's refills, not brand-packaged perfumes, and this keeps the 20% and 10% collections apart.
-  - If you prefer refills of Arabian scents at 20%, add the 11 that name an Arabian brand to the collection. Shopify's best-value rule then gives them 20%.
-  - The two designer refills listed under Ibraq should stay at 10% either way.
-- **Fix the Ibraq collection after the campaign:** it lists two designer refills. That collection change needs your approval and isn't required for the campaign.
+**Excluded by rule:**
+- **6 Arabian products in Original Package:** they get 45%.
+- **13 refills:** they get 10%.
 
-## 5. Existing promotion deactivation plan
-- **Discount side:** in Shopify, set the **end date** of Buy 2 Get 1 (1421695418466) and Refill Pair (1498642481250) to **22 Nov 11:59 PM**.
-  - They expire as Black Friday starts.
-  - Every setting is preserved; nothing is deleted.
-  - Nothing reactivates them on 28 November.
-  - Full detail is in discount-plan.md §2.
-- **Theme side (built, on dev):** from the same moment, every message about them is hidden:
-  - collection cards and product notes;
-  - cart reminders;
-  - the empty cart;
-  - the ticker items.
+**Pending your confirmation:** 4 products whose brand no outside source confirms. They are Enable Rebel, Gris Erik, Morning Collection and Pegasus, listed in [bf-arabian-pending-owner.csv](bf-arabian-pending-owner.csv).
 
-  They stay hidden after 28 November until you clear "Regular offers end".
+## 3. Exact Shopify changes (each waits for your approval)
+Full field-by-field settings are in [discount-plan.md](discount-plan.md).
 
-## 6. Discount stacking and overlap: test results
+| # | Action | Exact change |
+|---|---|---|
+| A1 | Create collection | **Black Friday – Arabian Perfumes**, manual, handle `black-friday-arabian-perfumes`, Online Store, the 365 products |
+| A2 | Create discount | **Black Friday – 45% Original Package**: automatic, amount off products 45%, collection Original Package, no minimum, combines with product discounts only, **Nov 23 12:00 AM → Nov 28 12:00 AM** (active through 27 Nov 23:59:59, Beirut) |
+| A3 | Create discount | **Black Friday – 20% Arabian Perfumes**: same, 20%, collection from A1 |
+| A4 | Create discount | **Black Friday – 10% Refills**: same, 10%, collection Refill Bottles |
+| A5 | Edit discount | **Buy 2 Get 1** (1421695418466): end date **Nov 22 11:59 PM**. Nothing else changes; not deleted. |
+| A6 | Edit discount | **Refill Pair – Save $2** (1498642481250): end date **Nov 22 11:59 PM**. Nothing else changes; not deleted. |
+| A7 | Test codes (optional, recommended) | `BFTEST45`, `BFTEST20`, `BFTEST10`: copies of A2–A4 as codes, 3 uses each, ending tonight. Deleted after the test. |
 
-| Test | Result |
+**Effect of the dates:**
+- A2–A4 show as **Scheduled** until 23 Nov 00:00, so customers can't use them earlier.
+- A5–A6 expire at that same moment and **do not come back by themselves**.
+
+## 4. Test results
+
+| Check | Result |
 |---|---|
-| Product notes on dev against the planned tiers. Sample of 28 products: 6 Arabian, 3 Arabian-in-Original, 4 Arabian-named refills, 2 title-only, 4 designer originals, 4 designer refills, 5 non-eligible. | **PASS 28/28** |
-| Today's live discounts in a dev cart (3 originals) | Buy 2 Get 1 still applies: $105 → $70. Expected until its end date. |
-| **Actual Black Friday calculations in Shopify** | **NOT RUN.** The discounts don't exist yet, and creating them needs your approval (discount-plan.md §5, options A or B). **No claim is made that the discounts work.** |
+| **Black Friday discount calculations in Shopify** | **NOT VERIFIED.** The discounts don't exist yet. The isolated method is A7 plus `discount-test-kit.js`, which runs 10 cases including mixed carts, overlaps, WELCOME-10 and checkout totals, with no orders. The final repeat with the real discounts runs at 00:05 on 23 Nov. |
+| Test kit baseline (today's discounts, real carts and checkout) | Kit works. 1 original: $35, checkout $40 including $5 shipping. 3 originals: Buy 2 Get 1 still gives $105 → $70. |
+| Checkout handoff on dev with the campaign on | Cart $41 → checkout subtotal $41, total $46 ($5 shipping). No order. Cart cleared. |
+| Product notes against the planned tiers (28 sampled products, every category) | PASS 28/28 |
+| Scheduling (real gate code: boundaries, New York visitor, page left open over midnight, old-offer hiding, live ignores preview flags) | PASS 18/18 |
+| Old offer messages hidden (cards, notes, cart reminders, empty cart, ticker) | PASS |
+| Accessibility (axe-core 4.10, cards + Noir Accord) | 0 violations |
+| JavaScript errors / failed requests (fresh load, campaign on) | none |
+| Layout shift (campaign on) | 0.000 |
+| Links from cards and the Noir Accord | 200 |
+| Search, perfume builder ("Step 1 of 6"), cart | PASS |
+| Tracking markers (Google tags, Meta, TikTok, web pixels, WhatsApp, Wheelio): live vs dev | Identical (only Judge.me differs; it is dev-only) |
+| Theme check, campaign files | 0 offenses |
+| Dev = branch (10 files) | identical |
+| Live conflict check | 6 edited files equal the Phase 9B live version; 4 new files absent |
 
-## 7. Campaign scheduling: test results (`gate-test.js`, real code)
-**PASS 18/18:**
-- live, switch off;
-- one second before the start;
-- the exact start;
-- a New York visitor;
-- mid-campaign;
-- the last second of 27 Nov;
-- midnight 28 Nov;
-- 5 Dec, where the regular offers stay hidden;
-- a week before, where the regular offers are still shown;
-- preview and simulation flags ignored on live;
-- dev preview and simulated boundaries;
-- a page opened at 23:00 on 22 Nov switching both the campaign on and the regular offers off after exactly 3,600,000 ms.
+**Limitations:**
+- Shopify's bot check now blocks the automated test browser, so the final screenshots were taken in a normal browser.
+- **Desktop screenshots are 800 px wide renders** of a 1440 px page.
 
-Earlier, in a real browser: a page open across midnight 27/28 removed the campaign by itself.
+## 5. Backup verification (templates, settings and locales included)
+- **The gap:** earlier full downloads missed `templates/*.json` and `locales/*`. Pulling those groups explicitly works.
+- **Live vs backup 167098744930:** compared across all 90 template, locale, config and section-group files. They are **identical** except `settings_schema.json`, which the Phase 9B deploy changed after that backup.
+- **Deletion candidate 166740721762 "pre-v2-ribbed":** 445 files. Its one unique file, an older ticker version, is now archived in Git (`c485c16`). Deleting it would lose nothing. It is still **awaiting your approval**.
 
-**What follows the schedule:**
-- the seal and the Noir Accord;
-- the collection cards;
-- the product notes;
-- the cart line.
+## 6. Deployment manifest (10 files)
 
-They all hang off the same `html.als-bf-on` class, set before first paint, so there is no layout shift.
+| File | Live today | Change |
+|---|---|---|
+| `snippets/als-black-friday.liquid` | absent | New: gate, seal and Noir Accord, cards, notes, cart line, old-offer hider |
+| `snippets/als-black-friday-card-style.liquid` | absent | New: the three card designs (collection pages only) |
+| `assets/als-black-friday.css` | absent | New: seal and Noir Accord |
+| `assets/als-black-friday.js` | absent | New: Noir Accord behaviour and card light |
+| `config/settings_schema.json` | = Phase 9B | "Black Friday campaign" settings, safe defaults (switch **off**) |
+| `layout/theme.liquid` | = Phase 9B | +2 render lines |
+| `sections/main-product.liquid` | = Phase 9B | +1 render line |
+| `sections/main-collection-product-grid.liquid` | = Phase 9B | +1 render line |
+| `sections/main-cart-footer.liquid` | = Phase 9B | +1 render line |
+| `snippets/cart-drawer.liquid` | = Phase 9B | +1 render line |
 
-**Other checks:**
-- **Accessibility:** axe-core 4.10 reported 0 violations on the cards, notes and cart line. Earlier rounds covered the seal and the open Noir Accord.
-- **Headings:** h1 collection → h2 card → h2 grid.
-- **Theme check:** 0 offenses in the campaign files.
-- **Regression:**
-  - search (54 results for "lattafa");
-  - perfume builder ("Step 1 of 6");
-  - cart add, change and remove;
-  - no page errors in the final phone run or the earlier desktop runs. The final desktop run was stopped by Shopify's bot check, so the desktop cards and notes come from the run just before it.
+**What changes on live, and when:**
+- **Right after the push:** nothing visible. The campaign switch is off.
+- **From 23 Nov 00:00:** the Buy 2 Get 1 and Refill Pair messages disappear, matching A5–A6.
 
-## 8. Files changed (commit `ae68ae2`)
+**Procedure (each step after your approval):**
+1. Delete backup **166740721762**.
+2. Duplicate live → "Backup-live-pre-black-friday-2026-11-…"; verify it including templates, locales and config.
+3. Re-check conflicts.
+4. Push the 10 files with `--only` and `--nodelete`.
+5. Check after the push: only these files changed, and live looks unchanged.
+6. **After A1–A6:** in Theme settings › Black Friday campaign, enter the Arabian handle `black-friday-arabian-perfumes`, then tick "Discounts are configured and verified".
+7. **Tests:** test codes (A7) whenever you approve them; then the real discounts at 00:05 on 23 Nov (cards, notes, cart, checkout totals); screenshots.
 
-| File | Change |
-|---|---|
-| `snippets/als-black-friday.liquid` | New: gate, seal and Noir Accord, collection cards, product note, cart line, regular-offer hider |
-| `assets/als-black-friday.css` | New: seal and Noir Accord (loaded only during the campaign) |
-| `assets/als-black-friday.js` | New: Noir Accord behaviour (loaded only during the campaign) |
-| `config/settings_schema.json` | "Black Friday campaign" settings group, all defaults safe (switch off) |
-| `layout/theme.liquid` | 2 render lines (head, body) |
-| `sections/main-product.liquid` | 1 render line (product note) |
-| `sections/main-collection-product-grid.liquid` | 1 render line (collection card) |
-| `sections/main-cart-footer.liquid` | 1 render line (cart line) |
-| `snippets/cart-drawer.liquid` | 1 render line (cart line) |
+## 7. Rollback
+- **Instant (no deploy):** untick "Discounts are configured and verified". Every campaign element disappears.
+- **Old offers:** after restoring their discounts, clear "Regular offers end" (or tick "Regular offers are active") to bring their messages back.
+- **Theme:**
+  - push the Phase 9B versions (`0e07777`) of the 6 edited files and delete the 4 new files;
+  - or publish the fresh backup.
+- **Discounts:**
+  - deactivate A2–A4;
+  - for A5–A6, remove the end date (Buy 2 Get 1 and Refill Pair resume with all their settings).
 
-## 9. Remaining blockers (BLOCKED FOR APPROVAL)
-1. **Create the "Black Friday – Arabian Perfumes" collection** with the 359 products, plus any of the 10 title-only products you confirm. Also decide the Arabian refills question.
-2. **Create the three Black Friday discounts** (discount-plan.md §3).
-3. **Set the end dates on Buy 2 Get 1 and Refill Pair.**
-4. **Choose test option A or B**, then the checks in discount-plan.md §5. The checkout results are the proof that the offers work.
-5. **Live theme deploy** (below).
-6. **Theme settings on live (yours):**
-   - enter `black-friday-arabian-perfumes` as the Arabian handle;
-   - tick "Discounts are configured and verified".
-7. **Confirm the sub-labels:** the 43 eligible products whose vendor is a sub-label (Frankel, Tubees, FAAN…).
-
-**Other notes:**
-- **Earlier comparisons were narrower than stated:** the full theme downloads used for earlier comparisons contained the theme code (459 files) but **not** `templates/*.json` or `locales/`. Those earlier "identical to live" checks therefore covered code only. None of the past deploys pushed those files, so nothing deployed is affected. The cause is under investigation, and the next backup check will compare templates as well.
-- **Store time zone:** confirmed as Beirut only from the discount dates (GMT+3 in September, GMT+2 from late October). The zone name itself isn't shown on the settings page.
-
-## 10. Live deployment and rollback plan
-**Deploy (each step after approval):**
-1. **Theme library:** it's full at 20 of 20. Approve one old backup to delete (verified to have 0 unique files first).
-2. **Fresh backup** of live 143709175906. Verify it **including templates**.
-3. **Conflict check:** the 6 existing files must equal `c09ced4`/live; the 3 new files must be absent.
-4. **Push the 9 files** with `--only` and `--nodelete`. Live `settings_data.json` is not touched, so everything stays **off**.
-5. **Check after the push:** the site is unchanged, nothing from the campaign shows, and the Buy 2 Get 1 messages still show until 23 Nov.
-6. **After the discounts and collection exist:** you enter the Arabian handle and tick the switch.
-7. **At 00:05 on 23 Nov:** live checks:
-   - cards, notes and cart;
-   - all checkout totals in discount-plan.md §5;
-   - screenshots.
-
-**Rollback:**
-- **Instant, no deploy needed:** untick "Discounts are configured and verified". Every campaign element disappears.
-- **Theme:** push the previous versions of the 6 edited files and delete the 3 new files, or publish the fresh backup.
-- **Discounts:** deactivate the three Black Friday discounts. To restore Buy 2 Get 1 and Refill Pair, remove their end date and clear "Regular offers end".
+## 8. Owner approvals still needed
+1. **A1:** create the Arabian collection with the 365 products, plus any of the 4 pending you confirm.
+2. **A2–A4:** create the three scheduled discounts.
+3. **A5–A6:** set the end dates on Buy 2 Get 1 and Refill Pair.
+4. **A7:** create the test codes now, so real calculations are verified before 23 Nov.
+5. **Delete backup 166740721762** to free a theme slot.
+6. **Live theme deploy.**
