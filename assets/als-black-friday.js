@@ -118,6 +118,23 @@
       else window.addEventListener('load', peek, { once: true });
     }
 
+    // Collection cards: the key light drifts toward the pointer (fine pointers only, one rAF per frame).
+    if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('[data-als-bfc-light]').forEach(function (card) {
+        var raf = 0;
+        card.addEventListener('pointermove', function (e) {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = 0;
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', Math.round(((e.clientX - r.left) / r.width) * 100) + '%');
+            card.style.setProperty('--my', Math.round(((e.clientY - r.top) / r.height) * 100) + '%');
+          });
+        });
+        card.addEventListener('pointerleave', function () { card.style.removeProperty('--mx'); card.style.removeProperty('--my'); });
+      });
+    }
+
     // Stay clear of the product page's sticky Add to cart bar.
     var bar = document.querySelector('.product-premium__sticky-bar');
     if (bar) {
