@@ -1,0 +1,50 @@
+{%- comment -%}
+  A price with its Black Friday version. The normal price is always printed; the Black
+  Friday version only for eligible products (snippets/als-bf-pct) and is shown only while
+  the head gate has set html.als-bf-on, so cached pages never advertise an ended offer.
+  The amount is Shopify's own rule for a percentage off one item: discount rounded to
+  the cent, subtracted from the price.
+
+  Accepts: product, amount (cents), pct (optional, precomputed), mode: 'inline' (default)
+  or 'pill' (compact: only the new price), trim (true = money_without_trailing_zeros).
+{%- endcomment -%}
+{%- liquid
+  if pct == blank
+    capture pct
+      render 'als-bf-pct', product: product
+    endcapture
+  endif
+  assign a_pct = pct | strip | plus: 0
+  if trim
+    assign a_std = amount | money_without_trailing_zeros
+  elsif settings.currency_code_enabled
+    assign a_std = amount | money_with_currency
+  else
+    assign a_std = amount | money
+  endif
+-%}
+{%- if a_pct > 0 and amount > 0 -%}
+  {%- liquid
+    assign a_cut = amount | times: a_pct | divided_by: 100.0 | round
+    assign a_now_cents = amount | minus: a_cut
+    if trim
+      assign a_now = a_now_cents | money_without_trailing_zeros
+    elsif settings.currency_code_enabled
+      assign a_now = a_now_cents | money_with_currency
+    else
+      assign a_now = a_now_cents | money
+    endif
+  -%}
+  <span class="als-bfa{% if mode == 'pill' %} als-bfa--pill{% endif %}" data-als-bf-pct="{{ a_pct }}">
+    <span class="als-bfa__std">{{ a_std }}</span>
+    <span class="als-bfa__bf">
+      {%- unless mode == 'pill' -%}
+        <span class="visually-hidden">Regular price</span><s class="als-bfa__was">{{ a_std }}</s>
+      {%- endunless -%}
+      <span class="visually-hidden">Black Friday price</span><span class="als-bfa__now">{{ a_now }}</span>
+      {%- unless mode == 'pill' -%}<span class="als-bfa__badge">{{ a_pct }}% off</span>{%- endunless -%}
+    </span>
+  </span>
+{%- else -%}
+  {{- a_std -}}
+{%- endif -%}

@@ -826,7 +826,7 @@
         <p class="product-premium__sticky-title">{{ product.title | escape }}</p>
         <p class="als-sticky__line">
           <span class="als-sticky__price" data-als-sticky-price>
-            {{- product.selected_or_first_available_variant.price | money -}}
+            {%- render 'als-bf-amount', product: product, amount: product.selected_or_first_available_variant.price, mode: 'pill' -%}
           </span>
           <span class="product-premium__sticky-variant" hidden></span>
         </p>

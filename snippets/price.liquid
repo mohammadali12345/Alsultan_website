@@ -38,6 +38,30 @@
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+
+  # Black Friday price (snippets/als-bf-pct): eligible products show the price they get at
+  # checkout. Shown only while html.als-bf-on; product data and discounts are untouched.
+  assign bf_pct = 0
+  if target != null and product != blank and product.quantity_price_breaks_configured? != true
+    capture bf_pct
+      render 'als-bf-pct', product: product
+    endcapture
+    assign bf_pct = bf_pct | strip | plus: 0
+  endif
+  if bf_pct > 0
+    assign bf_cut = price | times: bf_pct | divided_by: 100.0 | round
+    assign bf_now = price | minus: bf_cut
+    if settings.currency_code_enabled
+      assign bf_money_now = bf_now | money_with_currency
+      assign bf_money_was = price | money_with_currency
+    else
+      assign bf_money_now = bf_now | money
+      assign bf_money_was = price | money
+    endif
+    if target == product and product.price_varies
+      assign bf_money_now = 'products.product.price.from_price_html' | t: price: bf_money_now
+    endif
+  endif
 -%}
 
 {%- unless target == null and placeholder == null -%}
@@ -50,8 +74,19 @@
       {%- if compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing--sale-badge{% endif -%}
       {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
       {%- if show_badges %} price--show-badge{% endif -%}
+      {%- if bf_pct > 0 %} has-bfp{% endif -%}
     "
+    {%- if bf_pct > 0 %} data-als-bf-pct="{{ bf_pct }}"{% endif %}
   >
+    {%- if bf_pct > 0 -%}
+      <div class="als-bfp">
+        <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+        <s class="als-bfp__was">{{ bf_money_was }}</s>
+        <span class="visually-hidden visually-hidden--inline">Black Friday price</span>
+        <span class="als-bfp__now">{{ bf_money_now }}</span>
+        <span class="als-bfp__badge">{{ bf_pct }}% off</span>
+      </div>
+    {%- endif -%}
     <div class="price__container">
       {%- comment -%}
         Explanation of description list:

@@ -18,6 +18,9 @@
 {% endcomment %}
 {%- liquid
   assign product_form_id = 'product-form-' | append: section.id
+  capture als_bf_pill_pct
+    render 'als-bf-pct', product: product
+  endcapture
 -%}
 
 {%- for value in option.values -%}
@@ -98,7 +101,7 @@
       {{ value -}}
       {%- comment -%} Single-option products whose sizes cost different amounts show each size's price. {%- endcomment -%}
       {%- if product.options.size == 1 and product.price_varies and value.variant -%}
-        <span class="als-pill-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
+        <span class="als-pill-price">{%- render 'als-bf-amount', product: product, amount: value.variant.price, pct: als_bf_pill_pct, mode: 'pill', trim: true -%}</span>
       {%- endif -%}
       {{ label_unavailable }}
     </label>

@@ -595,6 +595,9 @@
   function readPrice(root, sectionId) {
     var price = root.querySelector('#price-' + sectionId);
     if (!price) return '';
+    // Black Friday: the sticky bar shows the price the customer pays at checkout.
+    var bf = document.documentElement.classList.contains('als-bf-on') && price.querySelector('.has-bfp .als-bfp__now');
+    if (bf) return bf.textContent.trim();
     var onSale = price.querySelector('.price--on-sale');
     var el = onSale
       ? price.querySelector('.price__sale .price-item--sale')

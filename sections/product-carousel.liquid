@@ -104,7 +104,7 @@
                       <span class="pc__product-line" aria-hidden="true"></span>
                     {%- endif -%}
                     {%- if section.settings.show_product_price -%}
-                      <div class="pc__product-price">{{ product.price | money }}</div>
+                      <div class="pc__product-price">{%- render 'als-bf-amount', product: product, amount: product.price -%}</div>
                     {%- endif -%}
                   </div>
                 </a>
@@ -164,7 +164,7 @@
                       <span class="pc__product-line" aria-hidden="true"></span>
                     {%- endif -%}
                     {%- if section.settings.show_product_price -%}
-                      <div class="pc__product-price">{{ product.price | money }}</div>
+                      <div class="pc__product-price">{%- render 'als-bf-amount', product: product, amount: product.price -%}</div>
                     {%- endif -%}
                   </div>
                 </div>

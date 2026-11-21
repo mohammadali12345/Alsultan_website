@@ -1,0 +1,52 @@
+{%- comment -%}
+  Black Friday: the percentage this product receives at checkout, or 0.
+  Eligibility is the product's real collection membership: the same collections the
+  three automatic discounts target (Theme settings › Black Friday campaign). Never
+  title, vendor or tags. When several apply, the highest wins, as Shopify's
+  "best value wins" does. Gated like snippets/als-black-friday.liquid: on the live
+  theme only while "Discounts are active and verified" is on and before the end date
+  (+1 day; the head gate removes it at the exact end). Previews follow the brand
+  collections when the Arabian collection setting is blank, as the product note does.
+
+  Usage: {%- capture pct -%}{%- render 'als-bf-pct', product: product -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign p_role = theme.role | default: 'main'
+  assign p_end = settings.als_bf_end | date: '%s' | plus: 0
+  assign p_now = 'now' | date: '%s' | plus: 0
+  assign p_close = p_end | plus: 86400
+  assign p_ship = false
+  if p_role != 'main'
+    assign p_ship = true
+  elsif settings.als_bf_enabled and p_now <= p_close
+    assign p_ship = true
+  endif
+  if p_end == 0 or product == blank
+    assign p_ship = false
+  endif
+  assign p_pct = 0
+  if p_ship
+    assign p_op = settings.als_bf_original_pct | default: 45
+    assign p_ap = settings.als_bf_arabian_pct | default: 20
+    assign p_rp = settings.als_bf_refill_pct | default: 10
+    assign p_brands = settings.als_bf_arabian_brands | remove: ' ' | split: ','
+    assign p_in_refill = false
+    for c in product.collections
+      if c.handle == settings.als_bf_refill_handle
+        assign p_in_refill = true
+      endif
+    endfor
+    for c in product.collections
+      if c.handle == settings.als_bf_original_handle and p_op > p_pct
+        assign p_pct = p_op
+      elsif c.handle == settings.als_bf_refill_handle and p_rp > p_pct
+        assign p_pct = p_rp
+      elsif settings.als_bf_arabian_handle != blank and c.handle == settings.als_bf_arabian_handle and p_ap > p_pct
+        assign p_pct = p_ap
+      elsif settings.als_bf_arabian_handle == blank and p_role != 'main' and p_in_refill == false and p_brands contains c.handle and p_ap > p_pct
+        assign p_pct = p_ap
+      endif
+    endfor
+  endif
+  echo p_pct
+-%}

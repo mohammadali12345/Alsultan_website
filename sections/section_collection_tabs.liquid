@@ -165,7 +165,7 @@
             <h3 class="cg__product-title">{{ product.title | escape }}</h3>
             <span class="cg__product-line" aria-hidden="true"></span>
             {%- unless hide_product_price -%}
-              <span class="cg__product-price">{{ product.price | money }}</span>
+              <span class="cg__product-price">{%- render 'als-bf-amount', product: product, amount: product.price -%}</span>
             {%- endunless -%}
             <span class="cg__product-view">{{ section.settings.product_view_label | default: 'VIEW PRODUCT' | escape }} →</span>
           </a>
